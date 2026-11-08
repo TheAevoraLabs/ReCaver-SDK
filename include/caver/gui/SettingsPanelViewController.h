@@ -9,6 +9,7 @@ namespace Caver {
 
 class SettingsPanelView;
 class GUIEvent;
+class PlayerProfile;
 
 class SettingsPanelViewController : public GUIViewController {
 public:
@@ -24,6 +25,7 @@ public:
     void SwitchValueChanged(void* sender, GUIEvent* event);
 
     boost::shared_ptr<SettingsPanelView> m_settingsView;
+    boost::shared_ptr<PlayerProfile> m_profile;
 };
 
 } // namespace Caver

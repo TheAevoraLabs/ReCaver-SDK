@@ -46,7 +46,7 @@ public:
     GUITexturedRect m_rect2;                  // +424
     GUITexturedRect m_rect3;                  // +536
     bool field648;                            // +648
-    int field652;                             // +652
+    float field652;                           // +652
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,

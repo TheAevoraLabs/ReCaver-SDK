@@ -116,7 +116,7 @@ public:
                                      float maxDepth, Vector2* intersection);
     void RegisterLibrary();
     bool LoadFromFile(const std::string& filename);
-    bool SaveToFile(const std::string& filename);
+    bool SaveToFile(const std::string& filename) const;
     void LoadFromProtobufMessage(const Proto::Scene& message);
     void SaveToProtobufMessage(Proto::Scene* message) const;
     void UpdateObjectWorldBounds(const boost::intrusive_ptr<SceneObject>& object);

@@ -30,7 +30,15 @@ namespace Caver {
 
 class RenderingContext;
 
-class FWShell {
+class IFWTouchResponder {
+public:
+    virtual bool TouchBegan(const FWTouch& touch) = 0;
+    virtual bool TouchMoved(const FWTouch& touch) = 0;
+    virtual bool TouchEnded(const FWTouch& touch) = 0;
+    virtual bool TouchCancelled(const FWTouch& touch) = 0;
+};
+
+class FWShell : public IFWTouchResponder {
 public:
     FWShell();
     virtual bool TouchBegan(const FWTouch& touch);

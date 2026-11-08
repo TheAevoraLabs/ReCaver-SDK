@@ -19,4 +19,17 @@
 #define CAVER_MOD_ENABLED 0
 #endif
 
+namespace Caver {
+namespace Mod {
+
+// Returns true if running under Relaunch / Launcher harness mode.
+// Only launcher-specific virtual path resolution and legacy overrides branch on this.
+// All extended Mod APIs (Character actions, Mini, fs, io, os, UI stubs) remain fully
+// available in both standalone APK and launcher mode.
+bool isLauncher();
+void SetLauncherMode(bool enabled);
+
+} // namespace Mod
+} // namespace Caver
+
 #endif

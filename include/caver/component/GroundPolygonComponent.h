@@ -15,6 +15,7 @@ public:
     static long Interface();
     virtual GroundPolygonComponent* Clone() const;
     virtual void InitWithComponent(const Component* other);
+    void InitWithComponent(const GroundPolygonComponent* other);
     virtual void LoadFromProtobufMessage(const Proto::Component& message);
     virtual void SaveToProtobufMessage(Proto::Component* message) const;
     virtual bool ShouldSave();

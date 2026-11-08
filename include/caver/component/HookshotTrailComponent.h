@@ -25,6 +25,7 @@ public:
     HookshotTrailComponent();
     virtual ~HookshotTrailComponent();
 
+    static HookshotTrailComponent* Create();
     static long Interface();
 
     using GlowComponent::InitWithComponent;

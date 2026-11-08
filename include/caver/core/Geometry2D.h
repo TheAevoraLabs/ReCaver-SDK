@@ -104,4 +104,7 @@ public:
 
 } // namespace Caver
 
+bool RangesOverlap(float a1, float a2, float a3, float a4, float* a5);
+bool RangesOverlap(float a1, float a2, float a3, float a4, float* a5, float* a6);
+
 #endif // CAVER_CORE_GEOMETRY2D_H

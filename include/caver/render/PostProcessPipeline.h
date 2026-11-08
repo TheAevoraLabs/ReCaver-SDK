@@ -76,6 +76,13 @@ public:
     // 0 = off, 1 = AO only, 2 = bloom only (also settable via env CAVER_POSTFX_DEBUG=ao|bloom)
     void SetDebugView(int mode) { m_debugView = mode; }
 
+    // Pro Vanilla (ES1 parity): the entire chain is bypassed. No RGBA16F MSAA
+    // target, no resolve, no SSAO, no bloom, no filmic tonemap, no grade, no
+    // FXAA/sharpen/vignette/grain/chromatic aberration. The scene draws
+    // straight into the window framebuffer exactly like the ES1 backend.
+    void SetVanillaMode(bool enabled);
+    bool VanillaMode() const { return m_vanillaMode; }
+
     void SetBiome(int biomeId) { m_biomeId = biomeId; }
     int Biome() const { return m_biomeId; }
 
@@ -100,6 +107,7 @@ private:
     int m_aoWidth;
     int m_aoHeight;
     bool m_active;
+    bool m_vanillaMode;
     int m_msaaSamples;
 
     // Tuning state

@@ -12,6 +12,7 @@ class MeshInstance;
 
 class MeshPrimitives {
 public:
+    static boost::shared_ptr<MeshInstance> staticCube_;
     static boost::shared_ptr<MeshInstance> Cube(bool flag);
 };
 

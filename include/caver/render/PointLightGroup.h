@@ -24,6 +24,7 @@
 
 namespace Caver {
 
+class RenderingContext;
 struct Rectangle;
 
 struct PointLight {
@@ -85,6 +86,8 @@ public:
     // and zero callers in-tree (Scene feeds LightOverlay directly).
     // Implemented from the IDA body with no new call path added.
     int GetOptimizedLights(const Rectangle& rect, PointLight* out, int maxCount);
+    // Golden @0x4F5318 (620 B)
+    void DrawDebugShapes(RenderingContext* context);
 
 private:
     FastVector<boost::shared_ptr<PointLightGroup> > m_groups;  // +16

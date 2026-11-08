@@ -64,7 +64,7 @@ public:
     ComponentOutlet<KeyframeAnimationComponent> m_castFinishAnimation; // +104 (vptr +104, identifier +112, target +120) — BindOutlet(0, "castFinishAnimation", this+104, false) in the ctor; the identifier doubles as the proto extension's cast_finish_animation_id
     Vector2 m_origin;                       // +128 — proto extension field "origin"; binding property 2
     Vector3 m_field136;                     // +136 — name UNRECOVERED: written by the Skill Lua library's BeginCasting from its 3rd argument (a Vector3) and copied into the SpellComponent at +124 by BeginCasting(); never initialised by the ctor in the golden (bug-for-bug)
-    std::string m_castObjectTemplateName;   // +152 — proto extension field "cast_object_template_name"; binding property 1 ("$castObjectTemplate")
+    std::string m_castObjectTemplateName;   // +152 — proto extension field "cast_object_template_name"; binding property 1 ("castObjectTemplate")
     boost::intrusive_ptr<ObjectTemplate> m_castObjectTemplate;  // +176
     boost::intrusive_ptr<SceneObject> m_castObject;             // +184
     boost::intrusive_ptr<ObjectTemplate> m_spellTemplate;       // +192

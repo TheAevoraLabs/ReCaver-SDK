@@ -36,12 +36,12 @@ void protobuf_ShutdownFile_EditorViewState_2eproto();
 class EditorViewState;
 
 enum EditorViewState_SelectionMode {
-  EditorViewState_SelectionMode_SELECTION_MODE_1 = 1,
-  EditorViewState_SelectionMode_SELECTION_MODE_2 = 2
+  EditorViewState_SelectionMode_SELECTION_MODE_OBJECT = 1,
+  EditorViewState_SelectionMode_SELECTION_MODE_SUBOBJECT = 2
 };
 bool EditorViewState_SelectionMode_IsValid(int value);
-const EditorViewState_SelectionMode EditorViewState_SelectionMode_SelectionMode_MIN = EditorViewState_SelectionMode_SELECTION_MODE_1;
-const EditorViewState_SelectionMode EditorViewState_SelectionMode_SelectionMode_MAX = EditorViewState_SelectionMode_SELECTION_MODE_2;
+const EditorViewState_SelectionMode EditorViewState_SelectionMode_SelectionMode_MIN = EditorViewState_SelectionMode_SELECTION_MODE_OBJECT;
+const EditorViewState_SelectionMode EditorViewState_SelectionMode_SelectionMode_MAX = EditorViewState_SelectionMode_SELECTION_MODE_SUBOBJECT;
 const int EditorViewState_SelectionMode_SelectionMode_ARRAYSIZE = EditorViewState_SelectionMode_SelectionMode_MAX + 1;
 
 // ===================================================================
@@ -88,8 +88,8 @@ class EditorViewState : public ::google::protobuf::MessageLite {
   // nested types ----------------------------------------------------
   
   typedef EditorViewState_SelectionMode SelectionMode;
-  static const SelectionMode SELECTION_MODE_1 = EditorViewState_SelectionMode_SELECTION_MODE_1;
-  static const SelectionMode SELECTION_MODE_2 = EditorViewState_SelectionMode_SELECTION_MODE_2;
+  static const SelectionMode SELECTION_MODE_OBJECT = EditorViewState_SelectionMode_SELECTION_MODE_OBJECT;
+  static const SelectionMode SELECTION_MODE_SUBOBJECT = EditorViewState_SelectionMode_SELECTION_MODE_SUBOBJECT;
   static inline bool SelectionMode_IsValid(int value) {
     return EditorViewState_SelectionMode_IsValid(value);
   }
@@ -148,7 +148,7 @@ class EditorViewState : public ::google::protobuf::MessageLite {
   inline void set_inspected_template_identifier(const char* value, size_t size);
   inline ::std::string* mutable_inspected_template_identifier();
   
-  // optional .Caver.Proto.EditorViewState.SelectionMode selection_mode = 4 [default = SELECTION_MODE_1];
+  // optional .Caver.Proto.EditorViewState.SelectionMode selection_mode = 4 [default = SELECTION_MODE_OBJECT];
   inline bool has_selection_mode() const;
   inline void clear_selection_mode();
   static const int kSelectionModeFieldNumber = 4;
@@ -380,7 +380,7 @@ inline ::std::string* EditorViewState::mutable_inspected_template_identifier() {
   return inspected_template_identifier_;
 }
 
-// optional .Caver.Proto.EditorViewState.SelectionMode selection_mode = 4 [default = SELECTION_MODE_1];
+// optional .Caver.Proto.EditorViewState.SelectionMode selection_mode = 4 [default = SELECTION_MODE_OBJECT];
 inline bool EditorViewState::has_selection_mode() const {
   return _has_bit(4);
 }

@@ -82,12 +82,13 @@ enum ImageType {
 // load-from-parent, slot +8 after an unload (names unconfirmed).
 class TextureConversionInfo;
 
-class TextureDelegate {
+class ITextureDelegate {
 public:
     virtual void TextureLoaded(Texture* texture) = 0;
     virtual void TextureUnloaded(Texture* texture) = 0;
-    virtual ~TextureDelegate() {}
+    virtual ~ITextureDelegate();
 };
+typedef ITextureDelegate TextureDelegate;
 
 class Texture : public ReferenceCountedObject, public IBindable {
 public:

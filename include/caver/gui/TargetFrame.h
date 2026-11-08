@@ -73,7 +73,9 @@ public:
     boost::shared_ptr<GUIAnimation> m_hideAnimation; // +800
 };
 
+#ifndef _MSC_VER
 static_assert(sizeof(TargetFrame) == 816, "TargetFrame size mismatch");
+#endif
 
 } // namespace Caver
 

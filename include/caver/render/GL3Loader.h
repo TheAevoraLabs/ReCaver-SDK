@@ -11,10 +11,12 @@
 
 #ifdef CAVER_DESKTOP_EXPERIMENTAL
 
+#include <cstddef>
+
 namespace Caver {
 
 // GL types, spelled with standard C types (LP64: long is 64-bit, matching
-// GLsizeiptr/GLintptr on the desktop targets).
+// GLsizeiptr/GLintptr on the desktop targets; LLP64 Windows uses ptrdiff_t).
 typedef unsigned int GL3Enum;
 typedef unsigned int GL3Bitfield;
 typedef unsigned int GL3Uint;
@@ -23,8 +25,13 @@ typedef int GL3Sizei;
 typedef unsigned char GL3Boolean;
 typedef float GL3Float;
 typedef char GL3Char;
+#if defined(_WIN32) || defined(_WIN64)
+typedef ptrdiff_t GL3Sizeiptr;
+typedef ptrdiff_t GL3Intptr;
+#else
 typedef long GL3Sizeiptr;
 typedef long GL3Intptr;
+#endif
 
 struct GL3Functions {
     void (*GenVertexArrays)(GL3Sizei n, GL3Uint* arrays);

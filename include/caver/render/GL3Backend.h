@@ -107,6 +107,8 @@ void GL3BackendSetDirLight(RenderingContext* context, int index,
 void GL3BackendDisableDirLight(RenderingContext* context, int index);
 void GL3BackendSetPointLights(RenderingContext* context, int count,
                               const float* posRadius4f, const float* colorIntensity4f);
+void GL3BackendSetDarkness(RenderingContext* context, float intensity,
+                           const float* rgb);
 void GL3BackendSetFlash(RenderingContext* context, bool active,
                         const float* rgba);
 void GL3BackendSetRescaleNormal(RenderingContext* context, bool enabled);
@@ -204,9 +206,21 @@ bool GL3BackendThumbnailActive(RenderingContext* context);
 unsigned int GL3BackendGetThumbnailTexture(RenderingContext* context);
 void GL3BackendDrawTexturedRect(RenderingContext* context, const Rectangle& rect, unsigned int textureId);
 
+// Direct 3D preview mode (disables external scene shadow contamination & sets preview state)
+void GL3BackendSetPreviewMode(RenderingContext* context, bool active);
+bool GL3BackendPreviewMode(RenderingContext* context);
+
 Render::PostProcessPipeline* GL3GetPostProcess(RenderingContext* context = 0);
 bool GL3GetShadowsEnabled();
 void GL3SetShadowsEnabled(bool enabled);
+
+enum GL3ShaderProfile {
+    GL3ShaderProfile_Remastered = 0,
+    GL3ShaderProfile_Vanilla = 1
+};
+
+GL3ShaderProfile GL3GetShaderProfile();
+void GL3SetShaderProfile(GL3ShaderProfile profile);
 
 } // namespace Caver
 

@@ -27,6 +27,10 @@ public:
     void UpdateExperience();
     void SetExperience(int level, int currentExp, int prevLevelExp, int nextLevelExp);
     void UpdateText();
+    void SetOverlayMode(bool autoFadeOut, bool compactText) {
+        m_autoFadeOut = autoFadeOut;
+        m_compactText = compactText;
+    }
 
     boost::shared_ptr<GUISlider> slider() const { return m_slider; }
     int level() const { return m_level; }
@@ -34,7 +38,7 @@ public:
 
     boost::shared_ptr<GUISlider> m_slider;       // +256
     boost::shared_ptr<GameState> m_gameState;    // +272
-    bool field288;                               // +288 (level up mode)
+    bool m_levelUpMode;                          // +288 (level up mode in CharacterView)
     char _pad289[3];                             // +289..291
     int m_level;                                 // +292
     int m_currentExp;                            // +296
@@ -42,13 +46,15 @@ public:
     int m_nextLevelExp;                          // +304
     int m_expToGain;                             // +308
     FontText m_fontText[3];                      // +312, +552, +792
-    bool m_field1032;                            // +1032
-    bool m_field1033;                            // +1033
+    bool m_autoFadeOut;                          // +1032 (auto-fadeout HUD mode)
+    bool m_compactText;                          // +1033 (compact "+XP" HUD text format)
     char _pad1034[6];                            // +1034..1039
     boost::shared_ptr<GUIAnimation> m_animation; // +1040
 };
 
+#ifndef _MSC_VER
 static_assert(sizeof(ExperienceBar) == 1056, "ExperienceBar layout mismatch");
+#endif
 
 } // namespace Caver
 

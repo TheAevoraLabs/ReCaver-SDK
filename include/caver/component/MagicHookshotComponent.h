@@ -6,6 +6,7 @@
 #include "DamageComponent.h"
 #include "ParticleEmitterComponent.h"
 #include "SoundEffectComponent.h"
+#include "HookshotTrailComponent.h"
 #include "../core/FloatColor.h"
 #include <boost/intrusive_ptr.hpp>
 
@@ -49,7 +50,7 @@ public:
     ComponentOutlet<SoundEffectComponent> m_swooshSoundOutlet;           // +224
     ComponentOutlet<SoundEffectComponent> m_hitSoundOutlet;              // +248
     ComponentOutlet<SoundEffectComponent> m_groundHitSoundOutlet;         // +272
-    boost::intrusive_ptr<Component> m_trailComponent;                     // +296
+    boost::intrusive_ptr<HookshotTrailComponent> m_trailComponent;        // +296
     FloatColor m_color;                                                   // +304
     boost::intrusive_ptr<DamageComponent> m_damageComponent;              // +320
     char _pad328[4];

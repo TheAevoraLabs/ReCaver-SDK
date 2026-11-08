@@ -1,0 +1,99 @@
+CAVER ENGINE SDK LICENSE (CESL-SDK — COMMUNITY MODDING GRANT)
+Version 1.0, November 2026
+
+Copyright (C) Touch Foo. All Rights Reserved.
+Copyright (C) Aevora Labs / Quantum Creeper. All Rights Reserved.
+
+================================================================================
+1. PREAMBLE & INTELLECTUAL PROPERTY DIVISION
+================================================================================
+
+This License governs the public developer headers, interfaces, schemas,
+documentation, and code examples contained within the ReCaver-SDK repository.
+
+a. Touch Foo Intellectual Property:
+   Swordigo and the original CaverEngine game architecture, class definitions,
+   virtual method tables, data schemas, member layouts, and core mechanics
+   are the sole and exclusive intellectual property of Touch Foo. All rights
+   reserved.
+
+b. Aevora Labs Intellectual Property:
+   The reverse-engineered header reconstructions, SDK organization, event relay
+   abstractions (Caver::Mod::Events), engine-native modding host definitions,
+   vector GUI button interfaces, modern multi-backend rendering headers (GL3
+   and Vulkan), packaging tools, and documentation are the intellectual
+   property of Aevora Labs / Quantum Creeper. All rights reserved.
+
+================================================================================
+2. PERMISSIVE NON-COMMERCIAL COMMUNITY GRANT
+================================================================================
+
+Subject to the terms and conditions of this License, Aevora Labs grants to any
+developer, researcher, or modder a free, non-exclusive, worldwide, royalty-free
+license to use, reference, include, and compile the headers provided in this SDK
+for the following purposes:
+
+a. Header Inclusion & Compilation:
+   You may include (`#include <caver/...>`) these headers in any software project,
+   shared library (.so / .dll), mod, plugin, or research tool.
+
+b. Non-Commercial Mod Distribution:
+   You may freely compile, share, and redistribute your mods, shared libraries,
+   and source code created with this SDK, provided that your projects remain
+   strictly non-commercial. No fees, paywalls, or monetization may be charged
+   for software built directly against or distributing these SDK headers.
+
+c. Derivative Works & Tooling:
+   You may create and distribute public developer utilities, script bindings,
+   and diagnostic tools built using these interfaces, provided attribution is
+   preserved.
+
+================================================================================
+3. DUAL-TARGET ENGINE COMPATIBILITY
+================================================================================
+
+The headers in this SDK are engineered and maintained for dual compatibility:
+
+a. Touch Foo Swordigo 1.4.13 Original Binary:
+   The member layouts, virtual table indices, and calling conventions match
+   the original Touch Foo 1.4.13 release (arm64-v8a and armeabi-v7a). These
+   headers can be used to author mods, patches, and hooks using standard
+   dynamic interception engines (e.g. GlossHook, Dobby, Frida, or Substrate)
+   with full C++ type safety, replacing brittle raw hexadecimal memory offsets.
+
+b. ReCaver Native Standalone Engine:
+   The headers match the native ReCaver standalone engine runtime across Linux
+   desktop, Android (standalone and Kiwi launcher), and Windows. When compiling
+   native mods for ReCaver, the operating system dynamic linker directly resolves
+   all symbols exported by ReCaver without requiring external memory hooking.
+
+================================================================================
+4. "BRING YOUR OWN ASSETS" (BYOA) LEGAL REQUIREMENT
+================================================================================
+
+This SDK is purely a software interface and contains zero game assets. No
+proprietary textures, audio, 3D meshes, scene levels, or protected resources
+are hosted within this repository. To execute mods or play the game on either
+the original binary or ReCaver, end users must possess a legally acquired,
+authentic copy of Swordigo 1.4.13 (com.touchfoo.swordigo).
+
+================================================================================
+5. ATTRIBUTION REQUIREMENT
+================================================================================
+
+Redistributions of this SDK in source form must retain this LICENSE file and
+all copyright notices intact. Any compiled mod or distribution that bundles
+or derives from this SDK is requested to credit Touch Foo (for original game
+architecture) and Aevora Labs / Quantum Creeper (for the ReCaver SDK).
+
+================================================================================
+6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+================================================================================
+
+THIS SDK AND ACCOMPANYING HEADERS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS, TOUCH FOO, OR AEVORA LABS BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE USE OR OTHER DEALINGS
+IN THIS SDK.

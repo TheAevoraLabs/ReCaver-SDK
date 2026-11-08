@@ -78,7 +78,7 @@ public:
 };
 
 class ProfileSelectionView : public GUIView,
-                             public IProfilePanelDelegate {
+                             public IProfilePanelViewDelegate {
 public:
     ProfileSelectionView();
     ~ProfileSelectionView() override;  // primary slots 7, 8

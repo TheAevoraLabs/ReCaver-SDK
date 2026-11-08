@@ -81,6 +81,7 @@ struct Polygon {
     void SpanOnAxis(const Vector2& axis, float* minOut, float* maxOut) const;
     bool IntersectsRectangle(const Rectangle& rect, float* out1, float* out2) const;
     bool IntersectsCircle(const Circle& circle, float* out1, float* out2) const;
+    bool VertexAtIndexIsConvexCCW(int index) const;
 };
 
 struct LineSegment {
@@ -94,7 +95,9 @@ struct LineSegment {
     Rectangle Bounds() const;
     void SpanOnAxis(const Vector2& axis, float* minOut, float* maxOut) const;
     bool IntersectsRectangle(const Rectangle& rect, float* out1, float* out2) const;
+    bool IntersectsRectangle(const Rectangle& rect, Vector2* out1, Vector2* out2) const;
     bool IntersectsCircle(const Circle& circle, float* out1, float* out2) const;
+    bool IntersectsCircle(const Circle& circle, Vector2* out1, Vector2* out2) const;
     // Golden 0x53532C / 0x535418: segment/segment and segment/line
     // intersection with the shared 0.0001 denominator guard and the
     // strict (0.00001, 0.99999) open-interval test. IntersectsLine

@@ -57,7 +57,9 @@ private:
     boost::shared_ptr<FountainParticleEmitter> m_emitter;       // +552
 };
 
+#ifndef _MSC_VER
 static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch");
+#endif
 
 } // namespace Caver
 

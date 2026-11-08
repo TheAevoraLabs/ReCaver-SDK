@@ -34,6 +34,8 @@ public:
     void TextureUnloaded(Texture* texture) override;
 
     void RefreshUnusedTexturesList();
+    // Golden 0x551A24 (180 B)
+    void GetAllTextures(std::vector<boost::intrusive_ptr<Texture>>* textures);
     std::vector<boost::intrusive_ptr<Texture>> GetAllTextures() const;
     int TotalByteSize();
     void PrintMemoryUsageStats();

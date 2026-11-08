@@ -112,7 +112,7 @@ public:
     //   Merge: MAIN-SAFE (golden body, transcribed).
     // ManaCostForSkill: golden @0x428EC4, 388 bytes — the skill's mana
     //   cost (+72), zeroed when the skill is named "dimension" and the
-    //   scene's globals table answers true for "$inAnotherDimension".
+    //   scene's globals table answers true for "inAnotherDimension".
     //   Merge: MAIN-SAFE (golden body, transcribed).
     // ------------------------------------------------------------------
     void UnequipArmor();

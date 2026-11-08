@@ -35,7 +35,11 @@ enum RenderingAPI {
     // Experimental desktop backend: real GLSL 3.30 shaders behind
     // CAVER_DESKTOP_EXPERIMENTAL (nightly only). Never selected on
     // stable or Android; the ES1 path is untouched by its existence.
-    RenderingAPIGL3 = 2
+    RenderingAPIGL3 = 2,
+    // Vulkan backend (CAVER_VULKAN). Opt-in only: selected at boot
+    // by desktop CLI backend flags (--gVulkan / --vulkan) or Android
+    // Vulkan activity; never the default.
+    RenderingAPIVulkan = 3
 };
 
 // Values are the GL type constants themselves: DrawElements passes a

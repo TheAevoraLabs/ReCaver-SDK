@@ -39,6 +39,7 @@ namespace Caver {
 class OnlineController_Android : public OnlineController {
 public:
     OnlineController_Android();
+    ~OnlineController_Android() override;
 
     // Broadcast to every registered sign-in handler, then drop the ones
     // whose weak_ptr target has died. Bug-for-bug: the signed-in flag is

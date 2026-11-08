@@ -45,6 +45,15 @@ public:
 
     virtual void Draw(RenderingContext* context, Camera* camera) const;
 
+    void SetReferenceParallaxRay(float x, float y, float z) {
+        m_field104[0] = x;
+        m_field104[1] = y;
+        m_field112 = z;
+    }
+    const float* GetReferenceParallaxRay() const { return m_field104; }
+    float GetReferenceParallaxDepth() const { return m_field112; }
+    boost::shared_ptr<Sprite> GetSprite() const { return m_sprite; }
+
 protected:
     float m_field104[2];                 // +104 parallax factor pair
                                          // (proven by Draw: loaded as a

@@ -76,6 +76,7 @@ class GUIEvent;
 class GUILabel;
 class GUITextField;
 class Item;
+class PreviewSceneView;
 class ProfilePanelView;
 class SceneObject;
 class SceneView;
@@ -99,12 +100,13 @@ public:
 // ProfilePanelViewDidStart / ProfilePanelDidDeleteProfile are the
 // namesakes of these slots (slot order proven by the call sites:
 // ButtonPressed calls slot 0 after starting, DeleteProfile and
-// TextFieldShouldReturn call slot 1). Interface name UNRECOVERED.
-class IProfilePanelDelegate {
+// TextFieldShouldReturn call slot 1).
+class IProfilePanelViewDelegate {
 public:
     virtual void ProfilePanelViewDidStart(ProfilePanelView* panel) = 0;       // slot 0
     virtual void ProfilePanelDidDeleteProfile(ProfilePanelView* panel) = 0;   // slot 1
 };
+using IProfilePanelDelegate = IProfilePanelViewDelegate;
 
 class ProfilePanelView : public GUIFrameView,
                          public IGUIAlertViewDelegate,
@@ -154,7 +156,11 @@ public:
     boost::shared_ptr<GUILabel> m_lastPlayedLabel;         // +472
     boost::shared_ptr<GUILabel> m_levelLabel;              // +488
     boost::shared_ptr<GUILabel> m_newGameLabel;            // +504
+#ifdef CAVER_ORIGINAL
     boost::shared_ptr<SceneView> m_sceneView;              // +520
+#else
+    boost::shared_ptr<PreviewSceneView> m_previewView;     // +520
+#endif
     HeroEquipmentManager m_equipmentManager;               // +536
     boost::intrusive_ptr<SceneObject> m_heroObject;        // +608
     int field616;                                          // +616 UNRECOVERED

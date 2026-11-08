@@ -8,6 +8,8 @@
 
 namespace Caver {
 
+class MagicExplosionComponent;
+
 class MagicBombComponent : public SpellComponent {
 public:
     MagicBombComponent();
@@ -40,11 +42,11 @@ public:
     float m_elapsed;                                   // +196
     float m_fuseDuration;                              // +200
     char _pad204[4];
-    boost::intrusive_ptr<SceneObject> m_caster;        // +208
+    boost::intrusive_ptr<ModelComponent> m_modelComponent; // +208
     FloatColor m_color;                                // +216
     float m_pulseTimer;                                // +232
     char _pad236[4];
-    boost::intrusive_ptr<ModelComponent> m_targetObject; // +240
+    boost::intrusive_ptr<MagicExplosionComponent> m_explosionComponent; // +240
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,

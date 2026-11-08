@@ -37,7 +37,7 @@
 //   +234 bool — active (exploding) flag.
 //   +236/+240 float — first star polygon rotation angle / scale.
 //   +244/+248 float — second star polygon rotation angle / scale.
-//   +256 Sprite (88 bytes, embedded) — the "$particle_explosion"
+//   +256 Sprite (88 bytes, embedded) — the "particle_explosion"
 //        sprite, initialised by Prepare.
 //   +344 float — blast growth progress (sprite scale in Draw; when
 //        it passes the expansion target the owner is flagged +248).

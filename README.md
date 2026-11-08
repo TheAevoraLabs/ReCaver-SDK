@@ -1,148 +1,306 @@
-# ReCaver Native Modding SDK
+# ReCaver Public Modding SDK
 
-Welcome to the official **ReCaver Modding SDK**.
+![Target](https://img.shields.io/badge/target-Android%20%7C%20Linux%20%7C%20Windows-blue?style=flat-square)
+![Compatibility](https://img.shields.io/badge/compatibility-TouchFoo%201.4.13%20%2B%20ReCaver-success?style=flat-square)
+![Toolchain](https://img.shields.io/badge/toolchain-Clang%2018%20%7C%20GCC%20%7C%20MSVC%20%7C%20Rust-informational?style=flat-square)
+![License](https://img.shields.io/badge/license-CESL--SDK%20(Community%20Grant)-purple?style=flat-square)
+![Classes](https://img.shields.io/badge/headers-400%2B%20Engine%20Classes-orange?style=flat-square)
 
-ReCaver is the reconstructed, enhanced edition of CaverEngine (the custom 2.5D C++ game engine behind *Swordigo*). Unlike traditional legacy game modding solutions that rely on dangerous runtime binary patching (e.g. Dobby, GlossHook, memory injection, raw memory offsets, or fragile OpenGL hooks), ReCaver provides **first-class native engine integration**.
+Welcome to the official **ReCaver Modding SDK** — the unified C++ header library and developer interface for **Swordigo 1.4.13** (`com.touchfoo.swordigo`) and the reconstructed **ReCaver** multi-platform engine.
 
-Every ReCaver binary (on both Linux desktop and Android) is compiled with exported dynamic symbols (`-rdynamic -Wl,--export-dynamic`). Stripped release binaries retain 100% of the mangled C++ engine symbols in `.dynsym`. This means modders can write standard C++, C, or Rust shared libraries (`.so` / `.dll`), `#include <caver/...>` real engine headers, and directly interact with live game objects and the event relay without hacking assembly.
-
----
-
-## Key Features
-
-- **Direct C++ Engine Headers**: 380+ real engine headers matching internal classes (`Scene`, `SceneObject`, `RenderingContext`, `Model`, `Mesh`, `GameState`, `PlayerProfile`, `GUIView`).
-- **No-Hook Event Relay**: High-performance pre/post update, pre/post render, scene lifecycle, entity spawn, damage filtering, and asset override events via `Caver::Mod::Events`.
-- **Dual Runtime Pipeline**: Support for pure Lua sandbox mods, pure native shared library mods, or hybrid Lua + C++ mods.
-- **Zero Raw Pointers / Offset Hacks**: Mod code calls typed engine methods directly. The dynamic linker resolves symbols against the running game executable or `libswordigo.so`.
-- **Multi-Platform Support**: Cross-platform modding targeting Linux x86_64 and Android ARM64 (`arm64-v8a`).
+This repository provides clean, strongly typed C++ declarations, virtual method tables, member offsets, and runtime event hooks matching the game engine. It allows modders and researchers to build native shared libraries (`.so` / `.dll`), Lua mods, vector UI overlays, and external tools with full compile-time type safety.
 
 ---
 
-## Directory Structure
+## Dual-Target Binary Compatibility
 
-```text
-ReCaver-SDK/
-├── include/
-│   └── caver/              Real C++ engine headers
-│       ├── animation/      Keyframes, skeletal animation, particle systems
-│       ├── audio/          Sound library, OpenAL audio emitters, music player
-│       ├── component/      Entity-component-system components (Health, Attack, Spell, etc.)
-│       ├── core/           VectorMath, Matrix4, Color, Camera, GameState, ResourceFetch
-│       ├── gui/            GUIView, GUIWindow, GameViewController, HUD bars
-│       ├── mod/            ModEvents.h, ModLoader.h, ModSupport.h
-│       ├── model/          GLBLoader, PODLoader, Model, Mesh, Skeleton
-│       ├── physics/        CollisionShape, PhysicsObjectState, contact resolution
-│       ├── platform/       CaverShell, FWKeyboard, FWMouse, NativeJNI
-│       ├── proto/          Protobuf serialization schemas and state definitions
-│       ├── render/         RenderingContext, GL3Backend, PostProcessPipeline, Texture
-│       ├── scene/          Scene, SceneObject, SceneGrid, ObjectTemplate
-│       └── systems/        PlayerProfile, ProfileManager, AchievementsManager, Items
-├── docs/                   Guides, architecture specifications, packaging docs
-└── examples/               Starter examples in C++ and Rust
+The ReCaver SDK is engineered to support two distinct target environments seamlessly:
+
+```
+                          ┌───────────────────────────┐
+                          │     ReCaver SDK Headers   │
+                          │     <caver/...>           │
+                          └─────────────┬─────────────┘
+                                        │
+                 ┌──────────────────────┴──────────────────────┐
+                 ▼                                             ▼
+  ┌─────────────────────────────┐               ┌─────────────────────────────┐
+  │  Target A: ReCaver Native   │               │   Target B: Original 1.4.13 │
+  │  (Linux, Android, Windows)  │               │   Touch Foo libswordigo.so  │
+  ├─────────────────────────────┤               ├─────────────────────────────┤
+  │ Direct Dynamic Linking      │               │ Dynamic Interception        │
+  │ (-rdynamic Symbol Export)   │               │ (GlossHook, Dobby, Frida)   │
+  │ No-Hook Event Relay         │               │ Type-Safe Struct Casts      │
+  │ Auto Mod Discovery          │               │ Zero Hex-Offset Guessing    │
+  └─────────────────────────────┘               └─────────────────────────────┘
+```
+
+### 1. Target A: ReCaver Native Standalone Engine
+* **Direct Symbol Linking**: ReCaver executables and libraries export dynamic symbols (`-rdynamic -Wl,--export-dynamic`). Native mod libraries (`.so` / `.dll`) are loaded directly by the engine's mod host via `dlopen`.
+* **Zero Hooking Required**: Subscribe directly to native engine events via `Caver::Mod::Events` without memory patching or inline assembly trampolines.
+* **Declarative Vector UI**: Create procedural, shader-driven HUD elements and buttons via `Caver::GUILuaButton` and `Button.New { ... }`.
+* **Standard Mod Package**: Drop your mod folder into `mods/<mod_name>/` containing `mod.toml` and compiled binaries.
+
+### 2. Target B: Original Touch Foo Swordigo 1.4.13 Binary (`libswordigo.so`)
+* **1:1 Memory Layout Parity**: Struct sizes, member offsets, virtual table indices, and alignment match the shipped 1.4.13 Android binary (`arm64-v8a` and `armeabi-v7a`).
+* **Type-Safe Dynamic Hooking**: When using hook libraries (`GlossHook`, `Dobby`, `Substrate`, or `Frida`), you can cast native object pointers directly to real types (e.g., `Caver::GameSceneController*`, `Caver::HealthComponent*`, `Caver::SceneObject*`).
+* **Goodbye Raw Hex Offsets**: Eliminate fragile code like `*(int*)(ptr + 0x78)`. Write clean, maintainable C++: `hc->m_currentHealth = 100;`.
+
+---
+
+## SDK Header Taxonomy
+
+The SDK provides over 400 complete C++ class definitions organized by engine subsystem under `include/caver/`:
+
+```
+include/caver/
+├── component/                 Entity Component System (ECS)
+│   ├── HealthComponent.h              Health, max HP, damage states, invulnerability
+│   ├── CharControllerComponent.h      Hero movement kinematics, jump states, speed
+│   ├── TransformComponent.h           3D world matrix, scale, translation, rotation
+│   ├── MagicSpellCastComponent.h      Spells, projectile instantiation, mana
+│   ├── GenericMonsterController.h     Enemy AI logic, aggro ranges, patrol states
+│   ├── PhysicsPlatformComponent.h     Kinematic moving platforms, waypoints
+│   ├── FireEmitterComponent.h         Particle emitter kinematics, color gradients
+│   └── (80+ additional components)    Combat, animation, triggers, outlets
+├── scene/                     Scene Graph & Spatial Partitioning
+│   ├── Scene.h                        Active world container, entity lists, lights
+│   ├── SceneObject.h                  Base game entity, hierarchy, speed multipliers
+│   ├── SceneGrid.h                    Spatial cell partitioning, collision queries
+│   ├── ObjectTemplate.h               Prefab instantiation, property serialization
+│   └── FastVector.h                   High-performance engine-native contiguous list
+├── gui/                       CaverGUI Subsystem
+│   ├── GUIView.h                      Base view hierarchy, coordinate transforms
+│   ├── GUIWindow.h                    Top-level window manager and touch responder
+│   ├── GUILuaButton.h                 Procedural SDF vector button subsystem
+│   ├── ItemOverlay.h                  In-game HUD inventory overlays
+│   ├── ExperienceBar.h                XP display, leveling animations
+│   └── PreviewSceneView.h             Turntable 3D character preview viewport
+├── mod/                       Engine-Native Modding Architecture
+│   ├── ModEvents.h                    No-hook event relay (pre/post update & render)
+│   ├── ModLoader.h                    Lifecycle coordinator and mod discovery
+│   ├── ModLuaApi.h                    Engine Lua 5.1 sandboxed environment bindings
+│   ├── ModLuaFs.h                     Virtual filesystem (fs.*) abstractions
+│   └── GUILuaButtonManager.h          Manager for engine-native vector GUI buttons
+├── core/                      Math, Geometry & Game State
+│   ├── Matrix4.h                      Column-major 4x4 matrix transformations
+│   ├── Vector2.h / Vector3.h          2D and 3D vector arithmetic
+│   ├── Rectangle.h                    Axis-aligned bounding boxes and view bounds
+│   ├── Geometry2D.h                   Line intersection, convex polygon tests
+│   ├── GameState.h                    Progression state, unlocked spells, coins
+│   └── FWTouch.h                      Touch input event structures and phases
+├── physics/                   Impulse Physics & Collision
+│   ├── CollisionShape.h               Box, sphere, and capsule collision hulls
+│   ├── CollisionIntersection.h        Narrow-phase SAT intersection tests
+│   └── Raycast.h                      World raycast queries and hit records
+├── render/                    Multi-Backend Rendering Interfaces
+│   ├── RenderingContext.h             Render state manager, matrices, draw queues
+│   ├── TextureLibrary.h               Texture caching and atlas management
+│   ├── GL3Backend.h                   Modern OpenGL 3.3 Core desktop pipeline
+│   ├── GL3Vanilla.h                   Pro Vanilla fixed-function shader definitions
+│   └── vulkan/                        Vulkan rendering backend interfaces
+├── animation/                 Skeletal & Blend Animation
+│   ├── Skeleton.h / Model.h           POD / GLB skeletal hierarchical joints
+│   └── BlendAnimationComponent.h      Bone weight blending and playback channels
+└── systems/                   High-Level Gameplay Systems
+    ├── PlayerProfile.h                Save file profile records and serialization
+    ├── ProfileManager.h               Profile selection and cloud synchronization
+    ├── AchievementsManager.h          Achievement tracking, progress counters
+    └── MapNode.h                      Overworld map navigation topology
 ```
 
 ---
 
-## Quickstart: Creating Your First Native C++ Mod
+## Modding Walkthroughs
 
-### 1. Mod Layout
+### 1. Creating a Native C++ Mod (ReCaver Event Relay)
 
-Create a directory inside the ReCaver `mods/` directory (e.g. `mods/my_awesome_mod/`):
+Native ReCaver mods do not need to install inline hooks. Instead, they register listener delegates with `Caver::Mod::Events`.
 
+#### Project Setup:
+Create your mod directory structure:
 ```text
-mods/my_awesome_mod/
+my_combat_mod/
 ├── mod.toml
-└── bin/
-    └── linux-x86_64/
-        └── libmy_awesome_mod.so
+└── src/
+    └── mod_main.cpp
 ```
 
-### 2. Manifest (`mod.toml`)
-
+#### Manifest (`mod.toml`):
 ```toml
 [mod]
-id = "my_awesome_mod"
-name = "My Awesome Native Mod"
+id = "my_combat_mod"
+name = "Advanced Combat Mod"
 version = "1.0.0"
 author = "Your Name"
-description = "Demonstration of native ReCaver event relay"
+description = "Demonstration of ReCaver native event relay"
 
 [entry]
-# Optional: explicitly specify library path if not in standard bin/<arch>/ directory
-native = "bin/linux-x86_64/libmy_awesome_mod.so"
+native = "bin/linux-x86_64/libmy_combat_mod.so"
 ```
 
-### 3. Native Entry Point (`mod_main.cpp`)
-
+#### Implementation (`src/mod_main.cpp`):
 ```cpp
 #include <caver/mod/ModEvents.h>
 #include <caver/scene/Scene.h>
 #include <caver/scene/SceneObject.h>
-#include <caver/render/RenderingContext.h>
+#include <caver/component/HealthComponent.h>
+#include <caver/core/Vector3.h>
 #include <iostream>
 
-// Entry point called by ReCaver when the mod is loaded
+// Exported initialization entry point
 extern "C" void recaver_mod_init() {
-    std::cout << "[MyAwesomeMod] Initializing native module..." << std::endl;
+    std::cout << "[CombatMod] Initialized native module." << std::endl;
 
-    // Listen to scene load events
+    // 1. Listen for Scene loading
     Caver::Mod::Events::OnSceneLoaded([](Caver::Scene* scene, const std::string& name) {
-        std::cout << "[MyAwesomeMod] Scene loaded: " << name << std::endl;
+        std::cout << "[CombatMod] World loaded: " << name << std::endl;
     });
 
-    // Intercept damage (Godmode or damage multiplier)
+    // 2. Intercept entity damage (Godmode or damage multipliers)
     Caver::Mod::Events::OnEntityTakeDamage([](Caver::SceneObject* target, float* damage) -> bool {
-        // Return false to cancel damage, or modify *damage in-place
+        if (!target) return true;
+
+        // Inspect target components safely
+        auto health = target->GetComponent<Caver::HealthComponent>();
+        if (health && target->IsHero()) {
+            std::cout << "[CombatMod] Hero attacked! Absorbing damage." << std::endl;
+            *damage = 0.0f; // Negate damage
+            return true;
+        }
+
+        // Apply double damage to monsters
+        *damage *= 2.0f;
         return true;
     });
 
-    // Hook frame updates
+    // 3. Post-frame update hook
     Caver::Mod::Events::OnPostUpdate([](float dt) {
-        // Execute per-frame logic
+        // Execute per-frame logic safely
     });
 }
 
-// Optional exit point called when the mod host shuts down
+// Optional teardown entry point
 extern "C" void recaver_mod_shutdown() {
-    std::cout << "[MyAwesomeMod] Shutting down..." << std::endl;
+    std::cout << "[CombatMod] Shutting down." << std::endl;
 }
 ```
 
-### 4. Compiling the Shared Library
+---
 
-Using GCC/Clang on Linux:
+### 2. Creating an Engine-Native Lua Vector GUI Button
+
+Using ReCaver's Mod API 0.2.0, you can render procedural vector buttons over the game with automatic resolution scaling, haptics, click audio, and auto-cleanup:
+
+```lua
+-- mods/teleport_mod/init.lua
+
+local btn = Button.New {
+    id = "heal_button",
+    text = "RESTORE HP",
+    x = 0.85, y = 0.15,            -- Normalized screen coordinates (0.0 to 1.0)
+    radius = 28,                    -- Rounded corner radius
+    bgColor = { 0.1, 0.4, 0.1, 0.8 },
+    borderColor = { 0.3, 1.0, 0.3, 1.0 },
+    sound = "menu_select",
+    onClick = function()
+        -- Direct engine character binding
+        local hero = Mini.Character.GetHero()
+        if hero then
+            Mini.Character.SetHealth(100)
+            Mini.Log("Hero health fully restored!")
+        end
+    end
+}
+```
+
+---
+
+### 3. Type-Safe Hooking on Original Touch Foo 1.4.13 (`libswordigo.so`)
+
+If you are developing a mod targeting the original Touch Foo Android binary using `GlossHookByName`:
+
+```cpp
+#include <caver/scene/GameSceneController.h>
+#include <caver/component/HealthComponent.h>
+#include <caver/component/CharControllerComponent.h>
+
+// Function pointer for original trampoline
+void (*orig_GSC_Update)(Caver::GameSceneController* self, float dt) = nullptr;
+
+// Type-safe detour
+void Hook_GSC_Update(Caver::GameSceneController* self, float dt) {
+    // Call original routine
+    orig_GSC_Update(self, dt);
+
+    // Access engine members directly with compile-time type safety!
+    if (self && self->m_hero) {
+        if (self->m_healthComponent) {
+            // No offset guessing! m_currentHealth is resolved accurately.
+            self->m_healthComponent->m_currentHealth = self->m_healthComponent->m_maxHealth;
+        }
+    }
+}
+```
+
+---
+
+## Event Relay Reference (`Caver::Mod::Events`)
+
+All engine-native event relays live in `<caver/mod/ModEvents.h>` under namespace `Caver::Mod::Events`:
+
+| Relay Function | Callback Signature | Invocation Point |
+|---|---|---|
+| `OnPreUpdate` | `(float dt)` | Dispatched before world entities and physics step |
+| `OnPostUpdate` | `(float dt)` | Dispatched after world entities and physics step |
+| `OnPreRender` | `(RenderingContext* ctx)` | Dispatched before 3D world scene is drawn |
+| `OnPostRender` | `(RenderingContext* ctx)` | Dispatched after 2D GUI and HUD passes complete |
+| `OnSceneLoaded` | `(Scene* scene, const std::string& name)` | Dispatched when a new `.scene` file has finished loading |
+| `OnSceneUnload` | `(Scene* scene)` | Dispatched immediately before the current scene is destroyed |
+| `OnEntitySpawned` | `(SceneObject* obj)` | Dispatched when a new game object is created or activated |
+| `OnEntityTakeDamage` | `(SceneObject* target, float* dmg) -> bool` | Dispatched on combat hits. Return false to cancel |
+| `OnResolveAsset` | `(const std::string& path, void** data, size_t* size) -> bool` | VFS hook for runtime asset redirection/injection |
+
+---
+
+## Compilation Guide
+
+### 1. Compiling for Linux Desktop (x86_64)
 
 ```bash
 g++ -O2 -fPIC -shared -std=c++14 \
     -I/path/to/ReCaver-SDK/include \
-    mod_main.cpp \
-    -o libmy_awesome_mod.so
+    src/mod_main.cpp \
+    -o libmy_mod.so
 ```
 
-Because ReCaver is compiled with `-rdynamic -Wl,--export-dynamic`, your shared library does not need a static stub library; the OS dynamic loader resolves all `Caver::*` symbols automatically when ReCaver loads your `.so` via `dlopen`.
+Because ReCaver binaries are linked with `-rdynamic -Wl,--export-dynamic`, you do not link against an import library; the OS dynamic loader resolves symbols from the host executable at runtime.
+
+### 2. Compiling for Android (ARM64 `arm64-v8a`)
+
+Using the Android NDK r27d / Clang:
+
+```bash
+$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ \
+    -O2 -fPIC -shared -std=c++14 \
+    -I/path/to/ReCaver-SDK/include \
+    src/mod_main.cpp \
+    -o libmy_mod.so
+```
+
+### 3. Compiling for Windows Desktop (x64)
+
+Using MSVC or `clang-cl`:
+
+```cmd
+clang-cl /O2 /LD /std:c++14 /I/path/to/ReCaver-SDK/include src/mod_main.cpp /link /OUT:my_mod.dll
+```
 
 ---
 
-## Event Relay Reference
+## Intellectual Property, Licensing & BYOA Compliance
 
-All event relays live in `<caver/mod/ModEvents.h>` under namespace `Caver::Mod::Events`:
-
-| Function | Signature | Description |
-|---|---|---|
-| `OnPreUpdate` | `(float dt)` | Executed before engine subsystem and scene updates |
-| `OnPostUpdate` | `(float dt)` | Executed after engine subsystem and scene updates |
-| `OnPreRender` | `(RenderingContext* ctx)` | Executed before engine draws window and scene rect |
-| `OnPostRender` | `(RenderingContext* ctx)` | Executed after engine finishes GUI and scene drawing |
-| `OnSceneLoaded` | `(Scene* scene, const std::string& name)` | Dispatched when a new `.scene` file has loaded |
-| `OnSceneUnload` | `(Scene* scene)` | Dispatched immediately before the active scene is destroyed |
-| `OnEntitySpawned` | `(SceneObject* obj)` | Dispatched whenever an entity is activated into the world |
-| `OnEntityTakeDamage` | `(SceneObject* target, float* dmg) -> bool` | Filter/modify damage. Return false to cancel |
-| `OnResolveAsset` | `(const std::string& path, void** bytes, size_t* sz) -> bool` | Virtual asset filesystem interceptor |
-
----
-
-## License & Credits
-
-- Maintained by: Quantum Creeper / Aevora Labs
-- Target Engine: TouchFoo CaverEngine / ReCaver
-- License: MIT
+- **Touch Foo Copyright**: Swordigo and the original CaverEngine game architecture, class definitions, virtual tables, and mechanics are the intellectual property of **Touch Foo**. All rights reserved.
+- **Aevora Labs Copyright**: SDK organization, event relay interfaces (`Caver::Mod::Events`), vector GUI button headers, and multi-backend abstractions are Copyright © **Aevora Labs / Quantum Creeper**. All rights reserved.
+- **License**: Provided under the **Caver Engine SDK License (CESL-SDK)**. Free for non-commercial modding, research, and community tool creation. See [`LICENSE`](LICENSE) for complete terms.
+- **"Bring Your Own Assets" (BYOA) Policy**: This SDK contains **zero proprietary game assets** (no textures, audio, 3D meshes, or level files). To run mods or play Swordigo on either the original binary or ReCaver, players must own an authentic installation of **Swordigo 1.4.13**.

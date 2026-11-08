@@ -34,12 +34,24 @@ public:
 
 class GameEventManager {
 public:
+    static GameEventManager* currentManager();
     void ProcessEvents();
 
     IGameEventResponder* m_firstResponder;                    // +0
     std::vector<boost::shared_ptr<GameEvent> > m_events;      // +8
     bool m_eventsEnabled;                                     // +32
 };
+
+inline GameEventManager* GameEventManager::currentManager()
+{
+    static GameEventManager* currentManager_ = nullptr;
+    if (!currentManager_) {
+        currentManager_ = new GameEventManager();
+        currentManager_->m_firstResponder = nullptr;
+        currentManager_->m_eventsEnabled = true;
+    }
+    return currentManager_;
+}
 
 } // namespace Caver
 

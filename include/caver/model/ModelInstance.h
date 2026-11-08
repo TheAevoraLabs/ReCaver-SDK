@@ -43,6 +43,8 @@ public:
     // evaluated" flag, set only in ExtractSkeletonDataFromBuffer
     // after EvaluateMatrices().
     bool SkeletonEvaluated() const { return m_field16; }
+    const boost::shared_ptr<SkeletonInstance>& skeletonInstance() const { return m_skeletonInstance; }
+    const boost::shared_ptr<const Model>& model() const { return m_model; }
 
 private:
     boost::shared_ptr<const Model> m_model;            // +0

@@ -74,6 +74,7 @@ public:
     void SaveToProtobufMessage(Proto::MapNode* message) const;
     void AddPortal(const Portal& portal);
     bool HasPortalTo(const std::string& destination) const;
+    bool HasPortalTo(const std::string& destination);
     std::string Title() const;
     int ExperienceLevel() const;
     std::string MusicName() const;

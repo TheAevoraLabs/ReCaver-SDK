@@ -66,6 +66,7 @@ class GUIButton;
 class GUIEvent;
 class GUILabel;
 class GUISlider;
+class PreviewSceneView;
 class SettingsView;
 class Texture;
 
@@ -76,6 +77,8 @@ public:
     virtual void SettingsViewWantsToPresentOnlineView(SettingsView* view) = 0;       // slot 2
     virtual void SettingsViewDidShowOfflineAchievements(SettingsView* view) = 0;     // slot 3
 };
+
+#ifdef CAVER_ORIGINAL
 
 class SettingsView : public MenuViewPage {
 public:
@@ -120,6 +123,68 @@ public:
 static_assert(sizeof(SettingsView) == 512,
               "SettingsView layout: ctor/dtor store maps, golden");
 #endif
+
+#else // !CAVER_ORIGINAL — Modern Remastered Settings & Pause Panel
+
+class SettingsView : public MenuViewPage {
+public:
+    SettingsView();
+    ~SettingsView() override;
+
+    void InitWithGameState(const boost::shared_ptr<GameState>& gameState);
+    void UpdateAudioControls();
+    void AnimateIn();
+
+    void ButtonPressed(void* sender, GUIEvent* event);
+    void SliderValueChanged(void* sender, GUIEvent* event);
+    void SliderTouchUp(void* sender, GUIEvent* event);
+
+    void Update(float deltaTime) override;
+    void LayoutSubviews() override;
+    void Dismiss() override;
+
+    ISettingsViewDelegate* delegate;
+    boost::shared_ptr<GameState> gameState;
+    boost::shared_ptr<GUIButton> quitButton;
+    boost::shared_ptr<GUIButton> configureButton;
+    boost::shared_ptr<GUILabel> savedLabel;
+    boost::shared_ptr<GUIButton> achievementsButton;
+    boost::shared_ptr<GUIButton> leaderboardsButton;
+    std::vector<boost::shared_ptr<GUIButton> > onlineButtons;
+    boost::shared_ptr<GUIButton> musicButton;
+    boost::shared_ptr<GUIButton> soundButton;
+    boost::shared_ptr<GUISlider> musicSlider;
+    boost::shared_ptr<GUISlider> soundSlider;
+    float clickTimer;
+    boost::intrusive_ptr<Texture> musicOnTexture;
+    boost::intrusive_ptr<Texture> musicOffTexture;
+    boost::intrusive_ptr<Texture> soundOnTexture;
+    boost::intrusive_ptr<Texture> soundOffTexture;
+
+    // Modern Remastered Controls
+    boost::shared_ptr<GUIButton> resumeButton;
+    boost::shared_ptr<GUIButton> optionsButton;
+
+    // 3D Hero Preview Stage
+    boost::shared_ptr<PreviewSceneView> heroPreview;
+
+    // Hero / Progression Card
+    boost::shared_ptr<GUILabel> heroTitleLabel;
+    boost::shared_ptr<GUILabel> heroLevelLabel;
+    boost::shared_ptr<GUILabel> heroCoinsLabel;
+    boost::shared_ptr<GUILabel> heroLocationLabel;
+    boost::shared_ptr<GUILabel> heroProgressLabel;
+
+    // Audio Percent Readouts & Hints
+    boost::shared_ptr<GUILabel> musicPercentLabel;
+    boost::shared_ptr<GUILabel> soundPercentLabel;
+    boost::shared_ptr<GUILabel> shortcutsLabel;
+
+private:
+    void RefreshHeroLabels();
+};
+
+#endif // CAVER_ORIGINAL
 
 } // namespace Caver
 

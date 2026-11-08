@@ -185,7 +185,12 @@ public:
 // caver/render/RenderingContext.h).
 enum RenderingAPI {
     RenderingAPIGLES1 = 0,
-    RenderingAPIGLES2 = 1
+    RenderingAPIGLES2 = 1,
+    // Kept in sync with caver/render/RenderingContext.h: the Vulkan
+    // backend (CaverVulkan, CAVER_VULKAN) is selected from the Android
+    // side through this value. Adding an enumerator does not change
+    // the enum's size (4-byte int at offset +0).
+    RenderingAPIVulkan = 3
 };
 
 class RenderingContext {
@@ -241,5 +246,8 @@ private:
 // The definitions live at the top of NativeJNI.cpp in golden address
 // order (see the map in that file and in the header comment above);
 // all JNI clusters merged into the same TU use them from there.
+
+// ConvertPointFromWindowToView @0x508CE0, 40 B
+Caver::Vector2 ConvertPointFromWindowToView(const Caver::Vector2& point);
 
 #endif

@@ -35,6 +35,8 @@ public:
     // synthesized 0/1 from m_buttonDown instead.
     void SendMouseMovedEvent(const Vector2& position, unsigned int buttons, double time);
     void SendMouseUpEvent(const Vector2& position, unsigned int button, double time);
+    // Golden @0x532E98 (112 B)
+    void SendMouseWheelRotatedEvent(float delta, unsigned int button, double time);
     void SendMouseWheelRotatedEvent(float delta, double time);
 
 private:
