@@ -66,6 +66,7 @@ public:
     // so includers migrating off the MapView.h stubs keep a single
     // shared_ptr<Map> value with identical ownership semantics.
     boost::shared_ptr<Map> map() const;
+    void SetMap(const boost::shared_ptr<Map>& map);
 
     float EntityHealthMultiplierAtLevel(int level);
     float EntityDamageMultiplierAtLevel(int level);

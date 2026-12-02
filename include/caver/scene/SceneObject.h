@@ -21,6 +21,7 @@
 #include "../core/Vector2.h"
 #include "../core/Vector3.h"
 #include "../core/Rectangle.h"
+#include "../core/SizedString.h"
 
 #include "../component/ReferenceCountedObject.h"
 #include "../component/IBindable.h"
@@ -37,6 +38,7 @@ class Scene;
 class SceneGridLayer;
 class SceneObjectGroup;
 struct Matrix4;
+struct Quaternion;
 namespace Proto { class SceneObject; }
 
 // The object's cell entry in the scene grid (48 bytes, embedded in
@@ -145,7 +147,12 @@ public:
     void RegisterForWorldBoundsUpdate();
     Vector2 VelocityAtWorldPoint(const Vector2& point);
     // Transform/bounds set (recovered run 3 from the golden bodies):
+    bool HasOrientation3D() const { return m_hasOrientation3D; }
+    bool GetOrientation3D(Quaternion* orientation) const;
+    bool SetOrientation3D(const Quaternion* orientation);
+    Matrix4 RotationMatrix() const;
     Matrix4 WorldMatrix() const;
+    void WorldBounds3D(Vector3& minimum, Vector3& maximum) const;
     Vector2 WorldPointFromLocalPoint(const Vector2& point);
     Vector2 LocalPointFromWorldPoint(const Vector2& point);
     Vector2 WorldDirectionFromLocalDirection(const Vector2& direction);
@@ -174,7 +181,11 @@ public:
     char m_field68;                                     // +68 — byte zeroed by the ctor (UNRECOVERED)
     char _pad69[3];                                     // +69
     boost::intrusive_ptr<ObjectTemplate> m_template;    // +72
+#if defined(CAVER_EXPT)
+    SizedString m_identifier;                           // +80 (24 bytes in libc++)
+#else
     std::string m_identifier;                           // +80 — the string form (SetIdentifier; the int form lives on components)
+#endif
     boost::shared_ptr<Program> m_onLoad;                // +104 — the "onLoad" binding's program
     Vector2 m_velocity;                                 // +120 — VelocityAtWorldPoint's base term
     Vector3 m_position;                                 // +128 (z at +136)
@@ -184,7 +195,8 @@ public:
     float m_instanceScaling;                            // +152 — SetInstanceScaling's input
     float m_scale;                                      // +156 — effective scale (instanceScaling × the template's +320 factor); the scalar every transform uses
     bool m_flipped;                                     // +160 — x-flip flag for the point/direction transforms
-    char _pad161[3];                                    // +161
+    bool m_hasOrientation3D = false;                    // +161, former padding
+    char _pad162[2];                                    // +162
     Rectangle m_localAABB;                              // +164 — (-10, -10, 20, 20) in ctor (a .rodata constant in the golden)
     Rectangle m_worldAABB;                              // +180 — zeroed in ctor (name UNRECOVERED; the region is real member space, zeroed by two qword stores)
     bool m_field196;                                    // +196 — set once registered for a world-bounds update (setPosition/setLocalAABB guard)
@@ -194,7 +206,8 @@ public:
     std::vector<boost::intrusive_ptr<Component>> m_components; // +208 — sorted by component identifier (AddComponent inserts in order)
     FastVector<Component*> m_updateComponents;          // +232 — raw mirror of the RequiresUpdate components
     bool m_field248;                                    // +248 — set when detached keeping world position (UNRECOVERED name)
-    char _pad249[7] = {0, 0, 0, 0, 0, 0, 0};            // +249 — zeroed in ctor (the golden's dword stores at +252/+255)
+    char _pad249[3] = {0, 0, 0};
+    int m_activationFrame = 0;                          // +252 — Scene::ActivateObject frame stamp
     bool m_field256;                                    // +256 — Activate's gate (UNRECOVERED name)
     bool m_alwaysActive;                                // +257
     char _pad258;                                       // +258
@@ -202,7 +215,20 @@ public:
     bool m_hidden;                                      // +260
     char _pad261[3];                                    // +261
     SceneGridEntry m_gridEntry;                         // +264 (48 bytes) — the embedded grid entry; its ctor stores the owner pointer at +272
+
+    SceneGridEntry* gridEntry() { return &m_gridEntry; }
+    const SceneGridEntry* gridEntry() const { return &m_gridEntry; }
 };
+
+#if defined(CAVER_EXPT)
+static_assert(sizeof(SceneObject) == 312, "sizeof(SceneObject) must be 312");
+static_assert(offsetof(SceneObject, m_identifier) == 80, "m_identifier at 80");
+static_assert(offsetof(SceneObject, m_onLoad) == 104, "m_onLoad at 104");
+static_assert(offsetof(SceneObject, m_position) == 128, "m_position at 128");
+static_assert(offsetof(SceneObject, m_hasOrientation3D) == 161, "m_hasOrientation3D at 161");
+static_assert(offsetof(SceneObject, m_worldAABB) == 180, "m_worldAABB at 180");
+static_assert(offsetof(SceneObject, m_gridEntry) == 264, "m_gridEntry at 264");
+#endif
 
 } // namespace Caver
 

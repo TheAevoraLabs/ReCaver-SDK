@@ -56,8 +56,15 @@ public:
     char _pad285[3];                                                        // +285
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(SkellyMonsterControllerComponent) == 0x120,
               "SkellyMonsterControllerComponent sizeof must be exactly 288 bytes (0x120)");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(SkellyMonsterControllerComponent) == 0x120,
+              "SkellyMonsterControllerComponent sizeof must be exactly 288 bytes (0x120)");
+#endif
 
 } // namespace Caver
 

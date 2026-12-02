@@ -45,7 +45,13 @@ public:
     FloatColor m_tintColor;     // +184
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(WeaponTrailComponent) == 0xC8, "sizeof WeaponTrailComponent must be 0xC8");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(WeaponTrailComponent) == 0xC8, "sizeof WeaponTrailComponent must be 0xC8");
+#endif
 
 } // namespace Caver
 

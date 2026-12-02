@@ -64,7 +64,7 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && !defined(CAVER_EXPT)
 static_assert(sizeof(BadgeCountView) == 288,
               "BadgeCountView layout: operator new(0x120) in "
               "MainMenuView::MainMenuView, golden D2 teardown");

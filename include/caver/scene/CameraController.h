@@ -54,6 +54,7 @@
 namespace Caver {
 
 class ProgramState;
+class World3DSession;
 
 class CameraController {
 public:
@@ -74,6 +75,19 @@ public:
     void GotoTargetImmediately();
     void Rumble();
     void RegisterProgramLibrary(ProgramState* state);
+
+    // 3D Orbit / Follow / Lock-On mode (2D mode remains 100% unchanged when disabled)
+    void Set3DMode(bool enabled);
+    bool Is3DMode() const;
+    void Update3D(float deltaTime, const World3DSession* world);
+    void SetOrbit(float yaw, float pitch, float dist);
+    void GetOrbit(float* outYaw, float* outPitch, float* outDist) const;
+    void ConfigureSpringArm(float radius, float recoveryRate);
+    float SpringArmLength() const;
+    void SetLockOnTarget(SceneObject* target);
+    SceneObject* GetLockOnTarget() const;
+    Vector3 ProjectRayOrigin(const Vector2& screenPos) const;
+    Vector3 ProjectRayNormal(const Vector2& screenPos) const;
 
     int m_state;                                        // +0
     Vector3 m_cameraOffset;                             // +4

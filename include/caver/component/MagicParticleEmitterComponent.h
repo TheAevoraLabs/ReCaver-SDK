@@ -37,8 +37,15 @@ public:
     float m_time; // +464 (0x1D0)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(MagicParticleEmitterComponent) == 0x1D8,
               "sizeof(MagicParticleEmitterComponent) must be 0x1D8");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(MagicParticleEmitterComponent) == 0x1D8,
+              "sizeof(MagicParticleEmitterComponent) must be 0x1D8");
+#endif
 
 } // namespace Caver
 

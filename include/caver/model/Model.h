@@ -18,6 +18,7 @@ namespace Caver {
 
 class Mesh;
 class Skeleton;
+class KeyframeAnimation;
 
 class Model {
 public:
@@ -26,6 +27,9 @@ public:
     std::string m_name;                                   // +0
     std::vector<boost::shared_ptr<Mesh> > m_meshes;       // +24
     boost::shared_ptr<const Skeleton> m_skeleton;         // +48
+#ifndef CAVER_ORIGINAL
+    boost::shared_ptr<const KeyframeAnimation> m_importedRestPose;
+#endif
 };
 
 } // namespace Caver

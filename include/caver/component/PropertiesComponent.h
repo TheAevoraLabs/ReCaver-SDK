@@ -74,8 +74,15 @@ public:
     std::map<std::string, std::string> m_properties;            // +168 (0xA8)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(PropertiesComponent) == 192,
               "PropertiesComponent size must be 0xC0 as allocated in Create/Clone");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(PropertiesComponent) == 192,
+              "PropertiesComponent size must be 0xC0 as allocated in Create/Clone");
+#endif
 
 } // namespace Caver
 

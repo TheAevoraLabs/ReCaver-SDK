@@ -12,6 +12,8 @@
 #include <functional>
 #include <cstddef>
 
+struct lua_State;
+
 namespace Caver {
 
 class Scene;
@@ -31,7 +33,13 @@ inline void OnSceneLoaded(std::function<void(Scene* scene, const std::string& na
 inline void OnSceneUnload(std::function<void(Scene* scene)>) {}
 inline void OnEntitySpawned(std::function<void(SceneObject* object)>) {}
 inline void OnEntityTakeDamage(std::function<bool(SceneObject* target, float* damage)>) {}
+inline void OnEntityTakeDamageWithSource(std::function<bool(SceneObject* attacker, SceneObject* target, float* damage)>) {}
+inline void OnHeroSwing(std::function<void(SceneObject* hero, int comboIndex, int facing)>) {}
+inline void OnHeroCastSkill(std::function<void(SceneObject* hero, const std::string& spellName, int facing)>) {}
 inline void OnResolveAsset(std::function<bool(const std::string& virtualPath, void** outBytes, size_t* outSize)>) {}
+inline void OnResolveArmorModel(std::function<std::string(const std::string& armorItemName)>) {}
+inline void OnLuaStateInit(std::function<void(lua_State* L)>) {}
+inline void OnWorld3DModeChanged(std::function<void(Scene* scene, bool enabled)>) {}
 inline void ClearAllListeners() {}
 
 inline void DispatchPreUpdate(float) {}
@@ -42,7 +50,13 @@ inline void DispatchSceneLoaded(Scene*, const std::string&) {}
 inline void DispatchSceneUnload(Scene*) {}
 inline void DispatchEntitySpawned(SceneObject*) {}
 inline bool DispatchEntityTakeDamage(SceneObject*, float*) { return false; }
+inline bool DispatchEntityTakeDamageWithSource(SceneObject*, SceneObject*, float*) { return true; }
+inline void DispatchHeroSwing(SceneObject*, int, int) {}
+inline void DispatchHeroCastSkill(SceneObject*, const std::string&, int) {}
 inline bool DispatchResolveAsset(const std::string&, void**, size_t*) { return false; }
+inline std::string DispatchResolveArmorModel(const std::string&) { return ""; }
+inline void DispatchLuaStateInit(lua_State*) {}
+inline void DispatchWorld3DModeChanged(Scene*, bool) {}
 
 #else
 
@@ -55,7 +69,13 @@ void OnSceneLoaded(std::function<void(Scene* scene, const std::string& name)> ca
 void OnSceneUnload(std::function<void(Scene* scene)> callback);
 void OnEntitySpawned(std::function<void(SceneObject* object)> callback);
 void OnEntityTakeDamage(std::function<bool(SceneObject* target, float* damage)> callback);
+void OnEntityTakeDamageWithSource(std::function<bool(SceneObject* attacker, SceneObject* target, float* damage)> callback);
+void OnHeroSwing(std::function<void(SceneObject* hero, int comboIndex, int facing)> callback);
+void OnHeroCastSkill(std::function<void(SceneObject* hero, const std::string& spellName, int facing)> callback);
 void OnResolveAsset(std::function<bool(const std::string& virtualPath, void** outBytes, size_t* outSize)> callback);
+void OnResolveArmorModel(std::function<std::string(const std::string& armorItemName)> callback);
+void OnLuaStateInit(std::function<void(lua_State* L)> callback);
+void OnWorld3DModeChanged(std::function<void(Scene* scene, bool enabled)> callback);
 
 void ClearAllListeners();
 
@@ -68,7 +88,13 @@ void DispatchSceneLoaded(Scene* scene, const std::string& name);
 void DispatchSceneUnload(Scene* scene);
 void DispatchEntitySpawned(SceneObject* object);
 bool DispatchEntityTakeDamage(SceneObject* target, float* damage);
+bool DispatchEntityTakeDamageWithSource(SceneObject* attacker, SceneObject* target, float* damage);
+void DispatchHeroSwing(SceneObject* hero, int comboIndex, int facing);
+void DispatchHeroCastSkill(SceneObject* hero, const std::string& spellName, int facing);
 bool DispatchResolveAsset(const std::string& path, void** outBytes, size_t* outSize);
+std::string DispatchResolveArmorModel(const std::string& armorItemName);
+void DispatchLuaStateInit(lua_State* L);
+void DispatchWorld3DModeChanged(Scene* scene, bool enabled);
 
 #endif // CAVER_MOD_ENABLED
 

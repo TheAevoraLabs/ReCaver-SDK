@@ -16,8 +16,11 @@
 #ifndef CAVER_MODELINSTANCE_H
 #define CAVER_MODELINSTANCE_H
 
+#include "../core/FloatColor.h"
 #include "../core/Matrix4.h"
+#include "../mod/ModSupport.h"
 #include <boost/shared_ptr.hpp>
+#include <vector>
 
 namespace Caver {
 
@@ -36,6 +39,9 @@ public:
     void Draw(RenderingContext* context);
     void SkinMeshes(const Matrix4& matrix);
     void ExtractSkeletonDataFromBuffer(const FloatDataBuffer* buffer);
+#if CAVER_MOD_ENABLED
+    void MarkSkeletonOverrideDirty();
+#endif
     // Golden BoneControlledCollisionShapeComponent::Update (0x326B44)
     // reads this flag at model-instance +16 and returns early when
     // it is false, in both the existing-instance and post-Prepare
@@ -45,6 +51,13 @@ public:
     bool SkeletonEvaluated() const { return m_field16; }
     const boost::shared_ptr<SkeletonInstance>& skeletonInstance() const { return m_skeletonInstance; }
     const boost::shared_ptr<const Model>& model() const { return m_model; }
+    boost::shared_ptr<MeshInstance>* meshInstances() const { return m_meshInstances; }
+    void SetColor(const FloatColor& c) {
+        m_color[0] = c.r; m_color[1] = c.g; m_color[2] = c.b; m_color[3] = c.a;
+    }
+    void SetEmissionFactor(float f) {
+        m_field48 = f;
+    }
 
 private:
     boost::shared_ptr<const Model> m_model;            // +0
@@ -58,6 +71,9 @@ private:
     bool m_skinDirty;                                  // +69 = 0
     unsigned char m_pad70[2];
     Matrix4 m_lastSkinMatrix;                          // +72
+#ifndef CAVER_ORIGINAL
+    std::vector<float> m_morphWeights;
+#endif
 };
 
 } // namespace Caver

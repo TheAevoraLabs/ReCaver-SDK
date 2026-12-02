@@ -98,6 +98,7 @@ public:
     lua_State* LuaState() const { return m_luaState; }
     bool IsInitialized() const { return m_initialized; }
     EngineContext& Context() { return m_context; }
+    void EnsureInitialized();
 
 private:
     ModLoader();
@@ -105,7 +106,6 @@ private:
     ModLoader(const ModLoader&);
     ModLoader& operator=(const ModLoader&);
 
-    void EnsureInitialized();
     void CreateHost();
     void DestroyHost();
     bool LoadMod(const std::string& directory, ModInfo* info);
@@ -123,6 +123,8 @@ private:
     Scene* m_lastScene;
     bool m_dispatching;
     bool m_tracePrinted;  // CAVER_MOD_TRACE=1 diagnostics, printed once
+    std::vector<void*> m_topLevelNativeHandles;
+    std::vector<std::string> m_loadedPluginPaths;
 };
 
 }  // namespace Mod

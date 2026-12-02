@@ -9,12 +9,14 @@
 #include "caver/gui/FontText.h"
 #include <string>
 #include <boost/shared_ptr.hpp>
+#include <boost/intrusive_ptr.hpp>
 
 struct lua_State;
 
 namespace Caver {
 
 class RenderingContext;
+class Texture;
 
 namespace Mod {
 
@@ -71,12 +73,20 @@ public:
     void SetBorderColor(const Color& color);
     void SetBorderWidth(float width) { m_borderWidth = width; }
     void SetTextScale(float scale) { m_textScale = scale; }
+    void SetBackgroundResource(const std::string& normalRes, const std::string& pressedRes = "");
 
     // State Queries
-    bool IsPressed() const { return m_isPressed; }
+    bool IsPressed() {
+        if (m_clickedLatch) {
+            m_clickedLatch = false;
+            return true;
+        }
+        return false;
+    }
+    bool IsDown() const { return m_isPressed; }
     bool IsDragging() const { return m_isDragging; }
     bool IsDeleted() const { return m_isDeleted; }
-    void Delete() { m_isDeleted = true; }
+    void Delete();
 
     Rectangle GetScreenBounds(float screenW, float screenH) const;
     Vector2 GetScreenCenter(float screenW, float screenH) const;
@@ -101,6 +111,7 @@ private:
     Vector2 m_pos;
     ButtonCoordinateMode m_coordMode;
     Vector2 m_size;
+    bool m_sizeNormalized;
     float m_radius;
     float m_scale;
     float m_currentScaleAnim; // Spring feedback: 1.0 normal, 0.92 pressed
@@ -112,6 +123,8 @@ private:
 
     // Interactive state
     bool m_isPressed;
+    bool m_clickedLatch;
+    float m_cooldownTimer;
     bool m_isDragging;
     int m_activeTouchId;
     Vector2 m_dragOffset;
@@ -127,6 +140,13 @@ private:
     // Text engine
     boost::shared_ptr<FontText> m_fontText;
     bool m_textDirty;
+
+    // Optional textured icon/background
+    std::string m_bgResource;
+    std::string m_bgPressedResource;
+    boost::intrusive_ptr<Texture> m_bgTexture;
+    boost::intrusive_ptr<Texture> m_bgPressedTexture;
+    bool m_bgTexDirty;
 
     // Lua callback references
     lua_State* m_luaState;

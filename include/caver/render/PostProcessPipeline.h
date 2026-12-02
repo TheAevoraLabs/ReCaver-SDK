@@ -1,13 +1,13 @@
 // PostProcessPipeline for CaverEngine OpenGL 3.3 Core (nightly only).
 //
 // Frame flow (all HDR until the composite):
-//   BeginScene  -> 8x MSAA RGBA16F scene FBO
+//   BeginScene  -> MSAA R11G11B10F (fallback RGBA16F) scene FBO
 //   EndSceneAndComposite:
 //     1. MSAA resolve (colour + depth)
-//     2. GTAO ambient occlusion from the depth buffer (half-res) + 2-pass depth-aware blur
-//     3. 6-level bloom pyramid: 13-tap Karis prefilter, 13-tap downsample, tent upsample
-//     4. Composite: lens CA, multi-bounce AO, bloom, filmic tonemap, colour grade -> LDR
-//     5. Display pass: FXAA, sharpen, vignette, grain + dither -> default framebuffer
+//     2. Half-res R8 AO (S4AO Low/Med or GTAO High/Ultra) + 2-pass bilateral blur
+//     3. Bloom pyramid (DualFilter 4/5-lvl or 6-lvl Karis + tent upsample)
+//     4. Composite: lens CA, multi-bounce AO, bloom, Filmic/ACES/AgX tonemap, grade -> LDR
+//     5. Display pass: FXAA, sharpen, vignette, grain + IGN dither -> default framebuffer
 //
 // Credit: Quantum Creeper / Aevora Labs.
 #ifndef CAVER_RENDER_POSTPROCESSPIPELINE_H
@@ -16,12 +16,40 @@
 #ifdef CAVER_DESKTOP_EXPERIMENTAL
 
 #include "FrameBufferObject.h"
+#include "RenderBackendPreference.h"
+#include <chrono>
+#include "shaders/gen/effects/ao_blur.glsl.gen.h"
+#include "shaders/gen/effects/glow.glsl.gen.h"
+#include "shaders/gen/effects/post_composite.glsl.gen.h"
+#include "shaders/gen/effects/post_final.glsl.gen.h"
+#include "shaders/gen/effects/ssao.glsl.gen.h"
 
 namespace Caver {
 
 class RenderingContext;
 
 namespace Render {
+
+enum class AOTier {
+    Off = 0,
+    S4AOLow = 1,
+    S4AOMed = 2,
+    GTAOHigh = 3,
+    GTAOUltra = 4
+};
+
+enum class BloomTier {
+    Off = 0,
+    DualFilter4 = 1,
+    KarisDual6 = 2
+};
+
+enum class Tonemapper {
+    Shoulder = 0,
+    Filmic = 1,
+    ACES = 2,
+    AgX = 3
+};
 
 class PostProcessPipeline {
 public:
@@ -31,6 +59,7 @@ public:
     bool Init(int width, int height);
     void Destroy();
     void Resize(int width, int height);
+    void SetOutputViewport(int x, int y, int width, int height);
 
     // Call before 3D world scene draws (binds MSAA HDR FBO)
     void BeginScene(RenderingContext* context);
@@ -73,15 +102,30 @@ public:
     void SetMSAASamples(int samples);
     int MSAASamples() const { return m_msaaSamples; }
 
+    void SetQualityPreset(Caver::GraphicsQualityPreset preset);
+    Caver::GraphicsQualityPreset QualityPreset() const { return m_preset; }
+
+    void SetAOTier(AOTier tier);
+    AOTier GetAOTier() const { return m_aoTier; }
+    void SetBloomTier(BloomTier tier, int levels = 0);
+    BloomTier GetBloomTier() const { return m_bloomTier; }
+    void SetTonemapper(Tonemapper tm) { m_tonemapper = tm; }
+    Tonemapper GetTonemapper() const { return m_tonemapper; }
+    void SetDitherEnabled(bool enabled) { m_ditherEnabled = enabled; }
+    bool DitherEnabled() const { return m_ditherEnabled; }
+    void SetFastLuminance(bool enabled) { m_fastLuminance = enabled; }
+    bool FastLuminance() const { return m_fastLuminance; }
+    void SetContactShadowsEnabled(bool enabled) { m_contactShadows = enabled; }
+    bool ContactShadowsEnabled() const { return m_contactShadows; }
+
     // 0 = off, 1 = AO only, 2 = bloom only (also settable via env CAVER_POSTFX_DEBUG=ao|bloom)
     void SetDebugView(int mode) { m_debugView = mode; }
 
-    // Pro Vanilla (ES1 parity): the entire chain is bypassed. No RGBA16F MSAA
-    // target, no resolve, no SSAO, no bloom, no filmic tonemap, no grade, no
-    // FXAA/sharpen/vignette/grain/chromatic aberration. The scene draws
-    // straight into the window framebuffer exactly like the ES1 backend.
+    // Pro Vanilla bypasses enhanced effects. Optional SDR MSAA is resolved
+    // into the window before the UI draws.
     void SetVanillaMode(bool enabled);
     bool VanillaMode() const { return m_vanillaMode; }
+    int VanillaMSAASamples() const { return m_vanillaSamples; }
 
     void SetBiome(int biomeId) { m_biomeId = biomeId; }
     int Biome() const { return m_biomeId; }
@@ -91,16 +135,11 @@ public:
     int Height() const { return m_height; }
 
 private:
-    struct Program {
-        unsigned int id;
-        int loc[16];
-        Program() : id(0) { for (int i = 0; i < 16; ++i) loc[i] = -1; }
-    };
-
-    void InitQuadVAO();
+    void InitTriangleVAO();
     void InitShaders();
-    void RenderQuad();
+    void RenderFullscreenTriangle();
     void ComputeInverseProjection(float* invProj16, bool* isOrtho) const;
+    bool CreateHDRTargets(int width, int height, int samples);
 
     int m_width;
     int m_height;
@@ -109,24 +148,33 @@ private:
     bool m_active;
     bool m_vanillaMode;
     int m_msaaSamples;
+    Caver::GraphicsQualityPreset m_preset;
+    FBOColorFormat m_hdrFormat;
 
     // Tuning state
     bool m_bloomEnabled;
+    BloomTier m_bloomTier;
+    int m_bloomLevels;
     float m_bloomIntensity;
     float m_bloomThreshold;
     float m_bloomKnee;
     float m_bloomScatter;
+    Tonemapper m_tonemapper;
+    bool m_fastLuminance;
+    bool m_contactShadows;
     float m_exposure;
     float m_vibrance;
     float m_saturation;
     float m_contrast;
     bool m_ssaoEnabled;
+    AOTier m_aoTier;
     float m_aoRadius;
     float m_aoIntensity;
     float m_aoPower;
     float m_aoFadeStart;
     float m_aoFadeEnd;
     bool m_fxaaEnabled;
+    bool m_ditherEnabled;
     float m_sharpen;
     float m_vignette;
     float m_grain;
@@ -141,25 +189,35 @@ private:
     static const int kBloomLevels = 6;
 
     // FBO hierarchy
-    FrameBufferObject m_msaaSceneFBO;      // 8x MSAA RGBA16F + Depth24Stencil8
-    FrameBufferObject m_resolvedSceneFBO;  // 1x RGBA16F + Depth24Stencil8 texture
-    FrameBufferObject m_aoFBO[2];          // half-res AO ping-pong
+    FrameBufferObject m_vanillaSceneFBO;
+    bool m_vanillaMSAARequested = false;
+    int m_vanillaSamples = 1;
+    FrameBufferObject m_msaaSceneFBO;      // MSAA R11G11B10F (or RGBA16F) + Depth24Stencil8
+    FrameBufferObject m_resolvedSceneFBO;  // 1x R11G11B10F (or RGBA16F) + Depth24Stencil8 texture
+    FrameBufferObject m_aoFBO[2];          // half-res R8 AO ping-pong
     FrameBufferObject m_bloomDown[kBloomLevels];      // 1/2 ... 1/64
     FrameBufferObject m_bloomUp[kBloomLevels - 1];    // 1/32 ... 1/2
     FrameBufferObject m_ldrFBO;            // 1x RGBA8 (tonemapped, pre-display)
 
-    // Programs
-    Program m_progSSAO;
-    Program m_progAOBlur;
-    Program m_progBloomPrefilter;
-    Program m_progBloomDown;
-    Program m_progBloomUp;
-    Program m_progComposite;
-    Program m_progFinal;
+    // ShaderGL3 programs
+    SsaoShaderGL3 m_shaderSSAO;
+    AoBlurShaderGL3 m_shaderAOBlur;
+    GlowShaderGL3 m_shaderGlow;
+    PostCompositeShaderGL3 m_shaderComposite;
+    PostFinalShaderGL3 m_shaderFinal;
 
-    // Fullscreen quad
-    unsigned int m_quadVAO;
-    unsigned int m_quadVBO;
+    // Fullscreen triangle
+    unsigned int m_triVAO;
+    unsigned int m_triVBO;
+
+    int m_outX = 0;
+    int m_outY = 0;
+    int m_outW = 0;
+    int m_outH = 0;
+    int m_pendingWidth = 0;
+    int m_pendingHeight = 0;
+    bool m_hasPendingResize = false;
+    std::chrono::steady_clock::time_point m_pendingResizeTime;
 };
 
 } // namespace Render

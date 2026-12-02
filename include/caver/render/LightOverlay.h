@@ -75,6 +75,8 @@ public:
     // 0x4EEE7C: blend the grid over the opaque pass.
     void Draw(RenderingContext* context);
 
+    friend class Scene;
+
 private:
     // 0x4EE5FC
     void CreateVertices();

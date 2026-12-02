@@ -21,6 +21,11 @@
 #include "../../platform/FWKeyboard.h"
 #include "../../platform/FWMouse.h"
 
+#if (defined(RUBY_CAVER) && RUBY_CAVER) || defined(CAVER_EXPT)
+#include "../render/TextureLibrary.h"
+#include "../gui/FontLibrary.h"
+#endif
+
 namespace Caver {
 
 // Caver::Proto::SoundLibrary used to be stubbed in this header with no
@@ -77,6 +82,11 @@ public:
 
 // ------------------------------------------------------------- libraries
 
+#if (defined(RUBY_CAVER) && RUBY_CAVER) || defined(CAVER_EXPT)
+#ifndef _field24
+#define _field24 m_field24
+#endif
+#else
 class TextureLibrary {
 public:
     static TextureLibrary* sharedLibrary();
@@ -102,6 +112,7 @@ public:
     char _pad0[24];              // +0
     bool _field24;               // +24
 };
+#endif
 
 class ModelLibrary {
 public:

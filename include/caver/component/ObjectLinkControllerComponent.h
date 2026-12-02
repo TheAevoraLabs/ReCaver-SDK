@@ -19,6 +19,7 @@
 #include "Component.h"
 #include "../core/Vector3.h"
 #include "../core/Matrix4.h"
+#include "../core/SizedString.h"
 
 namespace Caver {
 
@@ -64,12 +65,20 @@ public:
     void DestroyLink();
     void UpdateLink(float deltaTime);
 
+#if defined(CAVER_EXPT)
+    SizedString m_targetObjectIdentifier;   // +104 (24 bytes in libc++)
+#else
     std::string m_targetObjectIdentifier;   // +104 — stored target id; CreateLink clears it after the lookup (golden behaviour)
+#endif
     boost::intrusive_ptr<SceneObject> m_targetObject; // +128 — the linked target object
     bool m_field136;                        // +136 — set by LinkToObject once a link is made; gates CreateLink in Update (name UNRECOVERED)
     char _pad137[7];                        // +137
     boost::intrusive_ptr<Component> m_targetModelComponent; // +144 — the target's ModelComponent (pointee proven by its +144/+24 chain)
+#if defined(CAVER_EXPT)
+    SizedString m_targetBoneIdentifier;     // +152 (24 bytes in libc++)
+#else
     std::string m_targetBoneIdentifier;   // +152
+#endif
     BoneInstanceData* m_targetBone;         // +176 — raw pointer into the target SkeletonInstance's bone array (220-byte stride)
     boost::intrusive_ptr<Component> m_targetTransformComponent; // +184 — the target's TransformComponent (fallback when no bone)
     Matrix4 m_localTransform;               // +192 — built by UpdateLocalTransform; NOT initialised by the ctor in the golden
@@ -81,6 +90,16 @@ public:
     char _pad296[16];                       // +296 — never read by any body; only byte +296 is zeroed (ctor's 37-byte store tail); content UNRECOVERED
     boost::intrusive_ptr<Component> m_ownTransformComponent; // +312 — m_object's TransformComponent, cached by Prepare/LinkToObject
 };
+
+#if defined(CAVER_EXPT)
+static_assert(sizeof(ObjectLinkControllerComponent) == 320, "sizeof(ObjectLinkControllerComponent) must be 320");
+static_assert(offsetof(ObjectLinkControllerComponent, m_targetObject) == 128, "m_targetObject at 128");
+static_assert(offsetof(ObjectLinkControllerComponent, m_targetModelComponent) == 144, "m_targetModelComponent at 144");
+static_assert(offsetof(ObjectLinkControllerComponent, m_targetBone) == 176, "m_targetBone at 176");
+static_assert(offsetof(ObjectLinkControllerComponent, m_targetTransformComponent) == 184, "m_targetTransformComponent at 184");
+static_assert(offsetof(ObjectLinkControllerComponent, m_localTransform) == 192, "m_localTransform at 192");
+static_assert(offsetof(ObjectLinkControllerComponent, m_ownTransformComponent) == 312, "m_ownTransformComponent at 312");
+#endif
 
 } // namespace Caver
 

@@ -21,6 +21,7 @@
 
 #include "../component/ReferenceCountedObject.h"
 #include "../component/IBindable.h"
+#include "../core/SizedString.h"
 #include "FastVector.h"
 
 namespace Caver {
@@ -51,6 +52,13 @@ public:
 
     void SetScene(Scene* scene);
     void SetIdentifier(const std::string& identifier);
+    const std::string& identifier() const {
+#if defined(CAVER_EXPT)
+        return m_identifier.str();
+#else
+        return m_identifier;
+#endif
+    }
     void AddObject(SceneObject* object);
     void RemoveObject(SceneObject* object);
     void RemoveObjectAtIndex(int index);
@@ -61,9 +69,25 @@ public:
     bool Bool90() const { return m_bool90; }
     void SetBool90(bool val) { m_bool90 = val; }
 
+    FastVector<SceneObject*>& objects() { return m_objects; }
+    const FastVector<SceneObject*>& objects() const { return m_objects; }
+    bool isUpdateAll() const { return m_updateAll; }
+    void setUpdateAll(bool val) { m_updateAll = val; }
+    int activationFrame() const { return m_activationFrame; }
+    void setActivationFrame(int frame) { m_activationFrame = frame; }
+    bool isLocked() const { return m_locked; }
+    void setLocked(bool val) { m_locked = val; }
+
+    friend class Scene;
+    friend class SceneObject;
+
 private:
     Scene* m_scene = 0;                         // +24
+#if defined(CAVER_EXPT)
+    SizedString m_identifier;                   // +32 (24 bytes in libc++)
+#else
     std::string m_identifier;                   // +32
+#endif
     boost::shared_ptr<Program> m_program;       // +56
     FastVector<SceneObject*> m_objects;         // +72
     bool m_hidden = false;                      // +88 — binding "hidden"
@@ -71,6 +95,17 @@ private:
     bool m_bool90 = true;                       // +90 — semantics UNRECOVERED (not editor-bound; defaults true)
     bool m_updateAll = false;                   // +91 — binding "updateAll"
     int m_activationFrame = 0;                  // +92 — Scene::ActivateObject frame stamp (updateAll cascade guard)
+
+#if defined(CAVER_EXPT)
+    struct LayoutCheck {
+        static void check() {
+            static_assert(sizeof(SceneObjectGroup) == 96, "sizeof(SceneObjectGroup) must be 96");
+            static_assert(offsetof(SceneObjectGroup, m_identifier) == 32, "m_identifier at 32");
+            static_assert(offsetof(SceneObjectGroup, m_program) == 56, "m_program at 56");
+            static_assert(offsetof(SceneObjectGroup, m_objects) == 72, "m_objects at 72");
+        }
+    };
+#endif
 };
 
 } // namespace Caver

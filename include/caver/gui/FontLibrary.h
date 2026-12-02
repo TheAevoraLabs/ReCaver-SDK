@@ -26,8 +26,8 @@ namespace Caver {
 
 class FontLibrary {
 public:
-    FontLibrary() : m_field24(false) {}
-    ~FontLibrary() {}
+    FontLibrary();
+    ~FontLibrary();
 
     static FontLibrary* sharedLibrary();
     static void SetSharedLibrary(FontLibrary* library);
@@ -45,9 +45,21 @@ public:
     boost::shared_ptr<Font> DynamicGoldFont(float pixelHeight);
     boost::shared_ptr<Font> DynamicOutlinedFont(float pixelHeight);
 
+#if defined(CAVER_EXPT)
+    struct FontsMap;
+    FontsMap* m_fontsPtr; // +0
+    char _pad_fonts[16];  // +8
+    std::map<std::string, boost::weak_ptr<Font>>& fonts();
+    const std::map<std::string, boost::weak_ptr<Font>>& fonts() const;
+#else
     std::map<std::string, boost::weak_ptr<Font> > m_fonts; // +0
+#endif
     bool m_field24; // +24 UNRECOVERED name
 };
+
+#if defined(CAVER_EXPT) || !defined(_MSC_VER)
+static_assert(offsetof(FontLibrary, m_field24) == 24, "m_field24 must be at offset 24");
+#endif
 
 } // namespace Caver
 

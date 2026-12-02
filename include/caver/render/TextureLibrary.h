@@ -17,6 +17,9 @@ class TextureLibrary : public TextureDelegate {
 public:
     static TextureLibrary* sharedLibrary();
     static void SetSharedLibrary(TextureLibrary* library);
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    static TextureLibrary* ExchangeEditorLibrary(TextureLibrary* library);
+#endif
 
     TextureLibrary();
     virtual ~TextureLibrary();
@@ -42,7 +45,17 @@ public:
 
 private:
     static TextureLibrary* s_sharedLibrary;
+#if defined(CAVER_EXPT)
+    struct TexturesMap;
+    TexturesMap* m_texturesPtr; // +8
+    char _pad_map[16];          // +16
+public:
+    std::map<std::string, boost::intrusive_ptr<Texture>>& GetTexturesMap();
+    const std::map<std::string, boost::intrusive_ptr<Texture>>& GetTexturesMap() const;
+private:
+#else
     std::map<std::string, boost::intrusive_ptr<Texture>> m_textures; // +8..+31
+#endif
 
 public:
     bool _field32;    // +32
@@ -58,6 +71,12 @@ public:
 private:
     std::vector<Texture*> m_unusedTextures; // +48..+71
 };
+
+#if defined(CAVER_EXPT) || !defined(_MSC_VER)
+static_assert(offsetof(TextureLibrary, _field32) == 32, "_field32 must be at offset 32");
+static_assert(offsetof(TextureLibrary, _field33) == 33, "_field33 must be at offset 33");
+static_assert(offsetof(TextureLibrary, _field40) == 40, "_field40 must be at offset 40");
+#endif
 
 } // namespace Caver
 

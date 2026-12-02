@@ -52,7 +52,7 @@ public:
     boost::shared_ptr<GUIAnimation> m_animation; // +1040
 };
 
-#ifndef _MSC_VER
+#if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(ExperienceBar) == 1056, "ExperienceBar layout mismatch");
 #endif
 

@@ -15,6 +15,7 @@
 #include "../core/Matrix4.h"
 #include "../core/Rectangle.h"
 #include <boost/shared_ptr.hpp>
+#include <cstdint>
 #include <vector>
 
 namespace Caver {
@@ -64,15 +65,36 @@ public:
     void Draw(RenderingContext* context, const Rectangle& rect,
               const Matrix4& matrix) const;
 
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    bool HasEditorGeometry() const { return !m_field104.empty() || !m_field128.empty(); }
+    void SwapEditorGeometry(GroundMeshComponent& other) {
+        m_field104.swap(other.m_field104);
+        m_field128.swap(other.m_field128);
+    }
+#endif
+
+    friend class Scene;
+    friend class GroundMeshGeneratorComponent;
+
 private:
-    std::vector<boost::shared_ptr<MeshInstance>> m_field104; // +104
-    std::vector<boost::shared_ptr<MeshInstance>> m_field128; // +128
+    void BuildStaticCollision(std::vector<Vector3>& vertices, std::vector<uint32_t>& indices) const;
+    void RefreshStaticCollision();
+    std::vector<boost::shared_ptr<MeshInstance>> m_field104; // +104 //vertex data for meshes
+    std::vector<boost::shared_ptr<MeshInstance>> m_field128; // +128 //index data for meshes
     Rectangle m_localAABB;                                   // +152
     FloatColor m_field168;                                   // +168
+
+public:
     bool m_field184;                                         // +184
     unsigned char m_pad185[3];
     FloatColor m_field188;                                   // +188
 };
+
+#if defined(CAVER_EXPT)
+static_assert(sizeof(GroundMeshComponent) == 208, "sizeof(GroundMeshComponent) must be 208");
+static_assert(offsetof(GroundMeshComponent, m_field184) == 184, "m_field184 offset must be 184");
+static_assert(offsetof(GroundMeshComponent, m_field188) == 188, "m_field188 offset must be 188");
+#endif
 
 } // namespace Caver
 

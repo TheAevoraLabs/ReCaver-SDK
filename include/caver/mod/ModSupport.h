@@ -19,6 +19,8 @@
 #define CAVER_MOD_ENABLED 0
 #endif
 
+#include <string>
+
 namespace Caver {
 namespace Mod {
 
@@ -28,6 +30,37 @@ namespace Mod {
 // available in both standalone APK and launcher mode.
 bool isLauncher();
 void SetLauncherMode(bool enabled);
+
+void SetLauncherExternalDir(const std::string& dir);
+const std::string& GetLauncherExternalDir();
+
+void SetActiveModId(const std::string& modId);
+const std::string& GetActiveModId();
+
+// Ruby scene-tester mode (launches a single scene from an external resource directory)
+bool isRuby();
+void SetRubyMode(bool enabled);
+void SetRubyResourceDir(const std::string& dir);
+const std::string& GetRubyResourceDir();
+void SetRubyBootScene(const std::string& scene);
+const std::string& GetRubyBootScene();
+
+// Virtual File System (VFS) resolution for launcher mode
+bool ResolveVFSPath(const std::string& virtualPath, std::string* outDiskPath);
+bool RedirectSavePath(const std::string& origPath, std::string* outSavePath);
+bool GetModSavesDirectory(std::string* outDir);
+
+void SetAndroidJavaVM(void* vm);
+void* GetAndroidJavaVM();
+void SetAndroidCacheDirPath(const std::string& dir);
+const std::string& GetAndroidCacheDirPath();
+
+void SetTimeScale(float scale);
+float GetTimeScale();
+void SetCinematicCamera(bool active, float focusX, float focusY, float focusZ,
+                        float zoomScale, float shakeIntensity);
+bool GetCinematicCamera(float* focusX, float* focusY, float* focusZ,
+                        float* zoomScale, float* shakeIntensity);
 
 } // namespace Mod
 } // namespace Caver

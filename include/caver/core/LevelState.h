@@ -36,6 +36,8 @@ public:
     void AddFlag(const std::string& name);
     void LoadFromProtobufMessage(const Proto::StateProperties& message);
     void SaveToProtobufMessage(Proto::StateProperties* message) const;
+    bool empty() const { return m_flags.empty(); }
+    size_t size() const { return m_flags.size(); }
 private:
     std::set<std::string> m_flags;   // +0
 };

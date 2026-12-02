@@ -65,6 +65,10 @@
 
 #include <map>
 #include <string>
+#if !defined(CAVER_ORIGINAL)
+#include <cstdint>
+#include <vector>
+#endif
 
 #include <boost/shared_ptr.hpp>
 
@@ -82,6 +86,12 @@
 #include "TargetFrame.h"
 
 namespace Caver {
+
+#if !defined(CAVER_ORIGINAL)
+namespace Input {
+class GameInputButton;
+}
+#endif
 
 class GameState;
 class GUIEvent;
@@ -117,6 +127,20 @@ public:
     void UpdateSwingButtonVisibility();
     void SetLayout(const boost::shared_ptr<GUIViewLayout>& layout);
 
+    static void SetAnalogPadPreview(const GameOverlayView* overlay, bool enabled);
+    static bool IsAnalogPadPreview(const GameOverlayView* overlay);
+    static Rectangle AnalogPadFrame(const GameOverlayView* overlay);
+
+#if !defined(CAVER_ORIGINAL)
+    void SetConfigurePreviewMode(bool enabled);
+    bool IsConfigurePreviewMode() const { return m_configurePreviewMode; }
+    void RefreshControlVisibility();
+    void SyncDynamicInputButtons();
+
+    static void SetTouchControlsOverlayEnabled(bool enabled);
+    static bool IsTouchControlsOverlayEnabled();
+#endif
+
     void CancelInput();
     void SetControlsHidden(bool hidden);
     void UpdateSkillButtonVisibility();
@@ -136,6 +160,12 @@ public:
     GameControlButton ControlForButton(GUIButton* button);
     void SetControlButtonsInvisible(bool invisible);
     void HandleKeyboardEvent(const GUIKeyboardEvent& event) override;  // slot 5
+    void DrawRect(RenderingContext* context, const Rectangle& rect,
+                  const Matrix4& transform) override;                   // slot 10
+    void TouchBegan(const FWTouch& touch) override;                     // slot 0
+    void TouchMoved(const FWTouch& touch) override;                     // slot 1
+    void TouchEnded(const FWTouch& touch) override;                     // slot 2
+    void TouchCancelled(const FWTouch& touch) override;                 // slot 3
     boost::shared_ptr<GUIView> HitTest(const Vector2& point) override;  // slot 29
     bool CanBecomeFirstResponder() override;                            // slot 24
 
@@ -175,6 +205,11 @@ public:
     Rectangle m_controlBoundsCache;                                  // +608
     boost::shared_ptr<GUIViewLayout> m_layout;                       // +624
     boost::shared_ptr<GUIView> m_containerView;                      // +640
+#if !defined(CAVER_ORIGINAL)
+    bool m_configurePreviewMode;
+    std::vector<Input::GameInputButton*> m_dynamicInputButtons;
+    uint64_t m_syncedButtonRegistryGen;
+#endif
 };
 
 } // namespace Caver

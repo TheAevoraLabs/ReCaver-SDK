@@ -20,6 +20,9 @@ namespace Caver {
 typedef unsigned int GL3Enum;
 typedef unsigned int GL3Bitfield;
 typedef unsigned int GL3Uint;
+
+// Target default FBO for engine display pass (0 for standard desktop, or QOpenGLWidget FBO ID)
+extern GL3Uint g_engineDefaultFBO;
 typedef int GL3Int;
 typedef int GL3Sizei;
 typedef unsigned char GL3Boolean;
@@ -122,7 +125,10 @@ extern GL3Functions g_gl3;
 // Resolves every entry point above. Returns false (leaving g_gl3
 // partially filled) if any required symbol is missing; the caller must
 // treat false as "GL3 backend unavailable" and fall back to ES1.
+using GL3ProcAddress = void (*)();
+using GL3ProcResolver = GL3ProcAddress (*)(const char* name);
 bool GL3LoadFunctions();
+bool GL3LoadFunctions(GL3ProcResolver resolver);
 
 } // namespace Caver
 

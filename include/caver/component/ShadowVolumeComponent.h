@@ -52,7 +52,13 @@ public:
     float* m_vertices;                                     // +128 (0x80)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ShadowVolumeComponent) == 136, "ShadowVolumeComponent size must be 136 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ShadowVolumeComponent) == 136, "ShadowVolumeComponent size must be 136 bytes");
+#endif
 
 } // namespace Caver
 

@@ -44,6 +44,8 @@ struct VulkanThumbnail {
     VulkanDevice* device; // borrowed
     int width;
     int height;
+    int usedWidth;
+    int usedHeight;
     VkFormat colorFormat; // R8G8B8A8_UNORM
     VkFormat depthFormat; // D32_SFLOAT (fallbacks at init)
     VkImage colorImage;

@@ -141,6 +141,13 @@ namespace Caver {
     X(vkUpdateDescriptorSets, PFN_vkUpdateDescriptorSets) \
     X(vkCreatePipelineLayout, PFN_vkCreatePipelineLayout) \
     X(vkDestroyPipelineLayout, PFN_vkDestroyPipelineLayout) \
+    X(vkCreatePipelineCache, PFN_vkCreatePipelineCache) \
+    X(vkDestroyPipelineCache, PFN_vkDestroyPipelineCache) \
+    X(vkCreateQueryPool, PFN_vkCreateQueryPool) \
+    X(vkDestroyQueryPool, PFN_vkDestroyQueryPool) \
+    X(vkGetQueryPoolResults, PFN_vkGetQueryPoolResults) \
+    X(vkCmdResetQueryPool, PFN_vkCmdResetQueryPool) \
+    X(vkCmdWriteTimestamp, PFN_vkCmdWriteTimestamp) \
     X(vkCreateGraphicsPipelines, PFN_vkCreateGraphicsPipelines) \
     X(vkDestroyPipeline, PFN_vkDestroyPipeline) \
     X(vkCreateSampler, PFN_vkCreateSampler) \

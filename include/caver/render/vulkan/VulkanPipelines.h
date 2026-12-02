@@ -30,6 +30,13 @@
 
 namespace Caver {
 
+enum VulkanWorldProfile {
+    VulkanWorldProfileHigh,
+    VulkanWorldProfileVanilla,
+    VulkanWorldProfileBalanced,
+    VulkanWorldProfilePerformance
+};
+
 struct VulkanDevice;
 
 // ---- LightingUBO (C++ mirror of spirv/lighting_ubo.glsl) ----------
@@ -48,6 +55,17 @@ struct VulkanLightingUBO {
     float darknessColor[4];
     float shadowParams[4];
     float color[4];
+    float windParams[4];
+    float surface[4];
+    float gltfAlpha[4];
+    float gltfBase[4];
+    float gltfEmission[4];
+    float gltfSpecular[4];
+    float gltfMapScaleSpecGain[4];
+    float keyLightDir[4];
+    float keyLightColor[4];
+    float editorObject[4];
+    float normalBasis[3][4];
     float dirLightDir[8][4];
     float dirLightDiffuse[8][4];
     float dirLightSpecular[8][4];
@@ -69,28 +87,36 @@ struct VulkanLightingUBO {
     int hasNormal;
     int biomeId;
     int is3DCamera;
+    int environment;
+    int gltfMapMask;
+    int alphaTestEnabled;
+    int previewMode;
+    int editorUnlit;
+    int pad0;
+    int pad1;
+    int pad2;
 };
 
-// The GLSL block (spirv/lighting_ubo.glsl) and this struct must agree
-// byte for byte — the shader reads the tail by offset, so a drift
-// here silently turns the world white. These are checked at compile
-// time (the GLSL header's claim that they live here is now true).
-static_assert(sizeof(VulkanLightingUBO) == 1232,
-              "VulkanLightingUBO must be 1232 bytes (77 vec4 slots)");
+static_assert(sizeof(VulkanLightingUBO) == 1472,
+              "VulkanLightingUBO must be 1472 bytes (92 vec4 slots)");
 static_assert(offsetof(VulkanLightingUBO, matDiffuse) == 144,
               "matDiffuse offset");
-static_assert(offsetof(VulkanLightingUBO, dirLightDir) == 272,
+static_assert(offsetof(VulkanLightingUBO, normalBasis) == 432,
+              "normalBasis offset");
+static_assert(offsetof(VulkanLightingUBO, dirLightDir) == 480,
               "dirLightDir offset");
-static_assert(offsetof(VulkanLightingUBO, pointLightColor) == 912,
+static_assert(offsetof(VulkanLightingUBO, pointLightColor) == 1120,
               "pointLightColor offset");
-static_assert(offsetof(VulkanLightingUBO, shininess) == 1168,
+static_assert(offsetof(VulkanLightingUBO, shininess) == 1376,
               "shininess offset");
-static_assert(offsetof(VulkanLightingUBO, dirLightCount) == 1184,
+static_assert(offsetof(VulkanLightingUBO, dirLightCount) == 1392,
               "dirLightCount offset");
-static_assert(offsetof(VulkanLightingUBO, lightingEnabled) == 1192,
+static_assert(offsetof(VulkanLightingUBO, lightingEnabled) == 1400,
               "lightingEnabled offset");
-static_assert(offsetof(VulkanLightingUBO, is3DCamera) == 1228,
-              "is3DCamera offset");
+static_assert(offsetof(VulkanLightingUBO, environment) == 1440,
+              "environment offset");
+static_assert(offsetof(VulkanLightingUBO, editorUnlit) == 1456,
+              "editorUnlit offset");
 
 // LightingUBO ring: the UBO is updated once per world draw, but a
 // uniform buffer written by the CPU is read by the GPU only at
@@ -118,8 +144,11 @@ struct VulkanPipelines {
     VkDescriptorSetLayout setLayoutTexture; // set 0
     VkDescriptorSetLayout setLayoutShadow;  // set 1
     VkDescriptorSetLayout setLayoutUbo;     // set 2
+    VkDescriptorSetLayout setLayoutGltf;    // set 3 (4 PBR maps)
     VkPipelineLayout guiLayout;
     VkPipelineLayout worldLayout;
+    VkPipelineLayout skyLayout = VK_NULL_HANDLE;
+    VkPipeline skyPipelines[4] = {};
     // GUI pipelines: [variant 0/1/2][topology 0 = strip, 1 = list,
     // 2 = line strip]. The variant is fixed at CommitDraw time but
     // the topology only arrives with the DrawArrays/DrawElements
@@ -144,6 +173,7 @@ struct VulkanPipelines {
     // The same cache for pipelines baked against the thumbnail pass.
     std::map<int, VkPipeline> worldThumbnailPipelines;
     VkDescriptorPool descriptorPool;
+    VkDescriptorPool materialPool = VK_NULL_HANDLE;
     VkSampler linearSampler;        // textures: repeat, linear
     VkSampler shadowCompareSampler; // set 1 binding 0
     VkSampler shadowRawSampler;     // set 1 binding 1
@@ -154,6 +184,7 @@ struct VulkanPipelines {
     VmaAllocation whiteAlloc;
     VkImageView whiteView;
     VkDescriptorSet whiteSet;
+    VkDescriptorSet dummyGltfSet;
     VkImage dummyDepthImage;
     VmaAllocation dummyDepthAlloc;
     VkImageView dummyDepthView;

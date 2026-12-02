@@ -20,7 +20,7 @@
 #endif
 
 #if (defined(CAVER_DESKTOP) || (defined(__linux__) && !defined(ANDROID) && !defined(__ANDROID__)))
-#include <SDL2/SDL.h>
+#include <SDL3/SDL.h>
 #define CAVER_HAS_SDL 1
 #endif
 
@@ -46,9 +46,9 @@ public:
         static bool s_demoEnabled = false;
 
 #if defined(CAVER_HAS_SDL)
-        const Uint8* keyState = SDL_GetKeyboardState(nullptr);
+        const bool* keyState = SDL_GetKeyboardState(nullptr);
         static bool s_lastF8 = false;
-        bool curF8 = keyState ? (keyState[SDL_SCANCODE_F8] != 0) : false;
+        bool curF8 = keyState ? keyState[SDL_SCANCODE_F8] : false;
         if (curF8 && !s_lastF8) {
             s_demoEnabled = !s_demoEnabled;
         }
@@ -84,19 +84,19 @@ public:
         bool mouseActive = false;
 
 #if defined(CAVER_HAS_SDL)
-        int mouseX = 0, mouseY = 0;
-        Uint32 buttons = SDL_GetMouseState(&mouseX, &mouseY);
+        float mouseX = 0.0f, mouseY = 0.0f;
+        SDL_MouseButtonFlags buttons = SDL_GetMouseState(&mouseX, &mouseY);
         int winW = 1280, winH = 720;
         SDL_Window* activeWin = SDL_GL_GetCurrentWindow();
         if (activeWin) {
             SDL_GetWindowSize(activeWin, &winW, &winH);
         }
 
-        if ((buttons & SDL_BUTTON(SDL_BUTTON_LEFT)) && winW > 0 && winH > 0) {
+        if ((buttons & SDL_BUTTON_LMASK) && winW > 0 && winH > 0) {
             Camera* camera = scene->m_camera.get();
             if (camera) {
                 // Invert mouseY for GL coordinates (Caver Y=0 is screen bottom)
-                Vector2 screenPt(static_cast<float>(mouseX), static_cast<float>(winH - mouseY));
+                Vector2 screenPt(mouseX, static_cast<float>(winH) - mouseY);
                 Vector3 worldTarget = camera->WorldPositionFromScreenPoint(
                     screenPt,
                     Rectangle(0.0f, 0.0f, static_cast<float>(winW), static_cast<float>(winH)),

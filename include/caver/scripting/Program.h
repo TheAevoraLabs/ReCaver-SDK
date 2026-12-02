@@ -9,6 +9,7 @@
 #include <string>
 
 #include <boost/shared_ptr.hpp>
+#include "../core/SizedString.h"
 
 struct lua_State;
 
@@ -20,6 +21,9 @@ class Program;
 
 class Program {
 public:
+    Program() = default;
+    Program(const Program& o) = default;
+    Program& operator=(const Program& o) = default;
     bool LoadIntoState(lua_State* state) const;
     bool InitWithString(const std::string& string, std::string* outString);
     // Declared for the systems slice (Caver::ObjectLibrary calls both,
@@ -28,10 +32,18 @@ public:
     void SaveToProtobufMessage(Proto::Program* message) const;
     ~Program();
 
+#if defined(CAVER_EXPT)
+    SizedString m_string0;                            // +0
+#else
     std::string m_string0;                            // +0
+#endif
     boost::shared_ptr<std::string> m_stringValue24;   // +24
     boost::shared_ptr<std::string> m_stringValue40;   // +40
 };
+
+#if !defined(_MSC_VER)
+static_assert(sizeof(Program) == 0x38, "sizeof(Program) must be 0x38 (56 bytes)");
+#endif
 
 } // namespace Caver
 

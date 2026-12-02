@@ -26,17 +26,13 @@
 // vmaCreateAllocator (proven by the SwiftShader probe 2026-11-05).
 // Provide the POSIX pair explicitly so the allocator works at gnu++14
 // on every STL and platform; identical behaviour to VMA's own branch.
-#include <cstdlib>
+#include "../../../platform/OS.h"
+#include <cstddef>
 namespace {
 inline void* CaverVmaAlignedAlloc(size_t size, size_t alignment) {
-    if (alignment < sizeof(void*))
-        alignment = sizeof(void*);
-    void* pointer = 0;
-    if (posix_memalign(&pointer, alignment, size) == 0)
-        return pointer;
-    return 0;
+    return Caver::OS::AlignedAlloc(size, alignment);
 }
-inline void CaverVmaAlignedFree(void* ptr) { std::free(ptr); }
+inline void CaverVmaAlignedFree(void* ptr) { Caver::OS::AlignedFree(ptr); }
 } // namespace
 #define VMA_SYSTEM_ALIGNED_MALLOC(size, alignment) \
     CaverVmaAlignedAlloc((size), (alignment))
@@ -61,11 +57,13 @@ struct VulkanDevice {
     VkPhysicalDeviceFeatures features;
     VkPhysicalDeviceMemoryProperties memoryProperties;
     VmaAllocator allocator;
+    VkPipelineCache pipelineCache = VK_NULL_HANDLE;
     // True when a surface was supplied and the present queue was
     // validated against it. False for a device-only (headless) init,
     // where presentQueue aliases the graphics queue.
     bool hasSurface;
     bool initialized;
+    bool ownsHandles = true;
 
     VulkanDevice()
         : instance(VK_NULL_HANDLE),
@@ -93,6 +91,11 @@ struct VulkanDevice {
 // when the layer is present; its absence is not an error.
 bool VulkanDeviceInit(VulkanDevice* device, VkSurfaceKHR surface,
                       bool enableValidation);
+
+// Uses the host's device and graphics queue. The host retains their ownership.
+bool VulkanDeviceAdopt(VulkanDevice* device, VkInstance instance,
+                       VkPhysicalDevice physicalDevice, VkDevice logicalDevice,
+                       VkQueue queue, unsigned int family);
 
 // Destroys the allocator, device and instance. Safe on a
 // default-constructed or partially-initialized device.

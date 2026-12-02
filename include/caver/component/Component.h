@@ -24,6 +24,7 @@
 #include "../core/Rectangle.h"
 #include "../core/Binding.h"
 #include "../core/BindingValue.h"
+#include "../core/SizedString.h"
 
 namespace Caver {
 
@@ -59,6 +60,9 @@ public:
           m_object(0),
           m_flag48(false)
     {
+#if defined(CAVER_EXPT)
+        m_outletsPtr = new std::map<int, ComponentOutletBinding>();
+#endif
     }
     Component(const Component&) = delete;
     Component& operator=(const Component&) = delete;
@@ -112,9 +116,21 @@ public:
     int m_field36;                                      // +36 — proto field 2 (Load copies it, Save writes it when != 0); name UNRECOVERED
     SceneObject* m_object;                              // +40
     bool m_flag48;                                      // +48 — name UNRECOVERED
+#if defined(CAVER_EXPT)
+    SizedString m_label;                                // +56 (24 bytes in libc++)
+    std::map<int, ComponentOutletBinding>* m_outletsPtr;// +80 (8 bytes)
+    char _pad_outlets[16];                              // +88 (16 bytes)
+    std::map<int, ComponentOutletBinding>& outlets() { return *m_outletsPtr; }
+    const std::map<int, ComponentOutletBinding>& outlets() const { return *m_outletsPtr; }
+#else
     std::string m_label;                                // +56 (proto "label")
     std::map<int, ComponentOutletBinding> m_outlets;    // +80 — sizeof(Component) == 104 (HealthComponent's first member sits at +104, proven by its dtor releasing that pointer)
+#endif
 };
+
+#if defined(CAVER_EXPT)
+static_assert(sizeof(Component) == 104, "sizeof(Component) must be 104");
+#endif
 
 } // namespace Caver
 

@@ -92,6 +92,8 @@ public:
     void Draw(RenderingContext* context, const Rectangle& rect,
               const Matrix4& matrix);
 
+    friend class Scene;
+
 private:
     ComponentOutlet<ShapeComponent> m_boundsShape;           // +104
     Rectangle m_localAABB;                                   // +128

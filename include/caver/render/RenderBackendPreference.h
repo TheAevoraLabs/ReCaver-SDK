@@ -79,6 +79,32 @@ bool RenderBackendPreferenceSave(const std::string& directory,
 // the no-op lives here for every other build.
 void RenderBackendRequestActivitySwitch(bool useVulkan);
 
+// Graphics quality presets for the GL3 / Vulkan remastered pipeline.
+// Persisted in graphics_preset.txt next to options.gopt (never touches
+// golden GameOptions layout).
+enum GraphicsQualityPreset {
+    kGraphicsPresetProVanilla = 0,
+    kGraphicsPresetPerformance = 1,
+    kGraphicsPresetBalanced = 2,
+    kGraphicsPresetHigh = 3,
+    kGraphicsPresetUltra = 4,
+    kGraphicsPresetCount = 5
+};
+
+const char* GraphicsQualityPresetName(GraphicsQualityPreset preset);
+const char* GraphicsQualityPresetToken(GraphicsQualityPreset preset);
+bool GraphicsQualityPresetFromToken(const std::string& token,
+                                    GraphicsQualityPreset* out);
+GraphicsQualityPreset GraphicsQualityNextPreset(GraphicsQualityPreset current);
+bool GraphicsQualityPresetFromEnv(GraphicsQualityPreset* out);
+bool GraphicsQualityPresetLoad(const std::string& directory,
+                               GraphicsQualityPreset* out);
+bool GraphicsQualityPresetSave(const std::string& directory,
+                               GraphicsQualityPreset preset);
+
+bool ProVanillaMSAAEnabled();
+bool SetProVanillaMSAAEnabled(bool enabled);
+
 } // namespace Caver
 
 #endif // CAVER_RENDER_RENDERBACKENDPREFERENCE_H

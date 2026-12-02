@@ -5,6 +5,8 @@
 #ifndef CAVER_TERMINALSERVER_H
 #define CAVER_TERMINALSERVER_H
 
+#include "../../platform/OS.h"
+
 #include <string>
 #include <vector>
 #include <queue>
@@ -43,13 +45,13 @@ private:
     TerminalServer& operator=(const TerminalServer&);
 
     void NetworkThreadFunc();
-    void HandleClientData(int clientFd, const char* data, size_t size);
+    void HandleClientData(Caver::OS::SocketHandle clientFd, const char* data, size_t size);
     void ExecuteCommand(const std::string& command, lua_State* L, ProgramState* programState, GameViewController* viewController);
 
     std::atomic<bool> m_running;
     std::atomic<int> m_port;
-    int m_serverFd;
-    int m_activeClientFd;
+    Caver::OS::SocketHandle m_serverFd;
+    Caver::OS::SocketHandle m_activeClientFd;
     std::thread m_networkThread;
 
     std::mutex m_queueMutex;

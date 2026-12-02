@@ -24,8 +24,10 @@ public:
     ShadowAtlas();
     ~ShadowAtlas();
 
-    // Falls back to 2048 if the requested size cannot be allocated.
+    // Falls back down to 1024 if the requested size cannot be allocated.
     bool Init(int resolution = 4096);
+    bool Resize(int resolution);
+    bool Reinit(int resolution) { return Resize(resolution); }
     void Destroy();
 
     // Builds the light matrix and binds the shadow depth FBO.

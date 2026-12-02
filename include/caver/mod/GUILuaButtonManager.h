@@ -41,7 +41,7 @@ private:
     GUILuaButtonManager();
     ~GUILuaButtonManager() = default;
 
-    std::mutex m_mutex;
+    std::recursive_mutex* m_mutex;
     std::vector<boost::shared_ptr<GUILuaButton>> m_buttons;
     int m_nextId;
 };

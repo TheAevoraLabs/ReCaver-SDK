@@ -58,6 +58,9 @@ class RenderingProgram;
 class Texture;
 class VertexArrayObject;
 class GUIWindowFramebuffer;
+#if defined(CAVER_EXPT)
+struct ProgramsMap;
+#endif
 
 // Free helpers implemented by the platform/render glue (not members):
 void BindBackgroundGLContext();
@@ -72,6 +75,7 @@ class RenderingContext {
 
 public:
     explicit RenderingContext(RenderingAPI api);
+    ~RenderingContext();
 
     static RenderingContext* CurrentContext();
     static RenderingContext* SetCurrentContext(RenderingContext* context);
@@ -88,6 +92,16 @@ public:
     void SetAlpha(float alpha);
     void SetMatrix(const Matrix4& matrix);
     void SetProjectionMatrix(const Matrix4& matrix);
+    const Matrix4& ModelViewMatrix() const { return m_modelViewMatrix; }
+    bool BlendingEnabled() const { return m_blendingEnabled; }
+    bool CullFaceEnabled() const { return m_cullFaceEnabled; }
+    bool DepthWriteEnabled() const { return m_depthWriteEnabled; }
+    bool TexturingEnabled() const { return m_texturingEnabled; }
+    bool LightingEnabled() const { return m_lightingEnabled; }
+    bool DepthTestEnabled() const { return m_depthTestEnabled; }
+    unsigned int BlendSource() const { return m_blendSrc; }
+    unsigned int BlendDestination() const { return m_blendDst; }
+    const Matrix4& ProjectionMatrix() const { return m_projectionMatrix; }
     void SetIdentityMatrix();
 
     void SetBlendFunc(unsigned int src, unsigned int dst);
@@ -134,6 +148,8 @@ public:
                                  int stride, const void* pointer);
 
     void PrepareForDrawing();
+    void BeginUIBatch();
+    void EndUIBatch();
     void DrawArrays(int mode, int first, int count);
     void DrawElements(int mode, int count, DataType type,
                       const void* indices);
@@ -144,12 +160,25 @@ public:
     void FillRect(const Rectangle& rect, const Color* colors, float depth);
     void FillRect(const Rectangle& rect, const Color& color, float depth);
 
+    const Rectangle& Viewport() const { return m_viewport; }
+    RenderingAPI API() const { return m_api; }
+    float ViewScale() const { return m_unknown64; }
+    void SetViewScale(float scale) { m_unknown64 = scale; }
+    float Unknown68() const { return m_unknown68; }
+    void SetUnknown68(float v) { m_unknown68 = v; }
+
 private:
     void SetEnabledVertexAttribArraysImpl(unsigned int* arrays, int count);
     void FlushPendingDrawState();
+    void FlushUIBatch();
 
     RenderingAPI m_api;                                     // +0
+#if defined(CAVER_EXPT)
+    ProgramsMap* m_programsMap;                             // +8
+    char _pad_programs[16];                                 // +16
+#else
     std::map<unsigned int, boost::shared_ptr<RenderingProgram>> m_programs; // +8
+#endif
     boost::shared_ptr<RenderingProgram> m_currentProgram;   // +32
     Rectangle m_viewport;                                   // +48
     float m_unknown64;                                      // +64 = 1.0

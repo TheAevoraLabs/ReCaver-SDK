@@ -37,6 +37,7 @@ struct Bone {
 
 class Skeleton {
 public:
+    enum { kGltfPoseStride = 10, kGltfScaleOffset = 7 };
     explicit Skeleton(int numBones);
     ~Skeleton();
 

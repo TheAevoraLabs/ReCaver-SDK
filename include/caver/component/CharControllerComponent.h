@@ -59,6 +59,7 @@ public:
     void RegisterLibrary();
     void SetInitialAnimationControllerState();
     CharAnimControllerComponent* animationController();
+    void UpdateCharacter(float deltaTime, bool drivenBy3D);
 
     // Non-virtual, worker B (declared here; defined in
     // CharControllerComponentB.cpp):
@@ -88,6 +89,42 @@ public:
     bool CanPickup();
     bool CanBeginCasting();
     void Use();
+
+    // ---- typed helpers for internal layout fields ----
+    void* rightHandBone() const {
+        return *reinterpret_cast<void* const*>(&m_field696);
+    }
+    void setRightHandBone(void* bone) {
+        *reinterpret_cast<void**>(&m_field696) = bone;
+    }
+    void* leftHandBone() const {
+        return *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(&m_field696) + 8);
+    }
+    void setLeftHandBone(void* bone) {
+        *reinterpret_cast<void**>(reinterpret_cast<char*>(&m_field696) + 8) = bone;
+    }
+
+    float pickupOffsetY() const {
+        return *reinterpret_cast<const float*>(&m_field736);
+    }
+    void setPickupOffsetY(float y) {
+        *reinterpret_cast<float*>(&m_field736) = y;
+    }
+
+    int moveDirectionTarget() const {
+        return *reinterpret_cast<const int*>(&m_field560);
+    }
+    void setMoveDirectionTarget(int dir) {
+        *reinterpret_cast<int*>(&m_field560) = dir;
+        m_field560.y = 0.0f;
+    }
+
+    // Stun/action cooldown timer (+752, m_cooldown) and movement auto-facing
+    // gate (+573, m_field573; Update skips SetFacingDirection when false).
+    float stunTime() const { return m_cooldown; }
+    void SetStunTime(float seconds) { m_cooldown = seconds; }
+    bool movementFacingLock() const { return !m_field573; }
+    void SetMovementFacingLock(bool locked) { m_field573 = !locked; }
 
     // ---- layout (offsets proven; see results file for evidence) ----
     ComponentOutlet<EntityComponent> m_entityOutlet;                        // +104  BindOutlet 0 "entity"
@@ -172,10 +209,17 @@ public:
     float m_cooldown;                                                       // +752 (desktop agrees)
     int m_field756;                                                         // +756
     float m_field760;                                                       // +760
-    char _pad764[4];
+    bool m_isRemotePuppet = false;
+    char _pad765[3] = {0, 0, 0};
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(CharControllerComponent) == 0x300, "CharControllerComponent sizeof must be 0x300");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(CharControllerComponent) == 0x300, "CharControllerComponent sizeof must be 0x300");
+#endif
 
 } // namespace Caver
 

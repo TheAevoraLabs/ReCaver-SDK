@@ -76,6 +76,7 @@ public:
     boost::shared_ptr<Mesh> GenerateSurfaceMeshWithRoundHat(
         float minNormalY, float hatA, float hatB, float hatC);
     boost::shared_ptr<Mesh> GenerateFrontMesh();
+    boost::shared_ptr<Mesh> GenerateFrontMesh(const unsigned short* triangles);
 
     Polygon* m_polygon;               // +0
     const float* m_field8;            // +8 UNRECOVERED name

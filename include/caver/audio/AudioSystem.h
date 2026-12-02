@@ -101,6 +101,8 @@ public:
 
     void Update(float deltaTime);
 
+    friend class GameViewController;
+
 private:
     void* m_device;  // +0 (ALCdevice*)
     void* m_context; // +8 (ALCcontext*)

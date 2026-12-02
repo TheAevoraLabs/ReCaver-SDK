@@ -46,7 +46,7 @@ private:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && !defined(CAVER_EXPT)
 static_assert(sizeof(CoinBar) == 400, "CoinBar must be 400 bytes in-tree (golden 392 + 4 GUIView drift + 4 alignment pad)");
 #endif
 

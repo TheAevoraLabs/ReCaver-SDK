@@ -27,6 +27,7 @@
 #include "MeshData.h"
 #include "../render/VertexArrayObject.h"
 #include <boost/shared_ptr.hpp>
+#include <vector>
 
 namespace Caver {
 
@@ -47,6 +48,9 @@ public:
     void CopyAllData();
     void CopyData(const MeshData& dst, const MeshData& src);
     void SkinWithBoneMatrices(const Matrix4* matrices);
+#ifndef CAVER_ORIGINAL
+    void SkinWithBoneMatrices(const Matrix4* matrices, const std::vector<float>& morphWeights);
+#endif
     void UpdateFaceNormals();
 
     // Draw counters, read by DebugInfoOverlay. Declared static: the
@@ -67,6 +71,9 @@ public:
     Mesh* GetMesh() const { return m_mesh.get(); }
 
 private:
+#ifndef CAVER_ORIGINAL
+    void SkinImportedVertices(const Matrix4* matrices, const float* morphWeights);
+#endif
     boost::shared_ptr<Mesh> m_mesh;   // +0
     bool m_field16;                   // +16
     unsigned char m_pad17[7];

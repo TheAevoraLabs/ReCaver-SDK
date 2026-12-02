@@ -23,6 +23,8 @@
 
 namespace Caver {
 
+class Body3DComponent;
+
 class SceneObject;
 
 // Collision message payload, laid out from
@@ -63,6 +65,7 @@ public:
     void Update(float deltaTime);
     void UpdateSpeedComponents(float deltaTime);
     void UpdateObjectState(float deltaTime);
+    void UpdateObjectState(float deltaTime, Body3DComponent* body);
     float AdjustGroundCollisionVector(Vector2* vector, float* magnitude);
     void HandleGroundCollision(const CollisionMessageData& data);
 

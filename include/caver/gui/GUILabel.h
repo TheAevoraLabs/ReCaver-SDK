@@ -48,6 +48,7 @@
 #include "GUIEventTypes.h"
 #include "GUIView.h"
 #include "../core/Color.h"
+#include "../core/SizedString.h"
 #include "../core/Vector2.h"
 
 namespace Caver {
@@ -82,7 +83,11 @@ public:
     Rectangle BoundsForCharacterAtIndex(int index);
 
     boost::shared_ptr<Font> font;                 // +256
+#if defined(CAVER_EXPT)
+    SizedString text;                             // +272
+#else
     std::string text;                             // +272
+#endif
     Color textColor;                              // +296
     char _pad300[4];                              // +300
     boost::shared_ptr<GradientColor> gradient;    // +304
@@ -97,6 +102,19 @@ public:
     char _pad357[3];                              // +357
     Vector2 field360;                             // +360 (name UNRECOVERED)
 };
+
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(GUILabel) == 368, "GUILabel size must be 368 bytes");
+static_assert(offsetof(GUILabel, font) == 256, "font offset must be 256");
+static_assert(offsetof(GUILabel, text) == 272, "text offset must be 272");
+static_assert(offsetof(GUILabel, textColor) == 296, "textColor offset must be 296");
+static_assert(offsetof(GUILabel, gradient) == 304, "gradient offset must be 304");
+static_assert(offsetof(GUILabel, fontText) == 320, "fontText offset must be 320");
+static_assert(offsetof(GUILabel, horizontalTextAlignment) == 336, "horizontalTextAlignment offset must be 336");
+static_assert(offsetof(GUILabel, verticalTextAlignment) == 340, "verticalTextAlignment offset must be 340");
+static_assert(offsetof(GUILabel, field348) == 348, "field348 offset must be 348");
+static_assert(offsetof(GUILabel, field360) == 360, "field360 offset must be 360");
+#endif
 
 } // namespace Caver
 

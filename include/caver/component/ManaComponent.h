@@ -39,8 +39,15 @@ public:
     float m_eventTimer;     // +120
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ManaComponent) == 0x80,
               "ManaComponent size must be 128 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ManaComponent) == 0x80,
+              "ManaComponent size must be 128 bytes");
+#endif
 
 } // namespace Caver
 

@@ -40,6 +40,7 @@
 #include "../core/Vector3.h"
 #include <boost/intrusive_ptr.hpp>
 #include <boost/scoped_ptr.hpp>
+#include <cstdint>
 #include <boost/shared_ptr.hpp>
 #include <string>
 
@@ -95,8 +96,27 @@ public:
     void Draw(RenderingContext* context, const Matrix4& transform,
               bool flag) const;
     Matrix4 WorldMatrix() const;
+    bool HasStaticModelCollision() const;
+    void BuildStaticModelCollision(std::vector<Vector3>& vertices, std::vector<uint32_t>& indices) const;
+    void BuildStaticGLBCollision(std::vector<Vector3>& vertices,
+                                 std::vector<uint32_t>& indices) const;
+    void BuildSolidCollision(std::vector<Vector3>& vertices, std::vector<uint32_t>& indices) const;
 
+private:
+    void BuildStaticCollision(std::vector<Vector3>& vertices, std::vector<uint32_t>& indices,
+                              bool allowPOD) const;
+
+public:
+
+#if defined(CAVER_EXPT)
+    std::string* m_modelNamePtr;                        // +104
+    char _pad_modelName[16];                            // +112
+    std::string& ModelName() { return *m_modelNamePtr; }
+    const std::string& ModelName() const { return *m_modelNamePtr; }
+#define m_modelName ModelName()
+#else
     std::string m_modelName;                            // +104
+#endif
     boost::shared_ptr<const Model> m_model;             // +128
     boost::scoped_ptr<ModelInstance> m_modelInstance;   // +144 (proven
         // by the null-then-delete reset dances in setModelName /
@@ -125,6 +145,16 @@ public:
     bool m_field326;                                    // +326
     unsigned char m_pad327[1];
 };
+
+#if defined(CAVER_EXPT)
+static_assert(sizeof(ModelComponent) == 328, "sizeof(ModelComponent) must be 328");
+static_assert(offsetof(ModelComponent, m_modelInstance) == 144, "m_modelInstance offset must be 144");
+static_assert(offsetof(ModelComponent, m_transparent) == 164, "m_transparent offset must be 164");
+static_assert(offsetof(ModelComponent, m_diffuseColor) == 168, "m_diffuseColor offset must be 168");
+static_assert(offsetof(ModelComponent, m_field184) == 184, "m_field184 offset must be 184");
+static_assert(offsetof(ModelComponent, m_flashActive) == 317, "m_flashActive offset must be 317");
+static_assert(offsetof(ModelComponent, m_field326) == 326, "m_field326 offset must be 326");
+#endif
 
 } // namespace Caver
 

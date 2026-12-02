@@ -39,6 +39,8 @@
 #include "VulkanDevice.h"
 #include "VulkanPlatform.h"
 #include <vulkan/vulkan.h>
+#include <array>
+#include <vector>
 
 namespace Caver {
 
@@ -55,20 +57,19 @@ struct VulkanSwapchain {
     // superseded).
     static const int kMaxFramesInFlight = 2;
 
-    // The frame harness is double-buffered (2 frames in flight), but the
-    // driver may hand back more swapchain images than that (minImageCount
-    // is driver-chosen); image storage is sized for up to 4 images and
-    // framebuffers are per (image, frame), indexed by the acquired
-    // imageIndex and the current frame.
-    static const int kMaxSwapchainImages = 4;
+    // Presentation resources follow the actual swapchain image count.
 
     VkSurfaceKHR surface; // borrowed, not owned
     VkSwapchainKHR swapchain;
     VkFormat format;
     VkExtent2D extent;
+    // Active HDR render area inside the native-size frame attachment.
+    VkExtent2D worldExtent{};
+    bool hosted = false;
+    VmaAllocation hostedAllocation = VK_NULL_HANDLE;
     unsigned int imageCount;
-    VkImage images[kMaxSwapchainImages];
-    VkImageView imageViews[kMaxSwapchainImages];
+    std::vector<VkImage> images;
+    std::vector<VkImageView> imageViews;
     // MSAA HDR render pass (colour + depth + resolve).
     VkRenderPass renderPass;
     // Phase 5 resume pass: identical attachments, but colour + depth
@@ -89,14 +90,14 @@ struct VulkanSwapchain {
     VkImage hdrImages[kMaxFramesInFlight];
     VmaAllocation hdrAllocs[kMaxFramesInFlight];
     VkImageView hdrViews[kMaxFramesInFlight];
-    VkFramebuffer hdrFramebuffers[kMaxSwapchainImages][kMaxFramesInFlight];
-    VkFramebuffer
-        hdrResumeFramebuffers[kMaxSwapchainImages][kMaxFramesInFlight];
+    std::vector<std::array<VkFramebuffer, kMaxFramesInFlight>> hdrFramebuffers;
+    std::vector<std::array<VkFramebuffer, kMaxFramesInFlight>> hdrResumeFramebuffers;
     // Post on/off, chosen once at backend init (before the first
     // frame) from CAVER_VULKAN_POST. Selects the HDR vs direct pass
     // in BeginFrame/BeginResumePass. False by default.
     bool postEnabled;
     VkFormat colorFormat; // RGBA16F
+    bool sampledDepth = false;
     VkFormat depthFormat; // D32_SFLOAT (fallbacks at init)
     VkSampleCountFlagBits msaaSamples;
     // Per-frame MSAA colour + depth images and views.
@@ -107,9 +108,9 @@ struct VulkanSwapchain {
     VmaAllocation depthAllocs[kMaxFramesInFlight];
     VkImageView depthViews[kMaxFramesInFlight];
     // Framebuffers[imageIndex][frameIndex].
-    VkFramebuffer framebuffers[kMaxSwapchainImages][kMaxFramesInFlight];
+    std::vector<std::array<VkFramebuffer, kMaxFramesInFlight>> framebuffers;
     // Resume-pass framebuffers (same attachments, resume render pass).
-    VkFramebuffer resumeFramebuffers[kMaxSwapchainImages][kMaxFramesInFlight];
+    std::vector<std::array<VkFramebuffer, kMaxFramesInFlight>> resumeFramebuffers;
     // True while the main pass (initial or resume) is open in the
     // current frame's command buffer. The shadow pass (Phase 5) and
     // the post display pass (Phase 7) suspend/resume it through
@@ -119,8 +120,12 @@ struct VulkanSwapchain {
     VkCommandPool commandPools[kMaxFramesInFlight];
     VkCommandBuffer commandBuffers[kMaxFramesInFlight];
     VkSemaphore imageAvailableSemaphores[kMaxFramesInFlight];
-    VkSemaphore renderFinishedSemaphores[kMaxFramesInFlight];
+    std::vector<VkSemaphore> renderFinishedSemaphores;
     VkFence inFlightFences[kMaxFramesInFlight];
+    VkQueryPool timestampPool = VK_NULL_HANDLE;
+    unsigned int timestampBits = 0;
+    bool timestampsSubmitted[kMaxFramesInFlight]{};
+    float completedGpuMs = -1.0f;
     int currentFrame;
     unsigned int imageIndex;
     bool frameBegun;
@@ -174,16 +179,6 @@ struct VulkanSwapchain {
         clearColor[1] = kVulkanClearColor[1];
         clearColor[2] = kVulkanClearColor[2];
         clearColor[3] = kVulkanClearColor[3];
-        for (int i = 0; i < kMaxSwapchainImages; ++i) {
-            images[i] = VK_NULL_HANDLE;
-            imageViews[i] = VK_NULL_HANDLE;
-            for (int j = 0; j < kMaxFramesInFlight; ++j) {
-                framebuffers[i][j] = VK_NULL_HANDLE;
-                resumeFramebuffers[i][j] = VK_NULL_HANDLE;
-                hdrFramebuffers[i][j] = VK_NULL_HANDLE;
-                hdrResumeFramebuffers[i][j] = VK_NULL_HANDLE;
-            }
-        }
         for (int i = 0; i < kMaxFramesInFlight; ++i) {
             msaaImages[i] = VK_NULL_HANDLE;
             msaaAllocs[i] = VK_NULL_HANDLE;
@@ -197,7 +192,6 @@ struct VulkanSwapchain {
             commandPools[i] = VK_NULL_HANDLE;
             commandBuffers[i] = VK_NULL_HANDLE;
             imageAvailableSemaphores[i] = VK_NULL_HANDLE;
-            renderFinishedSemaphores[i] = VK_NULL_HANDLE;
             inFlightFences[i] = VK_NULL_HANDLE;
         }
     }
@@ -239,14 +233,23 @@ bool VulkanSwapchainCreateHeadlessSurface(VkInstance instance,
 // plus the MSAA render pass, per-frame MSAA/depth images,
 // framebuffers and the per-frame sync harness. Present mode: FIFO on
 // Android, MAILBOX preferred with FIFO fallback on desktop. MSAA is
-// 8x on desktop and 4x on mobile, clamped down by device support
+// 4x, clamped down by device support
 // (format support + framebuffer sample counts); the chosen count is
 // readable via VulkanSwapchainMsaaSamples and is what the pipelines
 // must be created with. False on any failure (partial state torn
 // down).
+inline VkImageLayout VulkanSwapchainOutputLayout(const VulkanSwapchain* swapchain) {
+    return swapchain->hosted ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
+                             : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+}
+bool VulkanSwapchainInitHosted(VulkanSwapchain* swapchain, const VulkanDevice* device,
+                               unsigned int width, unsigned int height, bool enablePost,
+                               bool enableDirectMSAA);
+
 bool VulkanSwapchainInit(VulkanSwapchain* swapchain,
                          const VulkanDevice* device, VkSurfaceKHR surface,
-                         unsigned int width, unsigned int height);
+                         unsigned int width, unsigned int height, bool enablePost,
+                         bool enableDirectMSAA);
 
 // Destroys the swapchain, views, render pass, framebuffers, MSAA and
 // depth images, command pools and sync objects. Does NOT destroy the

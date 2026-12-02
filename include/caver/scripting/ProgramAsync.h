@@ -15,6 +15,18 @@ public:
     static void RegisterLibrary(ProgramState* state);
     static void Update(float deltaTime);
     static void Reset();
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    class EditorScope {
+    public:
+        explicit EditorScope(ProgramState* state);
+        ~EditorScope();
+        EditorScope(const EditorScope&) = delete;
+        EditorScope& operator=(const EditorScope&) = delete;
+    private:
+        ProgramState* m_previous;
+    };
+    static void ForgetEditorState(ProgramState* state);
+#endif
 };
 
 } // namespace Caver

@@ -5,17 +5,23 @@
 #ifndef CAVER_GLBLOADER_H
 #define CAVER_GLBLOADER_H
 
+#include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
-#include <string>
-#include <vector>
 #include <cstdint>
+#include <map>
 #include <memory>
+#include <string>
+#include <tuple>
+#include <vector>
 
 struct cgltf_data;
-struct cgltf_skin;
+struct cgltf_accessor;
 struct cgltf_primitive;
 struct cgltf_node;
 struct cgltf_animation;
+struct cgltf_image;
+struct cgltf_texture_view;
+struct cgltf_sampler;
 
 namespace Caver {
 
@@ -23,12 +29,23 @@ class KeyframeAnimation;
 class Mesh;
 class Model;
 class Skeleton;
+class Texture;
 
 struct GLBFlattenedPrimitive {
     cgltf_primitive* prim;
     cgltf_node* node;
     float worldMatrix[16];
     std::string name;
+};
+
+struct GLBNodeInfo {
+    std::size_t index;
+    std::size_t parent;
+    std::string name;
+    float localMatrix[16];
+    std::size_t firstPrimitive;
+    std::size_t primitiveCount;
+    std::string extrasJson;
 };
 
 class GLBLoader {
@@ -49,26 +66,47 @@ public:
     boost::shared_ptr<Mesh> CreateMesh(int meshIndex);
     boost::shared_ptr<Skeleton> CreateSkeleton();
 
-    // Animation baking
+    // Authored skeletal animation and bind pose adapters
     boost::shared_ptr<KeyframeAnimation> CreateAnimationFromFile(const std::string& file);
     boost::shared_ptr<KeyframeAnimation> CreateAnimationByName(const std::string& clipName);
     boost::shared_ptr<KeyframeAnimation> CreateAnimationByIndex(int animIndex);
     boost::shared_ptr<KeyframeAnimation> CreateRestPose();
 
     std::vector<std::string> AnimationNames() const;
+    // Source indices survive flattening and allow editor picks to map back to glTF.
+    // Parent and firstPrimitive are SIZE_MAX when absent.
+    std::vector<GLBNodeInfo> NodeInfo() const;
+    std::vector<std::string> RequiredExtensions() const;
 
 private:
     void CollectNodes(cgltf_node* node, const float* parentMatrix);
     void SetupPrimitives();
-    void SampleNodeTRS(cgltf_animation* anim, cgltf_node* node, float time, float* posOut, float* rotOut);
-    boost::shared_ptr<KeyframeAnimation> BakeExternalAnimation(cgltf_animation* anim);
+    void SetupSkeleton();
+    boost::intrusive_ptr<Texture> LoadTextureFromView(const cgltf_texture_view* tv, bool forceOpaqueAlpha = false);
+    boost::intrusive_ptr<Texture> GetWhiteTexture();
+    int FindAnimationIndex(const std::string& name) const;
+    boost::shared_ptr<KeyframeAnimation> BuildSkeletalAnimation(
+        const cgltf_animation* animation, bool retargetByName = false);
 
     std::string m_name;
     std::string m_textureBaseName;
     std::vector<uint8_t> m_buffer;
     cgltf_data* m_data;
-    cgltf_skin* m_skin;
+    struct Joint {
+        const cgltf_node* node;
+        const cgltf_accessor* inverseBind;
+        size_t bindIndex;
+        int parent;
+    };
+    std::vector<Joint> m_bones;
+    std::vector<int> m_skinOffsets;
+    std::vector<int> m_rigidBones;
+    std::vector<size_t> m_morphOffsets;
+    std::vector<float> m_morphDefaults;
     std::vector<GLBFlattenedPrimitive> m_primitives;
+    std::map<std::tuple<const cgltf_image*, const cgltf_sampler*, bool>, boost::intrusive_ptr<Texture>> m_embeddedTextures;
+    boost::intrusive_ptr<Texture> m_whiteTexture;
+
 };
 
 } // namespace Caver

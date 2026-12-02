@@ -2,6 +2,7 @@
 #define CAVER_PARTICLECOMPONENT_H
 
 #include "Component.h"
+#include "../core/SizedString.h"
 #include "../render/Texture.h"
 #include "../animation/ParticleSystem.h"
 #include <boost/intrusive_ptr.hpp>
@@ -38,7 +39,11 @@ public:
     void SetSize(float size);
     void AddTypeToParticleSystem(ParticleSystem* particleSystem);
 
+#if defined(CAVER_EXPT)
+    SizedString m_textureName;                    // +104
+#else
     std::string m_textureName;                    // +104
+#endif
     boost::intrusive_ptr<Texture> m_texture;      // +128
     float m_size;                                 // +136
     float m_width;                                // +140
@@ -49,9 +54,14 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(ParticleComponent) == 0x98,
               "ParticleComponent size must be 152 bytes");
+static_assert(offsetof(ParticleComponent, m_texture) == 128, "m_texture offset must be 128");
+static_assert(offsetof(ParticleComponent, m_size) == 136, "m_size offset must be 136");
+static_assert(offsetof(ParticleComponent, m_width) == 140, "m_width offset must be 140");
+static_assert(offsetof(ParticleComponent, m_height) == 144, "m_height offset must be 144");
+static_assert(offsetof(ParticleComponent, m_field148) == 148, "m_field148 offset must be 148");
 #endif
 
 } // namespace Caver

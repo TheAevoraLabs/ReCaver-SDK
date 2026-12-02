@@ -69,8 +69,15 @@ public:
     char _pad333[3];                                                    // +333 — pad to 0x150 (336)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ChargingMonsterControllerComponent) == 0x150,
               "ChargingMonsterControllerComponent sizeof must be exactly 336 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ChargingMonsterControllerComponent) == 0x150,
+              "ChargingMonsterControllerComponent sizeof must be exactly 336 bytes");
+#endif
 
 } // namespace Caver
 

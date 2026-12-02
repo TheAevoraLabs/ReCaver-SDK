@@ -63,6 +63,7 @@
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 #include <cstddef>
+#include <cstring>
 
 namespace Caver {
 

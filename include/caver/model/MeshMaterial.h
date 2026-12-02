@@ -15,6 +15,7 @@
 #define CAVER_MESHMATERIAL_H
 
 #include "../core/FloatColor.h"
+#include "../core/SizedString.h"
 #include "../render/Texture.h"
 #include <boost/intrusive_ptr.hpp>
 #include <string>
@@ -44,10 +45,20 @@ public:
                                                 //  Load stores it as a raw
                                                 //  dword, Save sets it)
     boost::intrusive_ptr<Texture> m_texture;    // +56
+#if defined(CAVER_EXPT)
+    SizedString m_string64;                     // +64 texture name (24 bytes in libc++)
+#else
     std::string m_string64;                     // +64 texture name (path
                                                 //  extension removed; set
                                                 //  by PODLoader::CreateMesh)
+#endif
 };
+
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(MeshMaterial) == 88, "sizeof(MeshMaterial) must be 88");
+static_assert(offsetof(MeshMaterial, m_texture) == 56, "m_texture offset must be 56");
+static_assert(offsetof(MeshMaterial, m_string64) == 64, "m_string64 offset must be 64");
+#endif
 
 } // namespace Caver
 

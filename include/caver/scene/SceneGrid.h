@@ -68,15 +68,20 @@ public:
     // and borrow `*objects` from m_objects.
     unsigned int GetObjectsInBounds(const Rectangle& bounds, void*** objects);
     unsigned int GetObjectsNearCamera(float range, void*** objects);
+    unsigned int GetObjectsNearCamera(Camera& camera, float range, void*** objects);
+    unsigned int GetAllObjects(void*** objects);
 
     // Golden 0x4FDF08: stores each layer's camera AABB for its z range
     // in the layer's visible-bounds rectangle.
     void UpdateVisibleAreasWithCamera(Camera* camera);
+    void UpdateVisibleAreasWithCamera(Camera* camera, bool drawAll);
 
     // Golden 0x4FE1B4: draws every layer in list order.
     void Draw(RenderingContext* context, const Matrix4& matrix);
 
 private:
+    unsigned int CollectNearCamera(Camera* camera, float range, void*** objects);
+
     // Golden 0x4FDB68: the first layer whose minDepth is below `depth`,
     // otherwise the last layer. The list is ordered as the scene adds
     // the slabs (nearest/shallowest first).

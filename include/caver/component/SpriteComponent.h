@@ -3,6 +3,7 @@
 
 #include "Component.h"
 #include "../core/Rectangle.h"
+#include "../core/SizedString.h"
 #include "../render/Sprite.h"
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
@@ -50,7 +51,11 @@ public:
 
     void Draw(RenderingContext* context, const Matrix4& transform) const;
 
+#if defined(CAVER_EXPT)
+    SizedString m_textureName;                          // +104
+#else
     std::string m_textureName;                          // +104
+#endif
     boost::shared_ptr<Sprite> m_sprite;                 // +128
     Rectangle m_localAABB;                              // +144
     bool m_flag160;                                     // +160
@@ -60,8 +65,11 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(SpriteComponent) == 168, "SpriteComponent size must be 168 bytes");
+static_assert(offsetof(SpriteComponent, m_sprite) == 128, "m_sprite offset must be 128");
+static_assert(offsetof(SpriteComponent, m_localAABB) == 144, "m_localAABB offset must be 144");
+static_assert(offsetof(SpriteComponent, m_flag160) == 160, "m_flag160 offset must be 160");
 #endif
 
 } // namespace Caver

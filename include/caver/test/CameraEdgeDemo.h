@@ -21,7 +21,7 @@
 #endif
 
 #if (defined(CAVER_DESKTOP) || (defined(__linux__) && !defined(ANDROID) && !defined(__ANDROID__)))
-#include <SDL2/SDL.h>
+#include <SDL3/SDL.h>
 #define CAVER_EDGE_DEMO_HAS_SDL 1
 #endif
 
@@ -47,9 +47,9 @@ public:
         static bool s_edgeDemoEnabled = false;
 
 #if defined(CAVER_EDGE_DEMO_HAS_SDL)
-        const Uint8* keyState = SDL_GetKeyboardState(nullptr);
+        const bool* keyState = SDL_GetKeyboardState(nullptr);
         static bool s_lastF9 = false;
-        bool curF9 = keyState ? (keyState[SDL_SCANCODE_F9] != 0) : false;
+        bool curF9 = keyState ? keyState[SDL_SCANCODE_F9] : false;
         if (curF9 && !s_lastF9) {
             s_edgeDemoEnabled = !s_edgeDemoEnabled;
         }
@@ -145,7 +145,7 @@ public:
 
         // 3. Mouse Screen-to-World Interactive Unprojection Cursor
 #if defined(CAVER_EDGE_DEMO_HAS_SDL)
-        int mouseX = 0, mouseY = 0;
+        float mouseX = 0.0f, mouseY = 0.0f;
         SDL_GetMouseState(&mouseX, &mouseY);
         int winW = 1280, winH = 720;
         SDL_Window* activeWin = SDL_GL_GetCurrentWindow();
@@ -154,7 +154,7 @@ public:
         }
 
         if (winW > 0 && winH > 0) {
-            Vector2 screenPt(static_cast<float>(mouseX), static_cast<float>(winH - mouseY));
+            Vector2 screenPt(mouseX, static_cast<float>(winH) - mouseY);
             Vector3 worldPos = camera->WorldPositionFromScreenPoint(screenPt,
                 Rectangle(0.0f, 0.0f, static_cast<float>(winW), static_cast<float>(winH)), 0.0f);
 

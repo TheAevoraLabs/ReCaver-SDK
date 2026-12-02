@@ -37,6 +37,7 @@ class Component;
 class ObjectTemplate;
 class ObjectLibrary;
 class SceneObject;
+class SceneObject_Orientation3D;
 class SceneObjectGroup;
 class Scene;
 class SpriteComponent;
@@ -127,6 +128,10 @@ class MeshMaterial;
 class Mesh;
 class PackedMesh;
 class UnpackedMesh;
+class Body3DComponent;
+class CharController3DComponent;
+class WorldWindComponent;
+class MonsterAI3DConfig;
 
 enum GroundMeshGeneratorComponent_Type {
   GroundMeshGeneratorComponent_Type_MESH_TYPE_PLAIN = 0,
@@ -251,6 +256,17 @@ bool MeshData_ValueType_IsValid(int value);
 const MeshData_ValueType MeshData_ValueType_ValueType_MIN = MeshData_ValueType_VALUE_TYPE_BYTE;
 const MeshData_ValueType MeshData_ValueType_ValueType_MAX = MeshData_ValueType_VALUE_TYPE_FLOAT;
 const int MeshData_ValueType_ValueType_ARRAYSIZE = MeshData_ValueType_ValueType_MAX + 1;
+
+enum SceneType {
+  SCENE_ORG = 0,
+  SCENE_25D = 1,
+  SCENE_3D = 2,
+  SCENE_2D = 3
+};
+bool SceneType_IsValid(int value);
+const SceneType SceneType_MIN = SCENE_ORG;
+const SceneType SceneType_MAX = SCENE_2D;
+const int SceneType_ARRAYSIZE = SceneType_MAX + 1;
 
 enum DamageType {
   DAMAGE_TYPE_ENEMY = 0,
@@ -441,17 +457,25 @@ class ObjectTemplate : public ::google::protobuf::MessageLite {
   inline float scaling() const;
   inline void set_scaling(float value);
   
+  // optional bool static_model_collision = 3;
+  inline bool has_static_model_collision() const;
+  inline void clear_static_model_collision();
+  static const int kStaticModelCollisionFieldNumber = 3;
+  inline bool static_model_collision() const;
+  inline void set_static_model_collision(bool value);
+  
   // @@protoc_insertion_point(class_scope:Caver.Proto.ObjectTemplate)
  private:
   mutable int _cached_size_;
   
   ::Caver::Proto::SceneObject* object_;
   float scaling_;
+  bool static_model_collision_;
   friend void  protobuf_AddDesc_Scene_2eproto();
   friend void protobuf_AssignDesc_Scene_2eproto();
   friend void protobuf_ShutdownFile_Scene_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(2 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(3 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -606,6 +630,107 @@ class ObjectLibrary : public ::google::protobuf::MessageLite {
 };
 // -------------------------------------------------------------------
 
+class SceneObject_Orientation3D : public ::google::protobuf::MessageLite {
+ public:
+  SceneObject_Orientation3D();
+  virtual ~SceneObject_Orientation3D();
+  
+  SceneObject_Orientation3D(const SceneObject_Orientation3D& from);
+  
+  inline SceneObject_Orientation3D& operator=(const SceneObject_Orientation3D& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  
+  static const SceneObject_Orientation3D& default_instance();
+  
+  void Swap(SceneObject_Orientation3D* other);
+  
+  // implements Message ----------------------------------------------
+  
+  SceneObject_Orientation3D* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const SceneObject_Orientation3D& from);
+  void MergeFrom(const SceneObject_Orientation3D& from);
+  void Clear();
+  bool IsInitialized() const;
+  
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  
+  ::std::string GetTypeName() const;
+  
+  // nested types ----------------------------------------------------
+  
+  // accessors -------------------------------------------------------
+  
+  // optional float x = 1;
+  inline bool has_x() const;
+  inline void clear_x();
+  static const int kXFieldNumber = 1;
+  inline float x() const;
+  inline void set_x(float value);
+  
+  // optional float y = 2;
+  inline bool has_y() const;
+  inline void clear_y();
+  static const int kYFieldNumber = 2;
+  inline float y() const;
+  inline void set_y(float value);
+  
+  // optional float z = 3;
+  inline bool has_z() const;
+  inline void clear_z();
+  static const int kZFieldNumber = 3;
+  inline float z() const;
+  inline void set_z(float value);
+  
+  // optional float w = 4 [default = 1];
+  inline bool has_w() const;
+  inline void clear_w();
+  static const int kWFieldNumber = 4;
+  inline float w() const;
+  inline void set_w(float value);
+  
+  // @@protoc_insertion_point(class_scope:Caver.Proto.SceneObject.Orientation3D)
+ private:
+  mutable int _cached_size_;
+  
+  float x_;
+  float y_;
+  float z_;
+  float w_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+  
+  ::google::protobuf::uint32 _has_bits_[(4 + 31) / 32];
+  
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+  
+  void InitAsDefaultInstance();
+  static SceneObject_Orientation3D* default_instance_;
+};
+// -------------------------------------------------------------------
+
 class SceneObject : public ::google::protobuf::MessageLite {
  public:
   SceneObject();
@@ -646,6 +771,8 @@ class SceneObject : public ::google::protobuf::MessageLite {
   ::std::string GetTypeName() const;
   
   // nested types ----------------------------------------------------
+  
+  typedef SceneObject_Orientation3D Orientation3D;
   
   // accessors -------------------------------------------------------
   
@@ -730,6 +857,13 @@ class SceneObject : public ::google::protobuf::MessageLite {
   inline const ::Caver::Proto::Program& on_load() const;
   inline ::Caver::Proto::Program* mutable_on_load();
   
+  // optional .Caver.Proto.SceneObject.Orientation3D orientation_3d = 11;
+  inline bool has_orientation_3d() const;
+  inline void clear_orientation_3d();
+  static const int kOrientation3DFieldNumber = 11;
+  inline const ::Caver::Proto::SceneObject_Orientation3D& orientation_3d() const;
+  inline ::Caver::Proto::SceneObject_Orientation3D* mutable_orientation_3d();
+  
   // @@protoc_insertion_point(class_scope:Caver.Proto.SceneObject)
  private:
   mutable int _cached_size_;
@@ -746,11 +880,12 @@ class SceneObject : public ::google::protobuf::MessageLite {
   ::Caver::Proto::Rectangle* local_aabb_;
   bool hidden_;
   ::Caver::Proto::Program* on_load_;
+  ::Caver::Proto::SceneObject_Orientation3D* orientation_3d_;
   friend void  protobuf_AddDesc_Scene_2eproto();
   friend void protobuf_AssignDesc_Scene_2eproto();
   friend void protobuf_ShutdownFile_Scene_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(10 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(11 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -986,6 +1121,13 @@ class Scene : public ::google::protobuf::MessageLite {
   inline const ::Caver::Proto::Program& on_load() const;
   inline ::Caver::Proto::Program* mutable_on_load();
   
+  // optional .Caver.Proto.SceneType scene_type = 6 [default = SCENE_ORG];
+  inline bool has_scene_type() const;
+  inline void clear_scene_type();
+  static const int kSceneTypeFieldNumber = 6;
+  inline Caver::Proto::SceneType scene_type() const;
+  inline void set_scene_type(Caver::Proto::SceneType value);
+  
   // @@protoc_insertion_point(class_scope:Caver.Proto.Scene)
  private:
   mutable int _cached_size_;
@@ -995,11 +1137,12 @@ class Scene : public ::google::protobuf::MessageLite {
   ::Caver::Proto::ObjectLibrary* object_library_;
   ::Caver::Proto::Rectangle* bounds_;
   ::Caver::Proto::Program* on_load_;
+  int scene_type_;
   friend void  protobuf_AddDesc_Scene_2eproto();
   friend void protobuf_AssignDesc_Scene_2eproto();
   friend void protobuf_ShutdownFile_Scene_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(5 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(6 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -10849,6 +10992,790 @@ class UnpackedMesh : public ::google::protobuf::MessageLite {
   void InitAsDefaultInstance();
   static UnpackedMesh* default_instance_;
 };
+// -------------------------------------------------------------------
+
+class Body3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  Body3DComponent();
+  virtual ~Body3DComponent();
+  
+  Body3DComponent(const Body3DComponent& from);
+  
+  inline Body3DComponent& operator=(const Body3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  
+  static const Body3DComponent& default_instance();
+  
+  void Swap(Body3DComponent* other);
+  
+  // implements Message ----------------------------------------------
+  
+  Body3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const Body3DComponent& from);
+  void MergeFrom(const Body3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+  
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  
+  ::std::string GetTypeName() const;
+  
+  // nested types ----------------------------------------------------
+  
+  // accessors -------------------------------------------------------
+  
+  // optional float capsule_radius = 1 [default = 15];
+  inline bool has_capsule_radius() const;
+  inline void clear_capsule_radius();
+  static const int kCapsuleRadiusFieldNumber = 1;
+  inline float capsule_radius() const;
+  inline void set_capsule_radius(float value);
+  
+  // optional float capsule_half_height = 2 [default = 20];
+  inline bool has_capsule_half_height() const;
+  inline void clear_capsule_half_height();
+  static const int kCapsuleHalfHeightFieldNumber = 2;
+  inline float capsule_half_height() const;
+  inline void set_capsule_half_height(float value);
+  
+  // optional int32 collision_layer = 3 [default = 2];
+  inline bool has_collision_layer() const;
+  inline void clear_collision_layer();
+  static const int kCollisionLayerFieldNumber = 3;
+  inline ::google::protobuf::int32 collision_layer() const;
+  inline void set_collision_layer(::google::protobuf::int32 value);
+  
+  // optional float mass = 4 [default = 70];
+  inline bool has_mass() const;
+  inline void clear_mass();
+  static const int kMassFieldNumber = 4;
+  inline float mass() const;
+  inline void set_mass(float value);
+  
+  // optional float step_height = 5 [default = 12];
+  inline bool has_step_height() const;
+  inline void clear_step_height();
+  static const int kStepHeightFieldNumber = 5;
+  inline float step_height() const;
+  inline void set_step_height(float value);
+  
+  // optional float floor_snap_length = 6 [default = 5];
+  inline bool has_floor_snap_length() const;
+  inline void clear_floor_snap_length();
+  static const int kFloorSnapLengthFieldNumber = 6;
+  inline float floor_snap_length() const;
+  inline void set_floor_snap_length(float value);
+  
+  // optional int32 mode = 7 [default = 0];
+  inline bool has_mode() const;
+  inline void clear_mode();
+  static const int kModeFieldNumber = 7;
+  inline ::google::protobuf::int32 mode() const;
+  inline void set_mode(::google::protobuf::int32 value);
+  
+  // optional int32 shape_type = 8 [default = 1];
+  inline bool has_shape_type() const;
+  inline void clear_shape_type();
+  static const int kShapeTypeFieldNumber = 8;
+  inline ::google::protobuf::int32 shape_type() const;
+  inline void set_shape_type(::google::protobuf::int32 value);
+  
+  static const int kExtensionFieldNumber = 561;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::Body3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.Body3DComponent)
+ private:
+  mutable int _cached_size_;
+  
+  float capsule_radius_;
+  float capsule_half_height_;
+  ::google::protobuf::int32 collision_layer_;
+  float mass_;
+  float step_height_;
+  float floor_snap_length_;
+  ::google::protobuf::int32 mode_;
+  ::google::protobuf::int32 shape_type_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+  
+  ::google::protobuf::uint32 _has_bits_[(8 + 31) / 32];
+  
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+  
+  void InitAsDefaultInstance();
+  static Body3DComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class CharController3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  CharController3DComponent();
+  virtual ~CharController3DComponent();
+  
+  CharController3DComponent(const CharController3DComponent& from);
+  
+  inline CharController3DComponent& operator=(const CharController3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  
+  static const CharController3DComponent& default_instance();
+  
+  void Swap(CharController3DComponent* other);
+  
+  // implements Message ----------------------------------------------
+  
+  CharController3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const CharController3DComponent& from);
+  void MergeFrom(const CharController3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+  
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  
+  ::std::string GetTypeName() const;
+  
+  // nested types ----------------------------------------------------
+  
+  // accessors -------------------------------------------------------
+  
+  // optional float acceleration = 1 [default = 1600];
+  inline bool has_acceleration() const;
+  inline void clear_acceleration();
+  static const int kAccelerationFieldNumber = 1;
+  inline float acceleration() const;
+  inline void set_acceleration(float value);
+  
+  // optional float deceleration = 2 [default = 2100];
+  inline bool has_deceleration() const;
+  inline void clear_deceleration();
+  static const int kDecelerationFieldNumber = 2;
+  inline float deceleration() const;
+  inline void set_deceleration(float value);
+  
+  // optional float gravity = 3 [default = -930];
+  inline bool has_gravity() const;
+  inline void clear_gravity();
+  static const int kGravityFieldNumber = 3;
+  inline float gravity() const;
+  inline void set_gravity(float value);
+  
+  // optional float look_sensitivity = 4 [default = 1];
+  inline bool has_look_sensitivity() const;
+  inline void clear_look_sensitivity();
+  static const int kLookSensitivityFieldNumber = 4;
+  inline float look_sensitivity() const;
+  inline void set_look_sensitivity(float value);
+  
+  // optional float attack_range = 5 [default = 32];
+  inline bool has_attack_range() const;
+  inline void clear_attack_range();
+  static const int kAttackRangeFieldNumber = 5;
+  inline float attack_range() const;
+  inline void set_attack_range(float value);
+  
+  // optional float attack_arc = 6 [default = 35];
+  inline bool has_attack_arc() const;
+  inline void clear_attack_arc();
+  static const int kAttackArcFieldNumber = 6;
+  inline float attack_arc() const;
+  inline void set_attack_arc(float value);
+  
+  // optional int32 attack_damage = 7 [default = 15];
+  inline bool has_attack_damage() const;
+  inline void clear_attack_damage();
+  static const int kAttackDamageFieldNumber = 7;
+  inline ::google::protobuf::int32 attack_damage() const;
+  inline void set_attack_damage(::google::protobuf::int32 value);
+  
+  // optional float attack_cooldown = 8 [default = 0.35];
+  inline bool has_attack_cooldown() const;
+  inline void clear_attack_cooldown();
+  static const int kAttackCooldownFieldNumber = 8;
+  inline float attack_cooldown() const;
+  inline void set_attack_cooldown(float value);
+  
+  // optional float fast_run_drag_threshold = 9 [default = 0.84];
+  inline bool has_fast_run_drag_threshold() const;
+  inline void clear_fast_run_drag_threshold();
+  static const int kFastRunDragThresholdFieldNumber = 9;
+  inline float fast_run_drag_threshold() const;
+  inline void set_fast_run_drag_threshold(float value);
+  
+  // optional float fast_run_acceleration = 10 [default = 2400];
+  inline bool has_fast_run_acceleration() const;
+  inline void clear_fast_run_acceleration();
+  static const int kFastRunAccelerationFieldNumber = 10;
+  inline float fast_run_acceleration() const;
+  inline void set_fast_run_acceleration(float value);
+  
+  // optional float jump_speed_scale = 11 [default = 1.46];
+  inline bool has_jump_speed_scale() const;
+  inline void clear_jump_speed_scale();
+  static const int kJumpSpeedScaleFieldNumber = 11;
+  inline float jump_speed_scale() const;
+  inline void set_jump_speed_scale(float value);
+  
+  static const int kExtensionFieldNumber = 562;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::CharController3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.CharController3DComponent)
+ private:
+  mutable int _cached_size_;
+  
+  float acceleration_;
+  float deceleration_;
+  float gravity_;
+  float look_sensitivity_;
+  float attack_range_;
+  float attack_arc_;
+  ::google::protobuf::int32 attack_damage_;
+  float attack_cooldown_;
+  float fast_run_drag_threshold_;
+  float fast_run_acceleration_;
+  float jump_speed_scale_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+  
+  ::google::protobuf::uint32 _has_bits_[(11 + 31) / 32];
+  
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+  
+  void InitAsDefaultInstance();
+  static CharController3DComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class WorldWindComponent : public ::google::protobuf::MessageLite {
+ public:
+  WorldWindComponent();
+  virtual ~WorldWindComponent();
+  
+  WorldWindComponent(const WorldWindComponent& from);
+  
+  inline WorldWindComponent& operator=(const WorldWindComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  
+  static const WorldWindComponent& default_instance();
+  
+  void Swap(WorldWindComponent* other);
+  
+  // implements Message ----------------------------------------------
+  
+  WorldWindComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const WorldWindComponent& from);
+  void MergeFrom(const WorldWindComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+  
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  
+  ::std::string GetTypeName() const;
+  
+  // nested types ----------------------------------------------------
+  
+  // accessors -------------------------------------------------------
+  
+  // optional bool enabled = 1 [default = true];
+  inline bool has_enabled() const;
+  inline void clear_enabled();
+  static const int kEnabledFieldNumber = 1;
+  inline bool enabled() const;
+  inline void set_enabled(bool value);
+  
+  // optional float wind_x = 2 [default = 5.5];
+  inline bool has_wind_x() const;
+  inline void clear_wind_x();
+  static const int kWindXFieldNumber = 2;
+  inline float wind_x() const;
+  inline void set_wind_x(float value);
+  
+  // optional float wind_z = 3 [default = 2.8];
+  inline bool has_wind_z() const;
+  inline void clear_wind_z();
+  static const int kWindZFieldNumber = 3;
+  inline float wind_z() const;
+  inline void set_wind_z(float value);
+  
+  // optional float gust_strength = 4 [default = 1];
+  inline bool has_gust_strength() const;
+  inline void clear_gust_strength();
+  static const int kGustStrengthFieldNumber = 4;
+  inline float gust_strength() const;
+  inline void set_gust_strength(float value);
+  
+  // optional float sway_strength = 5 [default = 0.85];
+  inline bool has_sway_strength() const;
+  inline void clear_sway_strength();
+  static const int kSwayStrengthFieldNumber = 5;
+  inline float sway_strength() const;
+  inline void set_sway_strength(float value);
+  
+  // optional float breeze_rate = 6 [default = 10];
+  inline bool has_breeze_rate() const;
+  inline void clear_breeze_rate();
+  static const int kBreezeRateFieldNumber = 6;
+  inline float breeze_rate() const;
+  inline void set_breeze_rate(float value);
+  
+  static const int kExtensionFieldNumber = 563;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::WorldWindComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.WorldWindComponent)
+ private:
+  mutable int _cached_size_;
+  
+  bool enabled_;
+  float wind_x_;
+  float wind_z_;
+  float gust_strength_;
+  float sway_strength_;
+  float breeze_rate_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+  
+  ::google::protobuf::uint32 _has_bits_[(6 + 31) / 32];
+  
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+  
+  void InitAsDefaultInstance();
+  static WorldWindComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class MonsterAI3DConfig : public ::google::protobuf::MessageLite {
+ public:
+  MonsterAI3DConfig();
+  virtual ~MonsterAI3DConfig();
+  
+  MonsterAI3DConfig(const MonsterAI3DConfig& from);
+  
+  inline MonsterAI3DConfig& operator=(const MonsterAI3DConfig& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  
+  static const MonsterAI3DConfig& default_instance();
+  
+  void Swap(MonsterAI3DConfig* other);
+  
+  // implements Message ----------------------------------------------
+  
+  MonsterAI3DConfig* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const MonsterAI3DConfig& from);
+  void MergeFrom(const MonsterAI3DConfig& from);
+  void Clear();
+  bool IsInitialized() const;
+  
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  
+  ::std::string GetTypeName() const;
+  
+  // nested types ----------------------------------------------------
+  
+  // accessors -------------------------------------------------------
+  
+  // optional string entity_class = 1;
+  inline bool has_entity_class() const;
+  inline void clear_entity_class();
+  static const int kEntityClassFieldNumber = 1;
+  inline const ::std::string& entity_class() const;
+  inline void set_entity_class(const ::std::string& value);
+  inline void set_entity_class(const char* value);
+  inline void set_entity_class(const char* value, size_t size);
+  inline ::std::string* mutable_entity_class();
+  
+  // optional float capsule_radius = 2 [default = 14];
+  inline bool has_capsule_radius() const;
+  inline void clear_capsule_radius();
+  static const int kCapsuleRadiusFieldNumber = 2;
+  inline float capsule_radius() const;
+  inline void set_capsule_radius(float value);
+  
+  // optional float capsule_half_height = 3 [default = 14];
+  inline bool has_capsule_half_height() const;
+  inline void clear_capsule_half_height();
+  static const int kCapsuleHalfHeightFieldNumber = 3;
+  inline float capsule_half_height() const;
+  inline void set_capsule_half_height(float value);
+  
+  // optional float detect_range = 4 [default = 240];
+  inline bool has_detect_range() const;
+  inline void clear_detect_range();
+  static const int kDetectRangeFieldNumber = 4;
+  inline float detect_range() const;
+  inline void set_detect_range(float value);
+  
+  // optional float attack_range = 5 [default = 34];
+  inline bool has_attack_range() const;
+  inline void clear_attack_range();
+  static const int kAttackRangeFieldNumber = 5;
+  inline float attack_range() const;
+  inline void set_attack_range(float value);
+  
+  // optional float preferred_range = 6 [default = 28];
+  inline bool has_preferred_range() const;
+  inline void clear_preferred_range();
+  static const int kPreferredRangeFieldNumber = 6;
+  inline float preferred_range() const;
+  inline void set_preferred_range(float value);
+  
+  // optional float chase_speed = 7 [default = 120];
+  inline bool has_chase_speed() const;
+  inline void clear_chase_speed();
+  static const int kChaseSpeedFieldNumber = 7;
+  inline float chase_speed() const;
+  inline void set_chase_speed(float value);
+  
+  // optional float strafe_speed = 8 [default = 65];
+  inline bool has_strafe_speed() const;
+  inline void clear_strafe_speed();
+  static const int kStrafeSpeedFieldNumber = 8;
+  inline float strafe_speed() const;
+  inline void set_strafe_speed(float value);
+  
+  // optional int32 attack_damage = 9 [default = 1];
+  inline bool has_attack_damage() const;
+  inline void clear_attack_damage();
+  static const int kAttackDamageFieldNumber = 9;
+  inline ::google::protobuf::int32 attack_damage() const;
+  inline void set_attack_damage(::google::protobuf::int32 value);
+  
+  // optional float attack_cooldown = 10 [default = 1.15];
+  inline bool has_attack_cooldown() const;
+  inline void clear_attack_cooldown();
+  static const int kAttackCooldownFieldNumber = 10;
+  inline float attack_cooldown() const;
+  inline void set_attack_cooldown(float value);
+  
+  // optional float gravity = 11 [default = -930];
+  inline bool has_gravity() const;
+  inline void clear_gravity();
+  static const int kGravityFieldNumber = 11;
+  inline float gravity() const;
+  inline void set_gravity(float value);
+  
+  // optional bool can_leap = 12 [default = false];
+  inline bool has_can_leap() const;
+  inline void clear_can_leap();
+  static const int kCanLeapFieldNumber = 12;
+  inline bool can_leap() const;
+  inline void set_can_leap(bool value);
+  
+  // optional int32 archetype = 13 [default = 0];
+  inline bool has_archetype() const;
+  inline void clear_archetype();
+  static const int kArchetypeFieldNumber = 13;
+  inline ::google::protobuf::int32 archetype() const;
+  inline void set_archetype(::google::protobuf::int32 value);
+  
+  // optional string target_tag = 14 [default = "hero"];
+  inline bool has_target_tag() const;
+  inline void clear_target_tag();
+  static const int kTargetTagFieldNumber = 14;
+  inline const ::std::string& target_tag() const;
+  inline void set_target_tag(const ::std::string& value);
+  inline void set_target_tag(const char* value);
+  inline void set_target_tag(const char* value, size_t size);
+  inline ::std::string* mutable_target_tag();
+  
+  // optional string projectile_template = 15 [default = "snart_projectile"];
+  inline bool has_projectile_template() const;
+  inline void clear_projectile_template();
+  static const int kProjectileTemplateFieldNumber = 15;
+  inline const ::std::string& projectile_template() const;
+  inline void set_projectile_template(const ::std::string& value);
+  inline void set_projectile_template(const char* value);
+  inline void set_projectile_template(const char* value, size_t size);
+  inline ::std::string* mutable_projectile_template();
+  
+  // optional float back_away_range = 16 [default = 1.8];
+  inline bool has_back_away_range() const;
+  inline void clear_back_away_range();
+  static const int kBackAwayRangeFieldNumber = 16;
+  inline float back_away_range() const;
+  inline void set_back_away_range(float value);
+  
+  // optional float turn_speed = 17 [default = 10];
+  inline bool has_turn_speed() const;
+  inline void clear_turn_speed();
+  static const int kTurnSpeedFieldNumber = 17;
+  inline float turn_speed() const;
+  inline void set_turn_speed(float value);
+  
+  // optional float leap_interval = 18 [default = 3.5];
+  inline bool has_leap_interval() const;
+  inline void clear_leap_interval();
+  static const int kLeapIntervalFieldNumber = 18;
+  inline float leap_interval() const;
+  inline void set_leap_interval(float value);
+  
+  // optional float projectile_speed = 19 [default = 18];
+  inline bool has_projectile_speed() const;
+  inline void clear_projectile_speed();
+  static const int kProjectileSpeedFieldNumber = 19;
+  inline float projectile_speed() const;
+  inline void set_projectile_speed(float value);
+  
+  // optional float charge_speed = 20 [default = 14];
+  inline bool has_charge_speed() const;
+  inline void clear_charge_speed();
+  static const int kChargeSpeedFieldNumber = 20;
+  inline float charge_speed() const;
+  inline void set_charge_speed(float value);
+  
+  // optional float charge_windup = 21 [default = 0.55];
+  inline bool has_charge_windup() const;
+  inline void clear_charge_windup();
+  static const int kChargeWindupFieldNumber = 21;
+  inline float charge_windup() const;
+  inline void set_charge_windup(float value);
+  
+  // optional float charge_stun_duration = 22 [default = 1.1];
+  inline bool has_charge_stun_duration() const;
+  inline void clear_charge_stun_duration();
+  static const int kChargeStunDurationFieldNumber = 22;
+  inline float charge_stun_duration() const;
+  inline void set_charge_stun_duration(float value);
+  
+  // optional float hover_height = 23 [default = 2.6];
+  inline bool has_hover_height() const;
+  inline void clear_hover_height();
+  static const int kHoverHeightFieldNumber = 23;
+  inline float hover_height() const;
+  inline void set_hover_height(float value);
+  
+  // optional float hover_amplitude = 24 [default = 0.55];
+  inline bool has_hover_amplitude() const;
+  inline void clear_hover_amplitude();
+  static const int kHoverAmplitudeFieldNumber = 24;
+  inline float hover_amplitude() const;
+  inline void set_hover_amplitude(float value);
+  
+  // optional float hover_frequency = 25 [default = 2.4];
+  inline bool has_hover_frequency() const;
+  inline void clear_hover_frequency();
+  static const int kHoverFrequencyFieldNumber = 25;
+  inline float hover_frequency() const;
+  inline void set_hover_frequency(float value);
+  
+  // optional float hop_speed = 26 [default = 6.5];
+  inline bool has_hop_speed() const;
+  inline void clear_hop_speed();
+  static const int kHopSpeedFieldNumber = 26;
+  inline float hop_speed() const;
+  inline void set_hop_speed(float value);
+  
+  // optional float hop_impulse = 27 [default = 8.5];
+  inline bool has_hop_impulse() const;
+  inline void clear_hop_impulse();
+  static const int kHopImpulseFieldNumber = 27;
+  inline float hop_impulse() const;
+  inline void set_hop_impulse(float value);
+  
+  // optional float hop_interval = 28 [default = 1.1];
+  inline bool has_hop_interval() const;
+  inline void clear_hop_interval();
+  static const int kHopIntervalFieldNumber = 28;
+  inline float hop_interval() const;
+  inline void set_hop_interval(float value);
+  
+  // optional float units_per_meter = 29 [default = 1];
+  inline bool has_units_per_meter() const;
+  inline void clear_units_per_meter();
+  static const int kUnitsPerMeterFieldNumber = 29;
+  inline float units_per_meter() const;
+  inline void set_units_per_meter(float value);
+  
+  // optional .Caver.Proto.Program behavior = 30;
+  inline bool has_behavior() const;
+  inline void clear_behavior();
+  static const int kBehaviorFieldNumber = 30;
+  inline const ::Caver::Proto::Program& behavior() const;
+  inline ::Caver::Proto::Program* mutable_behavior();
+  
+  // optional .Caver.Proto.Program on_aggro = 31;
+  inline bool has_on_aggro() const;
+  inline void clear_on_aggro();
+  static const int kOnAggroFieldNumber = 31;
+  inline const ::Caver::Proto::Program& on_aggro() const;
+  inline ::Caver::Proto::Program* mutable_on_aggro();
+  
+  // optional .Caver.Proto.Program on_attack = 32;
+  inline bool has_on_attack() const;
+  inline void clear_on_attack();
+  static const int kOnAttackFieldNumber = 32;
+  inline const ::Caver::Proto::Program& on_attack() const;
+  inline ::Caver::Proto::Program* mutable_on_attack();
+  
+  // optional .Caver.Proto.Program on_slam = 33;
+  inline bool has_on_slam() const;
+  inline void clear_on_slam();
+  static const int kOnSlamFieldNumber = 33;
+  inline const ::Caver::Proto::Program& on_slam() const;
+  inline ::Caver::Proto::Program* mutable_on_slam();
+  
+  // optional .Caver.Proto.Program on_hurt = 34;
+  inline bool has_on_hurt() const;
+  inline void clear_on_hurt();
+  static const int kOnHurtFieldNumber = 34;
+  inline const ::Caver::Proto::Program& on_hurt() const;
+  inline ::Caver::Proto::Program* mutable_on_hurt();
+  
+  // optional .Caver.Proto.Program on_death = 35;
+  inline bool has_on_death() const;
+  inline void clear_on_death();
+  static const int kOnDeathFieldNumber = 35;
+  inline const ::Caver::Proto::Program& on_death() const;
+  inline ::Caver::Proto::Program* mutable_on_death();
+  
+  static const int kExtensionFieldNumber = 564;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::MonsterAI3DConfig >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.MonsterAI3DConfig)
+ private:
+  mutable int _cached_size_;
+  
+  ::std::string* entity_class_;
+  static const ::std::string _default_entity_class_;
+  float capsule_radius_;
+  float capsule_half_height_;
+  float detect_range_;
+  float attack_range_;
+  float preferred_range_;
+  float chase_speed_;
+  float strafe_speed_;
+  ::google::protobuf::int32 attack_damage_;
+  float attack_cooldown_;
+  float gravity_;
+  bool can_leap_;
+  ::google::protobuf::int32 archetype_;
+  ::std::string* target_tag_;
+  static const ::std::string _default_target_tag_;
+  ::std::string* projectile_template_;
+  static const ::std::string _default_projectile_template_;
+  float back_away_range_;
+  float turn_speed_;
+  float leap_interval_;
+  float projectile_speed_;
+  float charge_speed_;
+  float charge_windup_;
+  float charge_stun_duration_;
+  float hover_height_;
+  float hover_amplitude_;
+  float hover_frequency_;
+  float hop_speed_;
+  float hop_impulse_;
+  float hop_interval_;
+  float units_per_meter_;
+  ::Caver::Proto::Program* behavior_;
+  ::Caver::Proto::Program* on_aggro_;
+  ::Caver::Proto::Program* on_attack_;
+  ::Caver::Proto::Program* on_slam_;
+  ::Caver::Proto::Program* on_hurt_;
+  ::Caver::Proto::Program* on_death_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+  
+  ::google::protobuf::uint32 _has_bits_[(35 + 31) / 32];
+  
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+  
+  void InitAsDefaultInstance();
+  static MonsterAI3DConfig* default_instance_;
+};
 // ===================================================================
 
 
@@ -11007,6 +11934,22 @@ inline float ObjectTemplate::scaling() const {
 inline void ObjectTemplate::set_scaling(float value) {
   _set_bit(1);
   scaling_ = value;
+}
+
+// optional bool static_model_collision = 3;
+inline bool ObjectTemplate::has_static_model_collision() const {
+  return _has_bit(2);
+}
+inline void ObjectTemplate::clear_static_model_collision() {
+  static_model_collision_ = false;
+  _clear_bit(2);
+}
+inline bool ObjectTemplate::static_model_collision() const {
+  return static_model_collision_;
+}
+inline void ObjectTemplate::set_static_model_collision(bool value) {
+  _set_bit(2);
+  static_model_collision_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -11172,6 +12115,74 @@ ObjectLibrary::program() const {
 inline ::google::protobuf::RepeatedPtrField< ::Caver::Proto::Program >*
 ObjectLibrary::mutable_program() {
   return &program_;
+}
+
+// -------------------------------------------------------------------
+
+// SceneObject_Orientation3D
+
+// optional float x = 1;
+inline bool SceneObject_Orientation3D::has_x() const {
+  return _has_bit(0);
+}
+inline void SceneObject_Orientation3D::clear_x() {
+  x_ = 0;
+  _clear_bit(0);
+}
+inline float SceneObject_Orientation3D::x() const {
+  return x_;
+}
+inline void SceneObject_Orientation3D::set_x(float value) {
+  _set_bit(0);
+  x_ = value;
+}
+
+// optional float y = 2;
+inline bool SceneObject_Orientation3D::has_y() const {
+  return _has_bit(1);
+}
+inline void SceneObject_Orientation3D::clear_y() {
+  y_ = 0;
+  _clear_bit(1);
+}
+inline float SceneObject_Orientation3D::y() const {
+  return y_;
+}
+inline void SceneObject_Orientation3D::set_y(float value) {
+  _set_bit(1);
+  y_ = value;
+}
+
+// optional float z = 3;
+inline bool SceneObject_Orientation3D::has_z() const {
+  return _has_bit(2);
+}
+inline void SceneObject_Orientation3D::clear_z() {
+  z_ = 0;
+  _clear_bit(2);
+}
+inline float SceneObject_Orientation3D::z() const {
+  return z_;
+}
+inline void SceneObject_Orientation3D::set_z(float value) {
+  _set_bit(2);
+  z_ = value;
+}
+
+// optional float w = 4 [default = 1];
+inline bool SceneObject_Orientation3D::has_w() const {
+  return _has_bit(3);
+}
+inline void SceneObject_Orientation3D::clear_w() {
+  w_ = 1;
+  _clear_bit(3);
+}
+inline float SceneObject_Orientation3D::w() const {
+  return w_;
+}
+inline void SceneObject_Orientation3D::set_w(float value) {
+  _set_bit(3);
+  w_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -11400,6 +12411,23 @@ inline ::Caver::Proto::Program* SceneObject::mutable_on_load() {
   _set_bit(9);
   if (on_load_ == NULL) on_load_ = new ::Caver::Proto::Program;
   return on_load_;
+}
+
+// optional .Caver.Proto.SceneObject.Orientation3D orientation_3d = 11;
+inline bool SceneObject::has_orientation_3d() const {
+  return _has_bit(10);
+}
+inline void SceneObject::clear_orientation_3d() {
+  if (orientation_3d_ != NULL) orientation_3d_->::Caver::Proto::SceneObject_Orientation3D::Clear();
+  _clear_bit(10);
+}
+inline const ::Caver::Proto::SceneObject_Orientation3D& SceneObject::orientation_3d() const {
+  return orientation_3d_ != NULL ? *orientation_3d_ : *default_instance_->orientation_3d_;
+}
+inline ::Caver::Proto::SceneObject_Orientation3D* SceneObject::mutable_orientation_3d() {
+  _set_bit(10);
+  if (orientation_3d_ == NULL) orientation_3d_ = new ::Caver::Proto::SceneObject_Orientation3D;
+  return orientation_3d_;
 }
 
 // -------------------------------------------------------------------
@@ -11660,6 +12688,23 @@ inline ::Caver::Proto::Program* Scene::mutable_on_load() {
   _set_bit(4);
   if (on_load_ == NULL) on_load_ = new ::Caver::Proto::Program;
   return on_load_;
+}
+
+// optional .Caver.Proto.SceneType scene_type = 6 [default = SCENE_ORG];
+inline bool Scene::has_scene_type() const {
+  return _has_bit(5);
+}
+inline void Scene::clear_scene_type() {
+  scene_type_ = 0;
+  _clear_bit(5);
+}
+inline Caver::Proto::SceneType Scene::scene_type() const {
+  return static_cast< Caver::Proto::SceneType >(scene_type_);
+}
+inline void Scene::set_scene_type(Caver::Proto::SceneType value) {
+  GOOGLE_DCHECK(Caver::Proto::SceneType_IsValid(value));
+  _set_bit(5);
+  scene_type_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -19163,6 +20208,1066 @@ inline ::std::string* UnpackedMesh::mutable_vertex_data() {
     vertex_data_ = new ::std::string;
   }
   return vertex_data_;
+}
+
+// -------------------------------------------------------------------
+
+// Body3DComponent
+
+// optional float capsule_radius = 1 [default = 15];
+inline bool Body3DComponent::has_capsule_radius() const {
+  return _has_bit(0);
+}
+inline void Body3DComponent::clear_capsule_radius() {
+  capsule_radius_ = 15;
+  _clear_bit(0);
+}
+inline float Body3DComponent::capsule_radius() const {
+  return capsule_radius_;
+}
+inline void Body3DComponent::set_capsule_radius(float value) {
+  _set_bit(0);
+  capsule_radius_ = value;
+}
+
+// optional float capsule_half_height = 2 [default = 20];
+inline bool Body3DComponent::has_capsule_half_height() const {
+  return _has_bit(1);
+}
+inline void Body3DComponent::clear_capsule_half_height() {
+  capsule_half_height_ = 20;
+  _clear_bit(1);
+}
+inline float Body3DComponent::capsule_half_height() const {
+  return capsule_half_height_;
+}
+inline void Body3DComponent::set_capsule_half_height(float value) {
+  _set_bit(1);
+  capsule_half_height_ = value;
+}
+
+// optional int32 collision_layer = 3 [default = 2];
+inline bool Body3DComponent::has_collision_layer() const {
+  return _has_bit(2);
+}
+inline void Body3DComponent::clear_collision_layer() {
+  collision_layer_ = 2;
+  _clear_bit(2);
+}
+inline ::google::protobuf::int32 Body3DComponent::collision_layer() const {
+  return collision_layer_;
+}
+inline void Body3DComponent::set_collision_layer(::google::protobuf::int32 value) {
+  _set_bit(2);
+  collision_layer_ = value;
+}
+
+// optional float mass = 4 [default = 70];
+inline bool Body3DComponent::has_mass() const {
+  return _has_bit(3);
+}
+inline void Body3DComponent::clear_mass() {
+  mass_ = 70;
+  _clear_bit(3);
+}
+inline float Body3DComponent::mass() const {
+  return mass_;
+}
+inline void Body3DComponent::set_mass(float value) {
+  _set_bit(3);
+  mass_ = value;
+}
+
+// optional float step_height = 5 [default = 12];
+inline bool Body3DComponent::has_step_height() const {
+  return _has_bit(4);
+}
+inline void Body3DComponent::clear_step_height() {
+  step_height_ = 12;
+  _clear_bit(4);
+}
+inline float Body3DComponent::step_height() const {
+  return step_height_;
+}
+inline void Body3DComponent::set_step_height(float value) {
+  _set_bit(4);
+  step_height_ = value;
+}
+
+// optional float floor_snap_length = 6 [default = 5];
+inline bool Body3DComponent::has_floor_snap_length() const {
+  return _has_bit(5);
+}
+inline void Body3DComponent::clear_floor_snap_length() {
+  floor_snap_length_ = 5;
+  _clear_bit(5);
+}
+inline float Body3DComponent::floor_snap_length() const {
+  return floor_snap_length_;
+}
+inline void Body3DComponent::set_floor_snap_length(float value) {
+  _set_bit(5);
+  floor_snap_length_ = value;
+}
+
+// optional int32 mode = 7 [default = 0];
+inline bool Body3DComponent::has_mode() const {
+  return _has_bit(6);
+}
+inline void Body3DComponent::clear_mode() {
+  mode_ = 0;
+  _clear_bit(6);
+}
+inline ::google::protobuf::int32 Body3DComponent::mode() const {
+  return mode_;
+}
+inline void Body3DComponent::set_mode(::google::protobuf::int32 value) {
+  _set_bit(6);
+  mode_ = value;
+}
+
+// optional int32 shape_type = 8 [default = 1];
+inline bool Body3DComponent::has_shape_type() const {
+  return _has_bit(7);
+}
+inline void Body3DComponent::clear_shape_type() {
+  shape_type_ = 1;
+  _clear_bit(7);
+}
+inline ::google::protobuf::int32 Body3DComponent::shape_type() const {
+  return shape_type_;
+}
+inline void Body3DComponent::set_shape_type(::google::protobuf::int32 value) {
+  _set_bit(7);
+  shape_type_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// CharController3DComponent
+
+// optional float acceleration = 1 [default = 1600];
+inline bool CharController3DComponent::has_acceleration() const {
+  return _has_bit(0);
+}
+inline void CharController3DComponent::clear_acceleration() {
+  acceleration_ = 1600;
+  _clear_bit(0);
+}
+inline float CharController3DComponent::acceleration() const {
+  return acceleration_;
+}
+inline void CharController3DComponent::set_acceleration(float value) {
+  _set_bit(0);
+  acceleration_ = value;
+}
+
+// optional float deceleration = 2 [default = 2100];
+inline bool CharController3DComponent::has_deceleration() const {
+  return _has_bit(1);
+}
+inline void CharController3DComponent::clear_deceleration() {
+  deceleration_ = 2100;
+  _clear_bit(1);
+}
+inline float CharController3DComponent::deceleration() const {
+  return deceleration_;
+}
+inline void CharController3DComponent::set_deceleration(float value) {
+  _set_bit(1);
+  deceleration_ = value;
+}
+
+// optional float gravity = 3 [default = -930];
+inline bool CharController3DComponent::has_gravity() const {
+  return _has_bit(2);
+}
+inline void CharController3DComponent::clear_gravity() {
+  gravity_ = -930;
+  _clear_bit(2);
+}
+inline float CharController3DComponent::gravity() const {
+  return gravity_;
+}
+inline void CharController3DComponent::set_gravity(float value) {
+  _set_bit(2);
+  gravity_ = value;
+}
+
+// optional float look_sensitivity = 4 [default = 1];
+inline bool CharController3DComponent::has_look_sensitivity() const {
+  return _has_bit(3);
+}
+inline void CharController3DComponent::clear_look_sensitivity() {
+  look_sensitivity_ = 1;
+  _clear_bit(3);
+}
+inline float CharController3DComponent::look_sensitivity() const {
+  return look_sensitivity_;
+}
+inline void CharController3DComponent::set_look_sensitivity(float value) {
+  _set_bit(3);
+  look_sensitivity_ = value;
+}
+
+// optional float attack_range = 5 [default = 32];
+inline bool CharController3DComponent::has_attack_range() const {
+  return _has_bit(4);
+}
+inline void CharController3DComponent::clear_attack_range() {
+  attack_range_ = 32;
+  _clear_bit(4);
+}
+inline float CharController3DComponent::attack_range() const {
+  return attack_range_;
+}
+inline void CharController3DComponent::set_attack_range(float value) {
+  _set_bit(4);
+  attack_range_ = value;
+}
+
+// optional float attack_arc = 6 [default = 35];
+inline bool CharController3DComponent::has_attack_arc() const {
+  return _has_bit(5);
+}
+inline void CharController3DComponent::clear_attack_arc() {
+  attack_arc_ = 35;
+  _clear_bit(5);
+}
+inline float CharController3DComponent::attack_arc() const {
+  return attack_arc_;
+}
+inline void CharController3DComponent::set_attack_arc(float value) {
+  _set_bit(5);
+  attack_arc_ = value;
+}
+
+// optional int32 attack_damage = 7 [default = 15];
+inline bool CharController3DComponent::has_attack_damage() const {
+  return _has_bit(6);
+}
+inline void CharController3DComponent::clear_attack_damage() {
+  attack_damage_ = 15;
+  _clear_bit(6);
+}
+inline ::google::protobuf::int32 CharController3DComponent::attack_damage() const {
+  return attack_damage_;
+}
+inline void CharController3DComponent::set_attack_damage(::google::protobuf::int32 value) {
+  _set_bit(6);
+  attack_damage_ = value;
+}
+
+// optional float attack_cooldown = 8 [default = 0.35];
+inline bool CharController3DComponent::has_attack_cooldown() const {
+  return _has_bit(7);
+}
+inline void CharController3DComponent::clear_attack_cooldown() {
+  attack_cooldown_ = 0.35f;
+  _clear_bit(7);
+}
+inline float CharController3DComponent::attack_cooldown() const {
+  return attack_cooldown_;
+}
+inline void CharController3DComponent::set_attack_cooldown(float value) {
+  _set_bit(7);
+  attack_cooldown_ = value;
+}
+
+// optional float fast_run_drag_threshold = 9 [default = 0.84];
+inline bool CharController3DComponent::has_fast_run_drag_threshold() const {
+  return _has_bit(8);
+}
+inline void CharController3DComponent::clear_fast_run_drag_threshold() {
+  fast_run_drag_threshold_ = 0.84f;
+  _clear_bit(8);
+}
+inline float CharController3DComponent::fast_run_drag_threshold() const {
+  return fast_run_drag_threshold_;
+}
+inline void CharController3DComponent::set_fast_run_drag_threshold(float value) {
+  _set_bit(8);
+  fast_run_drag_threshold_ = value;
+}
+
+// optional float fast_run_acceleration = 10 [default = 2400];
+inline bool CharController3DComponent::has_fast_run_acceleration() const {
+  return _has_bit(9);
+}
+inline void CharController3DComponent::clear_fast_run_acceleration() {
+  fast_run_acceleration_ = 2400;
+  _clear_bit(9);
+}
+inline float CharController3DComponent::fast_run_acceleration() const {
+  return fast_run_acceleration_;
+}
+inline void CharController3DComponent::set_fast_run_acceleration(float value) {
+  _set_bit(9);
+  fast_run_acceleration_ = value;
+}
+
+// optional float jump_speed_scale = 11 [default = 1.46];
+inline bool CharController3DComponent::has_jump_speed_scale() const {
+  return _has_bit(10);
+}
+inline void CharController3DComponent::clear_jump_speed_scale() {
+  jump_speed_scale_ = 1.46f;
+  _clear_bit(10);
+}
+inline float CharController3DComponent::jump_speed_scale() const {
+  return jump_speed_scale_;
+}
+inline void CharController3DComponent::set_jump_speed_scale(float value) {
+  _set_bit(10);
+  jump_speed_scale_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// WorldWindComponent
+
+// optional bool enabled = 1 [default = true];
+inline bool WorldWindComponent::has_enabled() const {
+  return _has_bit(0);
+}
+inline void WorldWindComponent::clear_enabled() {
+  enabled_ = true;
+  _clear_bit(0);
+}
+inline bool WorldWindComponent::enabled() const {
+  return enabled_;
+}
+inline void WorldWindComponent::set_enabled(bool value) {
+  _set_bit(0);
+  enabled_ = value;
+}
+
+// optional float wind_x = 2 [default = 5.5];
+inline bool WorldWindComponent::has_wind_x() const {
+  return _has_bit(1);
+}
+inline void WorldWindComponent::clear_wind_x() {
+  wind_x_ = 5.5f;
+  _clear_bit(1);
+}
+inline float WorldWindComponent::wind_x() const {
+  return wind_x_;
+}
+inline void WorldWindComponent::set_wind_x(float value) {
+  _set_bit(1);
+  wind_x_ = value;
+}
+
+// optional float wind_z = 3 [default = 2.8];
+inline bool WorldWindComponent::has_wind_z() const {
+  return _has_bit(2);
+}
+inline void WorldWindComponent::clear_wind_z() {
+  wind_z_ = 2.8f;
+  _clear_bit(2);
+}
+inline float WorldWindComponent::wind_z() const {
+  return wind_z_;
+}
+inline void WorldWindComponent::set_wind_z(float value) {
+  _set_bit(2);
+  wind_z_ = value;
+}
+
+// optional float gust_strength = 4 [default = 1];
+inline bool WorldWindComponent::has_gust_strength() const {
+  return _has_bit(3);
+}
+inline void WorldWindComponent::clear_gust_strength() {
+  gust_strength_ = 1;
+  _clear_bit(3);
+}
+inline float WorldWindComponent::gust_strength() const {
+  return gust_strength_;
+}
+inline void WorldWindComponent::set_gust_strength(float value) {
+  _set_bit(3);
+  gust_strength_ = value;
+}
+
+// optional float sway_strength = 5 [default = 0.85];
+inline bool WorldWindComponent::has_sway_strength() const {
+  return _has_bit(4);
+}
+inline void WorldWindComponent::clear_sway_strength() {
+  sway_strength_ = 0.85f;
+  _clear_bit(4);
+}
+inline float WorldWindComponent::sway_strength() const {
+  return sway_strength_;
+}
+inline void WorldWindComponent::set_sway_strength(float value) {
+  _set_bit(4);
+  sway_strength_ = value;
+}
+
+// optional float breeze_rate = 6 [default = 10];
+inline bool WorldWindComponent::has_breeze_rate() const {
+  return _has_bit(5);
+}
+inline void WorldWindComponent::clear_breeze_rate() {
+  breeze_rate_ = 10;
+  _clear_bit(5);
+}
+inline float WorldWindComponent::breeze_rate() const {
+  return breeze_rate_;
+}
+inline void WorldWindComponent::set_breeze_rate(float value) {
+  _set_bit(5);
+  breeze_rate_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// MonsterAI3DConfig
+
+// optional string entity_class = 1;
+inline bool MonsterAI3DConfig::has_entity_class() const {
+  return _has_bit(0);
+}
+inline void MonsterAI3DConfig::clear_entity_class() {
+  if (entity_class_ != &_default_entity_class_) {
+    entity_class_->clear();
+  }
+  _clear_bit(0);
+}
+inline const ::std::string& MonsterAI3DConfig::entity_class() const {
+  return *entity_class_;
+}
+inline void MonsterAI3DConfig::set_entity_class(const ::std::string& value) {
+  _set_bit(0);
+  if (entity_class_ == &_default_entity_class_) {
+    entity_class_ = new ::std::string;
+  }
+  entity_class_->assign(value);
+}
+inline void MonsterAI3DConfig::set_entity_class(const char* value) {
+  _set_bit(0);
+  if (entity_class_ == &_default_entity_class_) {
+    entity_class_ = new ::std::string;
+  }
+  entity_class_->assign(value);
+}
+inline void MonsterAI3DConfig::set_entity_class(const char* value, size_t size) {
+  _set_bit(0);
+  if (entity_class_ == &_default_entity_class_) {
+    entity_class_ = new ::std::string;
+  }
+  entity_class_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* MonsterAI3DConfig::mutable_entity_class() {
+  _set_bit(0);
+  if (entity_class_ == &_default_entity_class_) {
+    entity_class_ = new ::std::string;
+  }
+  return entity_class_;
+}
+
+// optional float capsule_radius = 2 [default = 14];
+inline bool MonsterAI3DConfig::has_capsule_radius() const {
+  return _has_bit(1);
+}
+inline void MonsterAI3DConfig::clear_capsule_radius() {
+  capsule_radius_ = 14;
+  _clear_bit(1);
+}
+inline float MonsterAI3DConfig::capsule_radius() const {
+  return capsule_radius_;
+}
+inline void MonsterAI3DConfig::set_capsule_radius(float value) {
+  _set_bit(1);
+  capsule_radius_ = value;
+}
+
+// optional float capsule_half_height = 3 [default = 14];
+inline bool MonsterAI3DConfig::has_capsule_half_height() const {
+  return _has_bit(2);
+}
+inline void MonsterAI3DConfig::clear_capsule_half_height() {
+  capsule_half_height_ = 14;
+  _clear_bit(2);
+}
+inline float MonsterAI3DConfig::capsule_half_height() const {
+  return capsule_half_height_;
+}
+inline void MonsterAI3DConfig::set_capsule_half_height(float value) {
+  _set_bit(2);
+  capsule_half_height_ = value;
+}
+
+// optional float detect_range = 4 [default = 240];
+inline bool MonsterAI3DConfig::has_detect_range() const {
+  return _has_bit(3);
+}
+inline void MonsterAI3DConfig::clear_detect_range() {
+  detect_range_ = 240;
+  _clear_bit(3);
+}
+inline float MonsterAI3DConfig::detect_range() const {
+  return detect_range_;
+}
+inline void MonsterAI3DConfig::set_detect_range(float value) {
+  _set_bit(3);
+  detect_range_ = value;
+}
+
+// optional float attack_range = 5 [default = 34];
+inline bool MonsterAI3DConfig::has_attack_range() const {
+  return _has_bit(4);
+}
+inline void MonsterAI3DConfig::clear_attack_range() {
+  attack_range_ = 34;
+  _clear_bit(4);
+}
+inline float MonsterAI3DConfig::attack_range() const {
+  return attack_range_;
+}
+inline void MonsterAI3DConfig::set_attack_range(float value) {
+  _set_bit(4);
+  attack_range_ = value;
+}
+
+// optional float preferred_range = 6 [default = 28];
+inline bool MonsterAI3DConfig::has_preferred_range() const {
+  return _has_bit(5);
+}
+inline void MonsterAI3DConfig::clear_preferred_range() {
+  preferred_range_ = 28;
+  _clear_bit(5);
+}
+inline float MonsterAI3DConfig::preferred_range() const {
+  return preferred_range_;
+}
+inline void MonsterAI3DConfig::set_preferred_range(float value) {
+  _set_bit(5);
+  preferred_range_ = value;
+}
+
+// optional float chase_speed = 7 [default = 120];
+inline bool MonsterAI3DConfig::has_chase_speed() const {
+  return _has_bit(6);
+}
+inline void MonsterAI3DConfig::clear_chase_speed() {
+  chase_speed_ = 120;
+  _clear_bit(6);
+}
+inline float MonsterAI3DConfig::chase_speed() const {
+  return chase_speed_;
+}
+inline void MonsterAI3DConfig::set_chase_speed(float value) {
+  _set_bit(6);
+  chase_speed_ = value;
+}
+
+// optional float strafe_speed = 8 [default = 65];
+inline bool MonsterAI3DConfig::has_strafe_speed() const {
+  return _has_bit(7);
+}
+inline void MonsterAI3DConfig::clear_strafe_speed() {
+  strafe_speed_ = 65;
+  _clear_bit(7);
+}
+inline float MonsterAI3DConfig::strafe_speed() const {
+  return strafe_speed_;
+}
+inline void MonsterAI3DConfig::set_strafe_speed(float value) {
+  _set_bit(7);
+  strafe_speed_ = value;
+}
+
+// optional int32 attack_damage = 9 [default = 1];
+inline bool MonsterAI3DConfig::has_attack_damage() const {
+  return _has_bit(8);
+}
+inline void MonsterAI3DConfig::clear_attack_damage() {
+  attack_damage_ = 1;
+  _clear_bit(8);
+}
+inline ::google::protobuf::int32 MonsterAI3DConfig::attack_damage() const {
+  return attack_damage_;
+}
+inline void MonsterAI3DConfig::set_attack_damage(::google::protobuf::int32 value) {
+  _set_bit(8);
+  attack_damage_ = value;
+}
+
+// optional float attack_cooldown = 10 [default = 1.15];
+inline bool MonsterAI3DConfig::has_attack_cooldown() const {
+  return _has_bit(9);
+}
+inline void MonsterAI3DConfig::clear_attack_cooldown() {
+  attack_cooldown_ = 1.15f;
+  _clear_bit(9);
+}
+inline float MonsterAI3DConfig::attack_cooldown() const {
+  return attack_cooldown_;
+}
+inline void MonsterAI3DConfig::set_attack_cooldown(float value) {
+  _set_bit(9);
+  attack_cooldown_ = value;
+}
+
+// optional float gravity = 11 [default = -930];
+inline bool MonsterAI3DConfig::has_gravity() const {
+  return _has_bit(10);
+}
+inline void MonsterAI3DConfig::clear_gravity() {
+  gravity_ = -930;
+  _clear_bit(10);
+}
+inline float MonsterAI3DConfig::gravity() const {
+  return gravity_;
+}
+inline void MonsterAI3DConfig::set_gravity(float value) {
+  _set_bit(10);
+  gravity_ = value;
+}
+
+// optional bool can_leap = 12 [default = false];
+inline bool MonsterAI3DConfig::has_can_leap() const {
+  return _has_bit(11);
+}
+inline void MonsterAI3DConfig::clear_can_leap() {
+  can_leap_ = false;
+  _clear_bit(11);
+}
+inline bool MonsterAI3DConfig::can_leap() const {
+  return can_leap_;
+}
+inline void MonsterAI3DConfig::set_can_leap(bool value) {
+  _set_bit(11);
+  can_leap_ = value;
+}
+
+// optional int32 archetype = 13 [default = 0];
+inline bool MonsterAI3DConfig::has_archetype() const {
+  return _has_bit(12);
+}
+inline void MonsterAI3DConfig::clear_archetype() {
+  archetype_ = 0;
+  _clear_bit(12);
+}
+inline ::google::protobuf::int32 MonsterAI3DConfig::archetype() const {
+  return archetype_;
+}
+inline void MonsterAI3DConfig::set_archetype(::google::protobuf::int32 value) {
+  _set_bit(12);
+  archetype_ = value;
+}
+
+// optional string target_tag = 14 [default = "hero"];
+inline bool MonsterAI3DConfig::has_target_tag() const {
+  return _has_bit(13);
+}
+inline void MonsterAI3DConfig::clear_target_tag() {
+  if (target_tag_ != &_default_target_tag_) {
+    target_tag_->assign(_default_target_tag_);
+  }
+  _clear_bit(13);
+}
+inline const ::std::string& MonsterAI3DConfig::target_tag() const {
+  return *target_tag_;
+}
+inline void MonsterAI3DConfig::set_target_tag(const ::std::string& value) {
+  _set_bit(13);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(value);
+}
+inline void MonsterAI3DConfig::set_target_tag(const char* value) {
+  _set_bit(13);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(value);
+}
+inline void MonsterAI3DConfig::set_target_tag(const char* value, size_t size) {
+  _set_bit(13);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* MonsterAI3DConfig::mutable_target_tag() {
+  _set_bit(13);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string(_default_target_tag_);
+  }
+  return target_tag_;
+}
+
+// optional string projectile_template = 15 [default = "snart_projectile"];
+inline bool MonsterAI3DConfig::has_projectile_template() const {
+  return _has_bit(14);
+}
+inline void MonsterAI3DConfig::clear_projectile_template() {
+  if (projectile_template_ != &_default_projectile_template_) {
+    projectile_template_->assign(_default_projectile_template_);
+  }
+  _clear_bit(14);
+}
+inline const ::std::string& MonsterAI3DConfig::projectile_template() const {
+  return *projectile_template_;
+}
+inline void MonsterAI3DConfig::set_projectile_template(const ::std::string& value) {
+  _set_bit(14);
+  if (projectile_template_ == &_default_projectile_template_) {
+    projectile_template_ = new ::std::string;
+  }
+  projectile_template_->assign(value);
+}
+inline void MonsterAI3DConfig::set_projectile_template(const char* value) {
+  _set_bit(14);
+  if (projectile_template_ == &_default_projectile_template_) {
+    projectile_template_ = new ::std::string;
+  }
+  projectile_template_->assign(value);
+}
+inline void MonsterAI3DConfig::set_projectile_template(const char* value, size_t size) {
+  _set_bit(14);
+  if (projectile_template_ == &_default_projectile_template_) {
+    projectile_template_ = new ::std::string;
+  }
+  projectile_template_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* MonsterAI3DConfig::mutable_projectile_template() {
+  _set_bit(14);
+  if (projectile_template_ == &_default_projectile_template_) {
+    projectile_template_ = new ::std::string(_default_projectile_template_);
+  }
+  return projectile_template_;
+}
+
+// optional float back_away_range = 16 [default = 1.8];
+inline bool MonsterAI3DConfig::has_back_away_range() const {
+  return _has_bit(15);
+}
+inline void MonsterAI3DConfig::clear_back_away_range() {
+  back_away_range_ = 1.8f;
+  _clear_bit(15);
+}
+inline float MonsterAI3DConfig::back_away_range() const {
+  return back_away_range_;
+}
+inline void MonsterAI3DConfig::set_back_away_range(float value) {
+  _set_bit(15);
+  back_away_range_ = value;
+}
+
+// optional float turn_speed = 17 [default = 10];
+inline bool MonsterAI3DConfig::has_turn_speed() const {
+  return _has_bit(16);
+}
+inline void MonsterAI3DConfig::clear_turn_speed() {
+  turn_speed_ = 10;
+  _clear_bit(16);
+}
+inline float MonsterAI3DConfig::turn_speed() const {
+  return turn_speed_;
+}
+inline void MonsterAI3DConfig::set_turn_speed(float value) {
+  _set_bit(16);
+  turn_speed_ = value;
+}
+
+// optional float leap_interval = 18 [default = 3.5];
+inline bool MonsterAI3DConfig::has_leap_interval() const {
+  return _has_bit(17);
+}
+inline void MonsterAI3DConfig::clear_leap_interval() {
+  leap_interval_ = 3.5f;
+  _clear_bit(17);
+}
+inline float MonsterAI3DConfig::leap_interval() const {
+  return leap_interval_;
+}
+inline void MonsterAI3DConfig::set_leap_interval(float value) {
+  _set_bit(17);
+  leap_interval_ = value;
+}
+
+// optional float projectile_speed = 19 [default = 18];
+inline bool MonsterAI3DConfig::has_projectile_speed() const {
+  return _has_bit(18);
+}
+inline void MonsterAI3DConfig::clear_projectile_speed() {
+  projectile_speed_ = 18;
+  _clear_bit(18);
+}
+inline float MonsterAI3DConfig::projectile_speed() const {
+  return projectile_speed_;
+}
+inline void MonsterAI3DConfig::set_projectile_speed(float value) {
+  _set_bit(18);
+  projectile_speed_ = value;
+}
+
+// optional float charge_speed = 20 [default = 14];
+inline bool MonsterAI3DConfig::has_charge_speed() const {
+  return _has_bit(19);
+}
+inline void MonsterAI3DConfig::clear_charge_speed() {
+  charge_speed_ = 14;
+  _clear_bit(19);
+}
+inline float MonsterAI3DConfig::charge_speed() const {
+  return charge_speed_;
+}
+inline void MonsterAI3DConfig::set_charge_speed(float value) {
+  _set_bit(19);
+  charge_speed_ = value;
+}
+
+// optional float charge_windup = 21 [default = 0.55];
+inline bool MonsterAI3DConfig::has_charge_windup() const {
+  return _has_bit(20);
+}
+inline void MonsterAI3DConfig::clear_charge_windup() {
+  charge_windup_ = 0.55f;
+  _clear_bit(20);
+}
+inline float MonsterAI3DConfig::charge_windup() const {
+  return charge_windup_;
+}
+inline void MonsterAI3DConfig::set_charge_windup(float value) {
+  _set_bit(20);
+  charge_windup_ = value;
+}
+
+// optional float charge_stun_duration = 22 [default = 1.1];
+inline bool MonsterAI3DConfig::has_charge_stun_duration() const {
+  return _has_bit(21);
+}
+inline void MonsterAI3DConfig::clear_charge_stun_duration() {
+  charge_stun_duration_ = 1.1f;
+  _clear_bit(21);
+}
+inline float MonsterAI3DConfig::charge_stun_duration() const {
+  return charge_stun_duration_;
+}
+inline void MonsterAI3DConfig::set_charge_stun_duration(float value) {
+  _set_bit(21);
+  charge_stun_duration_ = value;
+}
+
+// optional float hover_height = 23 [default = 2.6];
+inline bool MonsterAI3DConfig::has_hover_height() const {
+  return _has_bit(22);
+}
+inline void MonsterAI3DConfig::clear_hover_height() {
+  hover_height_ = 2.6f;
+  _clear_bit(22);
+}
+inline float MonsterAI3DConfig::hover_height() const {
+  return hover_height_;
+}
+inline void MonsterAI3DConfig::set_hover_height(float value) {
+  _set_bit(22);
+  hover_height_ = value;
+}
+
+// optional float hover_amplitude = 24 [default = 0.55];
+inline bool MonsterAI3DConfig::has_hover_amplitude() const {
+  return _has_bit(23);
+}
+inline void MonsterAI3DConfig::clear_hover_amplitude() {
+  hover_amplitude_ = 0.55f;
+  _clear_bit(23);
+}
+inline float MonsterAI3DConfig::hover_amplitude() const {
+  return hover_amplitude_;
+}
+inline void MonsterAI3DConfig::set_hover_amplitude(float value) {
+  _set_bit(23);
+  hover_amplitude_ = value;
+}
+
+// optional float hover_frequency = 25 [default = 2.4];
+inline bool MonsterAI3DConfig::has_hover_frequency() const {
+  return _has_bit(24);
+}
+inline void MonsterAI3DConfig::clear_hover_frequency() {
+  hover_frequency_ = 2.4f;
+  _clear_bit(24);
+}
+inline float MonsterAI3DConfig::hover_frequency() const {
+  return hover_frequency_;
+}
+inline void MonsterAI3DConfig::set_hover_frequency(float value) {
+  _set_bit(24);
+  hover_frequency_ = value;
+}
+
+// optional float hop_speed = 26 [default = 6.5];
+inline bool MonsterAI3DConfig::has_hop_speed() const {
+  return _has_bit(25);
+}
+inline void MonsterAI3DConfig::clear_hop_speed() {
+  hop_speed_ = 6.5f;
+  _clear_bit(25);
+}
+inline float MonsterAI3DConfig::hop_speed() const {
+  return hop_speed_;
+}
+inline void MonsterAI3DConfig::set_hop_speed(float value) {
+  _set_bit(25);
+  hop_speed_ = value;
+}
+
+// optional float hop_impulse = 27 [default = 8.5];
+inline bool MonsterAI3DConfig::has_hop_impulse() const {
+  return _has_bit(26);
+}
+inline void MonsterAI3DConfig::clear_hop_impulse() {
+  hop_impulse_ = 8.5f;
+  _clear_bit(26);
+}
+inline float MonsterAI3DConfig::hop_impulse() const {
+  return hop_impulse_;
+}
+inline void MonsterAI3DConfig::set_hop_impulse(float value) {
+  _set_bit(26);
+  hop_impulse_ = value;
+}
+
+// optional float hop_interval = 28 [default = 1.1];
+inline bool MonsterAI3DConfig::has_hop_interval() const {
+  return _has_bit(27);
+}
+inline void MonsterAI3DConfig::clear_hop_interval() {
+  hop_interval_ = 1.1f;
+  _clear_bit(27);
+}
+inline float MonsterAI3DConfig::hop_interval() const {
+  return hop_interval_;
+}
+inline void MonsterAI3DConfig::set_hop_interval(float value) {
+  _set_bit(27);
+  hop_interval_ = value;
+}
+
+// optional float units_per_meter = 29 [default = 1];
+inline bool MonsterAI3DConfig::has_units_per_meter() const {
+  return _has_bit(28);
+}
+inline void MonsterAI3DConfig::clear_units_per_meter() {
+  units_per_meter_ = 1;
+  _clear_bit(28);
+}
+inline float MonsterAI3DConfig::units_per_meter() const {
+  return units_per_meter_;
+}
+inline void MonsterAI3DConfig::set_units_per_meter(float value) {
+  _set_bit(28);
+  units_per_meter_ = value;
+}
+
+// optional .Caver.Proto.Program behavior = 30;
+inline bool MonsterAI3DConfig::has_behavior() const {
+  return _has_bit(29);
+}
+inline void MonsterAI3DConfig::clear_behavior() {
+  if (behavior_ != NULL) behavior_->::Caver::Proto::Program::Clear();
+  _clear_bit(29);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::behavior() const {
+  return behavior_ != NULL ? *behavior_ : *default_instance_->behavior_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_behavior() {
+  _set_bit(29);
+  if (behavior_ == NULL) behavior_ = new ::Caver::Proto::Program;
+  return behavior_;
+}
+
+// optional .Caver.Proto.Program on_aggro = 31;
+inline bool MonsterAI3DConfig::has_on_aggro() const {
+  return _has_bit(30);
+}
+inline void MonsterAI3DConfig::clear_on_aggro() {
+  if (on_aggro_ != NULL) on_aggro_->::Caver::Proto::Program::Clear();
+  _clear_bit(30);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::on_aggro() const {
+  return on_aggro_ != NULL ? *on_aggro_ : *default_instance_->on_aggro_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_aggro() {
+  _set_bit(30);
+  if (on_aggro_ == NULL) on_aggro_ = new ::Caver::Proto::Program;
+  return on_aggro_;
+}
+
+// optional .Caver.Proto.Program on_attack = 32;
+inline bool MonsterAI3DConfig::has_on_attack() const {
+  return _has_bit(31);
+}
+inline void MonsterAI3DConfig::clear_on_attack() {
+  if (on_attack_ != NULL) on_attack_->::Caver::Proto::Program::Clear();
+  _clear_bit(31);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::on_attack() const {
+  return on_attack_ != NULL ? *on_attack_ : *default_instance_->on_attack_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_attack() {
+  _set_bit(31);
+  if (on_attack_ == NULL) on_attack_ = new ::Caver::Proto::Program;
+  return on_attack_;
+}
+
+// optional .Caver.Proto.Program on_slam = 33;
+inline bool MonsterAI3DConfig::has_on_slam() const {
+  return _has_bit(32);
+}
+inline void MonsterAI3DConfig::clear_on_slam() {
+  if (on_slam_ != NULL) on_slam_->::Caver::Proto::Program::Clear();
+  _clear_bit(32);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::on_slam() const {
+  return on_slam_ != NULL ? *on_slam_ : *default_instance_->on_slam_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_slam() {
+  _set_bit(32);
+  if (on_slam_ == NULL) on_slam_ = new ::Caver::Proto::Program;
+  return on_slam_;
+}
+
+// optional .Caver.Proto.Program on_hurt = 34;
+inline bool MonsterAI3DConfig::has_on_hurt() const {
+  return _has_bit(33);
+}
+inline void MonsterAI3DConfig::clear_on_hurt() {
+  if (on_hurt_ != NULL) on_hurt_->::Caver::Proto::Program::Clear();
+  _clear_bit(33);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::on_hurt() const {
+  return on_hurt_ != NULL ? *on_hurt_ : *default_instance_->on_hurt_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_hurt() {
+  _set_bit(33);
+  if (on_hurt_ == NULL) on_hurt_ = new ::Caver::Proto::Program;
+  return on_hurt_;
+}
+
+// optional .Caver.Proto.Program on_death = 35;
+inline bool MonsterAI3DConfig::has_on_death() const {
+  return _has_bit(34);
+}
+inline void MonsterAI3DConfig::clear_on_death() {
+  if (on_death_ != NULL) on_death_->::Caver::Proto::Program::Clear();
+  _clear_bit(34);
+}
+inline const ::Caver::Proto::Program& MonsterAI3DConfig::on_death() const {
+  return on_death_ != NULL ? *on_death_ : *default_instance_->on_death_;
+}
+inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_death() {
+  _set_bit(34);
+  if (on_death_ == NULL) on_death_ = new ::Caver::Proto::Program;
+  return on_death_;
 }
 
 

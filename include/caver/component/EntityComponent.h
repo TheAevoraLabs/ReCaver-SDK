@@ -21,6 +21,8 @@
 
 namespace Caver {
 
+class Body3DComponent;
+
 class CollisionShapeComponent;
 class CollisionInfo;
 class ParticleEmitterComponent;
@@ -50,6 +52,7 @@ public:
     void RegisterLibrary();
     virtual bool HandleMessage(int message, void* data);
     virtual void Update(float deltaTime);
+    void Update(float deltaTime, Body3DComponent* body, bool updatePhysics);
     virtual int componentCategories() const;                                // 2
     virtual bool ImplementsInterface(long interfaceId);
     virtual void RegisterInterfaces(ComponentManager* manager);
@@ -61,6 +64,10 @@ public:
     void HandleDamageCollision(CollisionShapeComponent* shapeA,
                                CollisionShapeComponent* shapeB,
                                const CollisionInfo& info);                  // empty
+
+    // Speed clamp on the embedded PhysicsObjectState (+164 abs).
+    float speedCap() const { return m_physicsState.m_maxSpeed; }
+    void setSpeedCap(float speedCap) { m_physicsState.m_maxSpeed = speedCap; }
 
     int m_facingDirection;                  // +104 — proto EntityComponent field 1 (facing_direction, default 1); editor property 0 "facingDirection"
     char _pad108[4];                        // +108

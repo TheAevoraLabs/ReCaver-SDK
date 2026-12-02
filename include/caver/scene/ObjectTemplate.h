@@ -41,7 +41,12 @@ public:
 
     ObjectLibrary* m_library; // +312
     float m_scaling; // +320
+    bool m_staticModelCollision = false; // +324, former tail padding
 };
+
+#if defined(CAVER_EXPT) || defined(CAVER_ORIGINAL)
+static_assert(sizeof(ObjectTemplate) == 328, "sizeof(ObjectTemplate) must be 328");
+#endif
 
 // boost::intrusive_ptr support (ADL, exact match for ObjectTemplate).
 // Why these exist alongside the base-class overloads: without them,

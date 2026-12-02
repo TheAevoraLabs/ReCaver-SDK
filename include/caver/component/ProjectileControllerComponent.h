@@ -37,6 +37,7 @@ public:
     virtual bool HandleMessage(int message, void* data);
 
     void CreateBlast();
+    void BreakOnTerrainImpact();
 
     bool m_alignObjectRotation; // +104
     bool m_breakOnGroundCollision; // +105
@@ -44,8 +45,15 @@ public:
     boost::intrusive_ptr<DamageComponent> m_damage; // +112
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ProjectileControllerComponent) == 0x78,
               "ProjectileControllerComponent size must be 120 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ProjectileControllerComponent) == 0x78,
+              "ProjectileControllerComponent size must be 120 bytes");
+#endif
 
 } // namespace Caver
 

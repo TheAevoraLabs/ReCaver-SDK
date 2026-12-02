@@ -19,7 +19,7 @@
 #ifndef CAVER_ASMLABEL_H
 #define CAVER_ASMLABEL_H
 
-#ifdef _MSC_VER
+#if defined(_MSC_VER) || (defined(RUBY_CAVER) && RUBY_CAVER)
 #define CAVER_ASM_LABEL(x)
 #else
 #define CAVER_ASM_LABEL(x) __asm__(x)

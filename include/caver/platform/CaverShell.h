@@ -20,6 +20,7 @@ class RenderingContext;
 
 class CaverShell : public FWShell {
 public:
+    CaverShell();
     virtual ~CaverShell();
 
     virtual void InitApplication();
@@ -41,6 +42,15 @@ public:
     virtual bool TouchCancelled(const FWTouch& touch);
 
     FWTouch ConvertTouchToWindow(const FWTouch& touch);
+
+    // Modal state detector: true if Map, Pause/ESC, Dialogs, or Main Menu are active
+    bool HasActiveModal() const;
+
+    // Engine View & Navigation Accessors
+    boost::shared_ptr<GUIWindow> MainWindow() const { return m_mainWindow; }
+    boost::shared_ptr<GUINavigationController> NavigationController() const { return m_navigationController; }
+    const std::string& StartupScene() const { return m_startupScene; }
+    void SetStartupScene(const std::string& s) { m_startupScene = s; }
 
 private:
     std::string m_startupScene;                                 // +104

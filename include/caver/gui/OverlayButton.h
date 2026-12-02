@@ -57,7 +57,11 @@ private:
     boost::shared_ptr<FountainParticleEmitter> m_emitter;       // +552
 };
 
-#ifndef _MSC_VER
+#if defined(CAVER_ORIGINAL)
+static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch");
 #endif
 

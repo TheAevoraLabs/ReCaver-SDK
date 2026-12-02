@@ -59,6 +59,9 @@ public:
 
     void AddArgument(const std::string& argument);
 
+    FWShellPreferences& Preferences() { return m_preferences; }
+    const FWShellPreferences& Preferences() const { return m_preferences; }
+
     // Non-virtual debug overlay: draws every live touch as a small quad.
     void DrawTouches(RenderingContext* context);
 

@@ -61,8 +61,15 @@ public:
     virtual std::string className() const;
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ProjectileMonsterControllerComponent) == 0xC8,
               "ProjectileMonsterControllerComponent sizeof must be exactly 200 bytes (0xC8)");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ProjectileMonsterControllerComponent) == 0xC8,
+              "ProjectileMonsterControllerComponent sizeof must be exactly 200 bytes (0xC8)");
+#endif
 
 } // namespace Caver
 

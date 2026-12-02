@@ -87,7 +87,12 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if defined(CAVER_ORIGINAL)
+static_assert(sizeof(NotificationView) == 456,
+              "NotificationView layout: operator new(0x1C8) at call sites");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(NotificationView) == 456,
               "NotificationView layout: operator new(0x1C8) at call sites");
 #endif

@@ -152,6 +152,9 @@ public:
     void ButtonPressed(void* sender, GUIEvent* event);
     void LayoutItem(DraggableOverlayItem* item);
     void AddTransitionAnimations(bool dismiss);
+#if !defined(CAVER_ORIGINAL)
+    static bool IsCapturingRebind();
+#endif
 
     IConfigureOverlayViewDelegate* m_delegate;              // +272
     boost::shared_ptr<GUIButton> m_doneButton;              // +280

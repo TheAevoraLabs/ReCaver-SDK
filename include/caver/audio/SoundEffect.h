@@ -43,6 +43,7 @@ class SoundEffect : public ReferenceCountedObject {
     // directly (binary-proven at 0x510288 / 0x510348); no accessor
     // symbol exists in the golden binary.
     friend class SoundEffectSource;
+    friend class SoundLibrary;
 public:
     SoundEffect();
     virtual ~SoundEffect();

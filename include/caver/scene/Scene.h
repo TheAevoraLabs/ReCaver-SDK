@@ -44,6 +44,7 @@
 
 #include <list>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
@@ -62,16 +63,19 @@
 namespace Caver {
 
 class Camera;
+class CameraController;
 class CollisionShapeComponent;
 class Component;
 class GameState;
 class ComponentManager;
 class ObjectLibrary;
+class ObjectTemplate;
 class Program;
 class RenderingContext;
 class SceneObject;
 class SceneObjectGroup;
 class SceneProcessingContext;
+class World3DSession;
 struct FWTouch;
 struct LineSegment;
 struct Matrix4;
@@ -89,10 +93,36 @@ struct ShadowVertex {
     unsigned char m_color[4];   // +20
 };
 
+enum class SceneType {
+    SceneOrg = 0,
+    Scene25D = 1,
+    Scene3D = 2,
+    Scene2D = 3
+};
+
 class Scene {
 public:
     Scene();
     virtual ~Scene();
+
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    enum class EditorMode { Gameplay, Authoring, Simulation };
+    explicit Scene(EditorMode mode);
+    bool IsEditorSimulation() const { return m_editorMode == EditorMode::Simulation; }
+    void LoadEditorScene(const Proto::Scene& message,
+                         std::vector<boost::intrusive_ptr<SceneObject>>& objects);
+    void LoadEditorSimulation(const Proto::Scene& message,
+                              std::vector<boost::intrusive_ptr<SceneObject>>& objects);
+    void FinishEditorSimulation(const std::vector<boost::intrusive_ptr<SceneObject>>& objects);
+    void SetEditorPreviewActor(const boost::intrusive_ptr<SceneObject>& object);
+    void RefreshEditorVisibility();
+    // Editor viewports draw the whole level. A perspective camera's z-range
+    // rectangle collapses as soon as it looks along the level plane, which
+    // culled most of the scene away; with this set the visible rectangle is
+    // widened to the scene bounds instead of the camera frustum slice.
+    void SetEditorDrawAll(bool enabled) { m_editorDrawAll = enabled; }
+    bool EditorDrawAll() const { return m_editorDrawAll; }
+#endif
 
     void SetPaused(bool paused);
     bool TouchBegan(const FWTouch& touch);
@@ -151,9 +181,45 @@ public:
                                                                bool createIfMissing);
     std::string MakeUniqueObjectIdentifier(const std::string& identifier);
 
+    // Scene runtime mode (SceneOrg / Scene25D / Scene3D) & Jolt physics
+    static void SetSceneTypeOverride(int overrideType);
+    static int SceneTypeOverride();
+    static bool ValidateSceneTypeUpgrade(SceneType authored, SceneType requested, std::string* errorOut);
+    static void SetForceWorld3D(bool force);
+    static bool ForceWorld3D();
+    void SetSceneType(SceneType type);
+    SceneType GetSceneType() const { return m_sceneType; }
+    SceneType EffectiveSceneType() const;
+    bool UsesJoltPhysics() const;
+    bool Is3DSession() const;
+    void SetWorld3DEnabled(bool enabled);
+    bool IsWorld3DActive() const;
+    World3DSession* GetOrCreateWorld3DSession();
+    World3DSession* GetWorld3DSession() const { return m_world3DSession.get(); }
+    boost::intrusive_ptr<ObjectTemplate> ResolveTemplateForName(
+        const std::string& name, bool searchImported = true) const;
+
 private:
+    friend class SceneObject;
+    friend class GroundMeshComponent;
+    void LoadObjectsFromProtobufMessage(const Proto::Scene& message,
+                                        std::vector<boost::intrusive_ptr<SceneObject>>* objects);
     void DrawGroundMeshes(RenderingContext* context, const Matrix4& transform, bool drawFlag);
-    void DrawModels(RenderingContext* context, const Matrix4& transform, bool flag1, bool flag2);
+    void DrawWorldMeshes(RenderingContext* context, const Matrix4& transform, bool drawFlag);
+    Camera* PresentationCamera(Camera& wideView) const;
+    void RefreshPresentationVisibility(Camera& camera);
+    bool CanDrawObject(const SceneObject* owner) const;
+#ifdef CAVER_DESKTOP
+    friend class GameSceneController;
+    friend class GameSceneView;
+    static constexpr float MaxLegacyDesktopAspect() { return 16.0f / 9.0f; }
+    float GameplayAspect(float viewportAspect) const;
+    void UpdateDesktopPresentation(const CameraController& gameplay, SceneObject* hero, float dt);
+#endif
+    void WireWorld3DComponent(Component* component);
+    void UnwireStaticMeshCollision(Component* component);
+    void DrawModels(RenderingContext* context, const Matrix4& transform, bool flag1, bool flag2,
+                    const Rectangle* passBounds = nullptr);
 
 public:
     char _pad8 = 0;                                     // +8
@@ -170,8 +236,21 @@ public:
     boost::shared_ptr<Program> m_onLoad;                // +136 (set by LoadFromProtobufMessage)
     Rectangle m_bounds;                                 // +152 (assigned in the ctor body)
     boost::shared_ptr<ObjectLibrary> m_objectLibrary;   // +168
+#if defined(CAVER_EXPT)
+    std::map<std::string, boost::intrusive_ptr<SceneObject>>* m_objectsByIdentifierPtr;       // +184
+    char _pad_objectsByIdentifier[16];                                                         // +192
+    std::map<std::string, boost::intrusive_ptr<SceneObjectGroup>>* m_groupsByIdentifierPtr;  // +208
+    char _pad_groupsByIdentifier[16];                                                          // +216
+    std::map<std::string, boost::intrusive_ptr<SceneObject>>& ObjectsByIdentifier() { return *m_objectsByIdentifierPtr; }
+    const std::map<std::string, boost::intrusive_ptr<SceneObject>>& ObjectsByIdentifier() const { return *m_objectsByIdentifierPtr; }
+    std::map<std::string, boost::intrusive_ptr<SceneObjectGroup>>& GroupsByIdentifier() { return *m_groupsByIdentifierPtr; }
+    const std::map<std::string, boost::intrusive_ptr<SceneObjectGroup>>& GroupsByIdentifier() const { return *m_groupsByIdentifierPtr; }
+#define m_objectsByIdentifier ObjectsByIdentifier()
+#define m_groupsByIdentifier GroupsByIdentifier()
+#else
     std::map<std::string, boost::intrusive_ptr<SceneObject>> m_objectsByIdentifier;       // +184
     std::map<std::string, boost::intrusive_ptr<SceneObjectGroup>> m_groupsByIdentifier;  // +208
+#endif
     std::list<boost::intrusive_ptr<SceneObject>> _list232;                               // +232 (element type UNRECOVERED)
     // +256: hand-rolled growable array of CollisionShapeComponent* —
     // Scene::Update's per-frame collision candidate set (proven by
@@ -194,7 +273,7 @@ public:
     char _pad460[4] = {0, 0, 0, 0};                     // +460
     LightOverlay m_lightOverlay;                        // +464
     int m_frameCounter = 0;                             // +648
-    Rectangle _rect652;                                 // +652 (visible rect outset by 200; written by Update)
+    Rectangle _rect652;                                 // +652 (padded presentation bounds for the debug overlay)
     float _zRange668[2] = {-300.0f, 300.0f};            // +668 (camera AABB z range; rewritten by Update)
     Rectangle m_visibleRect = {0, 0, 0, 0};               // +676
     char _pad692[4] = {};                               // +692
@@ -208,7 +287,28 @@ public:
     FloatColor _lightColor876;                          // +876 (set by OverrideLights; not initialised by the ctor)
     char _byte892 = 0;                                  // +892
     char _pad893[3] = {};                               // +893
+    bool m_world3DEnabled = false;
+    SceneType m_sceneType = SceneType::SceneOrg;
+    std::unique_ptr<World3DSession> m_world3DSession;
+    std::map<const void*, unsigned long long> m_worldMeshBodyIds;
+#if defined(RUBY_CAVER) && RUBY_CAVER
+private:
+    void FinishLoadWithObjects(const std::vector<boost::intrusive_ptr<SceneObject>>* objects);
+    EditorMode m_editorMode;
+    boost::intrusive_ptr<SceneObject> m_editorPreviewActor;
+    bool m_editorDrawAll = false;
+#endif
+#ifdef CAVER_DESKTOP
+private:
+    std::unique_ptr<CameraController> m_desktopViewController;
+#endif
 };
+
+#if defined(CAVER_EXPT)
+static_assert(offsetof(Scene, _list232) == 232, "_list232 at 232");
+static_assert(offsetof(Scene, _collisionSetCount) == 256, "_collisionSetCount at 256");
+static_assert(offsetof(Scene, _collisionSetData) == 264, "_collisionSetData at 264");
+#endif
 
 } // namespace Caver
 

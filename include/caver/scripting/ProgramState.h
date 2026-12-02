@@ -28,7 +28,7 @@
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 
-#ifdef _MSC_VER
+#if defined(_MSC_VER) || (defined(RUBY_CAVER) && RUBY_CAVER)
 // Win32-macro hygiene: Boost above pulls in windows.h, which defines
 // GetMessage and RegisterClass as function-like macros. Without these
 // #undefs, the RegisterClass declaration below (line 108) would be
@@ -108,7 +108,14 @@ public:
     ~ProgramState();
 
     static ProgramState* FromLuaState(lua_State* state);
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    static ProgramState* ExchangeEditorFallback(ProgramState* state);
+    std::size_t ChildProgramCount() const { return m_childStates.size(); }
+    bool IsWaitingForTimer() const { return m_runState == 1; }
+    float RemainingWaitTime() const { return m_waitTimer; }
+#endif
     lua_State* GetLuaState() const { return m_luaState; }
+    bool IsFinished() const { return m_finished; }
 
     void RegisterProgramLibrary();
     void RegisterLibrary(const std::string& name, const LibFunction* functions);

@@ -109,9 +109,15 @@ public:
     bool InitWithResource(const std::string& resource, float scale);
     void InitWithData(const void* data, int width, int height,
                       PixelFormat format);
+    bool InitWithPNGMemory(const std::string& name, const void* data,
+                           unsigned int size, float scale);
     void Create(int width, int height, PixelFormat format, float scale);
     void CreateWithData(const void* data, int width, int height,
                         PixelFormat format, float scale);
+#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN))
+    bool CreateWithGLBData(const void* rgba, int width, int height,
+                           int minFilter, int magFilter, int wrapS, int wrapT);
+#endif
     boost::intrusive_ptr<Texture> CreateSubtexture(const Rectangle& rect,
                                                    float scale);
 
@@ -142,7 +148,20 @@ public:
     void UpdateBindingDependencies() override;
 
     unsigned int GLTexture() const { return m_glTexture; }
+    bool HasGpuImage() const;
+#if defined(CAVER_EXPT)
+    const std::string& Name() const { return *m_string64Ptr; }
+    std::string& ResourcePath() { return *m_resourcePathPtr; }
+    const std::string& ResourcePath() const { return *m_resourcePathPtr; }
+    std::string& String64() { return *m_string64Ptr; }
+    const std::string& String64() const { return *m_string64Ptr; }
+#else
     const std::string& Name() const { return m_string64; }
+    std::string& ResourcePath() { return m_resourcePath; }
+    const std::string& ResourcePath() const { return m_resourcePath; }
+    std::string& String64() { return m_string64; }
+    const std::string& String64() const { return m_string64; }
+#endif
     const Rectangle& SubRect() const { return m_subRect; }
     // Normalized UV rect [u, v, du, dv] at Texture+124 — the four floats
     // AddRectangle expects.  Subtextures have these filled by
@@ -165,10 +184,20 @@ public:
 
 private:
     TextureDelegate* m_delegate;                            // +24
+#if defined(CAVER_EXPT)
+    std::string* m_resourcePathPtr;                         // +32
+    char _pad_res[16];                                      // +40
+#else
     std::string m_resourcePath;                             // +32
+#endif
     int m_state;                                            // +56
     int m_field60;                                          // +60
+#if defined(CAVER_EXPT)
+    std::string* m_string64Ptr;                             // +64
+    char _pad_str[16];                                      // +72
+#else
     std::string m_string64;                                 // +64
+#endif
     unsigned int m_glTexture;                               // +88
     int m_paddedWidth;                                      // +92
     int m_paddedHeight;                                     // +96
@@ -181,6 +210,8 @@ private:
     std::vector<boost::intrusive_ptr<Texture>> m_subtextures; // +152
     TextureConversionInfo* m_field176;                      // +176
     std::uint64_t m_field184;                               // +184
+    void UploadLoadedImage(class Image& image, bool premultiplyAndMipmap);
+
     unsigned char m_field192;                               // +192
 
 };

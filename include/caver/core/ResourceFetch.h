@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+struct AAssetManager;
+
 namespace Caver {
 
 bool FileExistsAtPath(const std::string& path);
@@ -25,6 +27,11 @@ std::string LastPathComponent(const std::string& path);
 std::string FindFileFromParentDirectories(const std::string& file, std::string startDirectory);
 void SetResourcesPath(const std::string& path);
 std::string ResourcesPath();
+#if defined(RUBY_CAVER) && RUBY_CAVER
+void ExchangeEditorResourcesPath(std::string& path);
+#endif
+void SetAndroidAssetManager(AAssetManager* manager);
+AAssetManager* GetAndroidAssetManager();
 std::string UniqueIdentifier();
 void GetFilesWithExtension(const std::string& extension,
                            const std::string& directory,

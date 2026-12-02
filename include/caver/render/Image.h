@@ -76,6 +76,7 @@ public:
     // @0x550928 and @0x550930: both are `return 0` in the golden — PNG support
     // is compiled out of the shipped engine.
     bool LoadFromPNGFile(const std::string& path, bool flipped);
+    bool LoadFromPNGMemory(const void* buffer, unsigned int size, bool flipped);
     bool SaveToPNGFile(const std::string& path) const;
 
     // _ZN5Caver5Image12CopyDataFromEPKv @0x550814

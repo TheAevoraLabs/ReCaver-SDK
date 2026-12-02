@@ -10,13 +10,31 @@
 #ifndef CAVER_RENDER_GL3BACKEND_H
 #define CAVER_RENDER_GL3BACKEND_H
 
+#if defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)
+namespace Caver {
+constexpr unsigned int kGL3MaterialUVArray = 0x10000;
+enum class GL3ModelPass { All, Solid, Blend };
+}
+#endif
+
 #ifdef CAVER_DESKTOP_EXPERIMENTAL
 
 #include "../core/Rectangle.h"
+#include "RenderBackendPreference.h"
+#if defined(RUBY_CAVER) && RUBY_CAVER
+#include "GL3Loader.h"
+#endif
 
 namespace Caver {
 
 class RenderingContext;
+#ifndef CAVER_ORIGINAL
+struct GltfMaterial;
+GL3ModelPass GL3BackendModelPass(RenderingContext* context);
+void GL3BackendSetModelPass(RenderingContext* context, GL3ModelPass pass);
+void GL3BackendSetGltfMaterial(RenderingContext* context, const GltfMaterial* material, const float* tint);
+bool GL3BackendPickingModel(RenderingContext* context);
+#endif
 
 namespace Render {
 class PostProcessPipeline;
@@ -27,6 +45,14 @@ class PostProcessPipeline;
 // caller must fall back to the ES1 backend in that case. Safe to call
 // more than once for the same context (second call is a no-op true).
 bool GL3BackendInit(RenderingContext* context);
+#if defined(RUBY_CAVER) && RUBY_CAVER
+bool GL3BackendInitEditor(RenderingContext* context, GL3ProcResolver resolver);
+// Release resources and unregister the backend while its GL context is current.
+void GL3BackendShutdown(RenderingContext* context);
+void GL3BackendSetEditorLighting(RenderingContext* context, bool gameLighting);
+bool GL3BackendEditorUsesGameLighting(RenderingContext* context);
+void GL3BackendSetEditorObjectId(RenderingContext* context, unsigned int id);
+#endif
 
 // Selects a GUI program variant (engine program id 0, 1 or 2): binds
 // the backend VAO + the variant program. Must be called from UseProgram.
@@ -213,6 +239,7 @@ bool GL3BackendPreviewMode(RenderingContext* context);
 Render::PostProcessPipeline* GL3GetPostProcess(RenderingContext* context = 0);
 bool GL3GetShadowsEnabled();
 void GL3SetShadowsEnabled(bool enabled);
+bool GL3BackendHasShaderShadows(RenderingContext* context);
 
 enum GL3ShaderProfile {
     GL3ShaderProfile_Remastered = 0,
@@ -221,6 +248,9 @@ enum GL3ShaderProfile {
 
 GL3ShaderProfile GL3GetShaderProfile();
 void GL3SetShaderProfile(GL3ShaderProfile profile);
+
+GraphicsQualityPreset GL3GetQualityPreset();
+void GL3SetQualityPreset(GraphicsQualityPreset preset);
 
 } // namespace Caver
 

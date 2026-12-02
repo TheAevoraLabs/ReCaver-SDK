@@ -73,6 +73,16 @@ class ItemInfoPopupView;
 class Item;
 class RenderingContext;
 
+#if !defined(CAVER_ORIGINAL)
+namespace Console {
+class CommandConsoleOverlay;
+class F3DebugOverlay;
+}
+namespace Interaction {
+class InteractionTooltipView;
+}
+#endif
+
 class GameSceneView : public GUIView {
 public:
     GameSceneView();
@@ -106,6 +116,11 @@ public:
     void SetCinematicModeEnabled(bool enabled, bool animated,
                                  bool field336Value);
     void ToggleDebugInfo();
+#if !defined(CAVER_ORIGINAL)
+    void ToggleConsole(bool startWithSlash = false);
+    bool IsConsoleOpen() const;
+    void ToggleF3Debug(bool expanded = false);
+#endif
 
     boost::shared_ptr<GameSceneController> m_sceneController;  // +256
     boost::shared_ptr<GameOverlayView> m_overlayView;          // +272
@@ -129,6 +144,11 @@ public:
     bool field433;                                             // +433
     bool field434;                                             // +434
     char _pad435[5];                                           // +435 -> 440
+#if !defined(CAVER_ORIGINAL)
+    boost::shared_ptr<Interaction::InteractionTooltipView> m_interactionTooltipView;
+    boost::shared_ptr<Console::F3DebugOverlay> m_f3DebugOverlay;
+    boost::shared_ptr<Console::CommandConsoleOverlay> m_consoleOverlay;
+#endif
 };
 
 } // namespace Caver

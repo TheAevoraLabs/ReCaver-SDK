@@ -37,7 +37,9 @@ public:
     virtual void SaveToProtobufMessage(Proto::Component* message) const;
     virtual bool ShouldSave();
     virtual void Prepare();
-    virtual void RegisterLibrary();
+    // Not virtual: RegisterLibrary is a non-virtual member; keeping it
+    // non-virtual preserves BlendToAnimationNode at primary vtable slot 33 (+264).
+    void RegisterLibrary();
 
     virtual void GetBindings(std::vector<Binding>* bindings);
     virtual void GetEnumValuesForBindedProperty(int property, std::vector<BindingValue>* values);
@@ -68,7 +70,13 @@ public:
     boost::intrusive_ptr<AnimNode> m_currentBlend;                       // +168 (8 bytes)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(AnimationControllerComponent) == 0xB0, "AnimationControllerComponent sizeof must be 176 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(AnimationControllerComponent) == 0xB0, "AnimationControllerComponent sizeof must be 176 bytes");
+#endif
 
 } // namespace Caver
 

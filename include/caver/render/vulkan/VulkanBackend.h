@@ -21,27 +21,27 @@
 //     plan's value; the arch doc's "triple buffer" is superseded).
 //   - Present mode: Android FIFO; desktop MAILBOX preferred, FIFO
 //     fallback.
-//   - MSAA: desktop 8x, mobile 4x. (The docs' 8x-on-mobile is
-//     superseded by the Android shaders fork's proven 8->4 Adreno
-//     reduction; the GL3 PostProcessPipeline already falls back 8->4
-//     when unsupported.)
+//   - MSAA: 4x where supported, matching the GL3 High preset.
 //   - Loader: hand-written dlopen loader (VulkanLoader.h), no volk,
 //     no link-time libvulkan.
 //
-// Phase status: Phases 1-6 are implemented (loader, device,
-// swapchain, MSAA render pass, GUI pipeline, world pipeline, texture
-// side table, VAO side table, shadow atlas, immediate-draw transport
-// with topology + blend PSOs). Phase 7 (multi-pass HDR post) is the
-// remaining declared TODO. Nothing in the engine calls the TODO
-// functions yet.
+// Desktop Vulkan includes swapchain and draw transport, a shadow atlas,
+// procedural 3D sky, imported glTF materials, and multi-pass HDR post.
 #ifndef CAVER_RENDER_VULKANBACKEND_H
 #define CAVER_RENDER_VULKANBACKEND_H
 
 #ifdef CAVER_VULKAN
 
 #include "../../core/Rectangle.h"
+#include <vulkan/vulkan_core.h>
 
 namespace Caver {
+
+namespace Render { enum class LightingEnvironment; }
+
+struct Sky3DConfig;
+struct GltfMaterial;
+
 
 class RenderingContext;
 class Texture;
@@ -55,6 +55,8 @@ class VertexArrayObject;
 // defined unconditionally in RenderingContext.h, so this is safe
 // to call from any TU.
 bool VulkanIsVulkanContext(RenderingContext* context);
+bool VulkanBackendIsProVanilla(RenderingContext* context);
+int VulkanProVanillaMSAASamples();
 
 // Creates the loader, instance, physical/logical device, VMA
 // allocator and, when a native window handle is supplied, the surface
@@ -71,6 +73,14 @@ bool VulkanIsVulkanContext(RenderingContext* context);
 // Safe to call more than once for the same context (second call is a
 // no-op true when already initialized).
 bool VulkanBackendInit(RenderingContext* context, void* nativeWindowHandle);
+
+// Render to a sampled image using a host-owned Vulkan device and queue.
+bool VulkanBackendInitHosted(RenderingContext* context, VkInstance instance,
+                             VkPhysicalDevice physicalDevice, VkDevice device, VkQueue queue,
+                             unsigned int queueFamily, unsigned int width, unsigned int height,
+                             bool enhanced);
+VkImage VulkanBackendHostedImage(RenderingContext* context);
+void VulkanBackendWaitIdle(RenderingContext* context);
 
 // Destroys the swapchain, surface (Android-owned ANativeWindow only),
 // device and instance. Safe on a context with no backend.
@@ -106,6 +116,13 @@ bool VulkanBackendLogDeviceInfo(RenderingContext* context);
 // inside); EndFrame is a no-op false when no frame is begun.
 // BeginScene/EndScene (below) are the same frame, exposed under the
 // GL3 names for the Scene::Draw hookup; EndScene never presents.
+void VulkanBackendDrawSky3D(RenderingContext* context, const float* invViewProj,
+                            const Sky3DConfig& config, float seconds);
+enum class GL3ModelPass;
+GL3ModelPass VulkanBackendModelPass(RenderingContext* context);
+void VulkanBackendSetModelPass(RenderingContext* context, GL3ModelPass pass);
+void VulkanBackendSetGltfMaterial(RenderingContext* context, const GltfMaterial* material,
+                                  const float* tint);
 bool VulkanBackendBeginFrame(RenderingContext* context);
 bool VulkanBackendEndFrame(RenderingContext* context);
 
@@ -189,7 +206,8 @@ void VulkanBackendSetDepthWriteEnabled(RenderingContext* context,
 // renders as the white fallback). Drops `texture`'s side-table entry.
 bool VulkanBackendUploadTexture(RenderingContext* context, Texture* texture,
                                 const void* data, int width, int height,
-                                int pixelFormat);
+                                int pixelFormat, const int* gltfSampler = nullptr);
+bool VulkanBackendHasTexture(RenderingContext* context, Texture* texture);
 void VulkanBackendForgetTexture(RenderingContext* context,
                                 Texture* texture);
 
@@ -340,6 +358,7 @@ void VulkanBackendUpdateVAOBuffer(RenderingContext* context,
 
 // ---- Biome / scene / shadow (Phases 4-5, implemented) --
 void VulkanBackendSetBiome(RenderingContext* context, int biomeId);
+void VulkanBackendSetLightingEnvironment(RenderingContext* context, Render::LightingEnvironment environment);
 int VulkanBackendGetBiome(RenderingContext* context);
 void VulkanBackendSetCameraViewMatrix(RenderingContext* context,
                                       const float* viewMatrix16f);
@@ -359,6 +378,7 @@ void VulkanBackendEndShadowPass(RenderingContext* context);
 // it); Scene::Draw skips the occluder draw when false (shadows off,
 // atlas unavailable, or no frame in flight).
 bool VulkanBackendShadowPassActive(RenderingContext* context);
+bool VulkanBackendHasShaderShadows(RenderingContext* context);
 
 // ---- Screenshot (Phase 4, implemented) ----------------------------
 // BeginScreenshot ends the render pass and records the swapchain
@@ -382,6 +402,11 @@ void VulkanBackendBeginThumbnail(RenderingContext* context, int width = 256,
                                  int height = 256);
 void VulkanBackendEndThumbnail(RenderingContext* context);
 bool VulkanBackendThumbnailActive(RenderingContext* context);
+void VulkanBackendSetPreviewMode(RenderingContext* context, bool enabled);
+void VulkanBackendGetSwapchainSize(RenderingContext* context, int* outW,
+                                   int* outH);
+void VulkanBackendGetThumbnailUVRect(RenderingContext* context, float* outUMax,
+                                     float* outVMax);
 // Always 0: Vulkan has no GL texture names. The offscreen target's
 // colour view is exposed by VulkanBackendGetThumbnailView, declared in
 // VulkanThumbnail.h (this header stays free of Vulkan types).
@@ -407,6 +432,14 @@ enum VulkanShaderProfile {
     VulkanShaderProfile_Remastered = 0,
     VulkanShaderProfile_Vanilla = 1
 };
+enum class VulkanQualityMode { Auto, Performance, Balanced, High, ProVanilla };
+VulkanQualityMode VulkanGetQualityMode();
+const char* VulkanQualityModeName(VulkanQualityMode mode);
+bool VulkanQualityModeLocked();
+bool VulkanQualityModeNeedsRestart();
+// True when a new render session is needed to rebuild the render passes.
+bool VulkanCycleQualityMode();
+
 VulkanShaderProfile VulkanGetShaderProfile();
 void VulkanSetShaderProfile(VulkanShaderProfile profile);
 

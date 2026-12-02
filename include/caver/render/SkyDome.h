@@ -19,6 +19,9 @@ public:
                      Texture* texture, float rotationAngle,
                      const Matrix4& screenTransform);
 
+    static void DrawDefault3DSky(RenderingContext* context, Camera* camera,
+                                 float timeSeconds);
+
     static void SetRepeatCount(float count);
     static float GetRepeatCount();
 

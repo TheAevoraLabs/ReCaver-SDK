@@ -22,6 +22,7 @@
 #include <vulkan/vulkan.h>
 #include <vk_mem_alloc.h>
 #include <map>
+#include <array>
 
 namespace Caver {
 
@@ -34,6 +35,7 @@ struct VulkanTextureEntry {
     VmaAllocation alloc;
     VkImageView view;
     VkDescriptorSet set;
+    VkSampler sampler = VK_NULL_HANDLE;
     int width;
     int height;
     bool initialized;
@@ -52,6 +54,7 @@ struct VulkanTextureTable {
     VulkanDevice* device;
     VulkanPipelines* pipelines;
     std::map<Texture*, VulkanTextureEntry> entries;
+    std::map<std::array<VkImageView, 4>, VkDescriptorSet> materialSets;
     int uploadCount;
     int fallbackCount;
 
@@ -68,12 +71,15 @@ struct VulkanTextureTable {
 // renders as the white fallback, loudly logged once per texture).
 bool VulkanTextureUpload(VulkanTextureTable* table, Texture* texture,
                          const void* data, int width, int height,
-                         int pixelFormat);
+                         int pixelFormat, const int* gltfSampler = nullptr);
 
 // Descriptor set (set 0) for `texture`, or VK_NULL_HANDLE when the
 // texture has no upload (the caller falls back to the white set).
 VkDescriptorSet VulkanTextureDescriptorSet(VulkanTextureTable* table,
                                            Texture* texture);
+
+VkDescriptorSet VulkanTextureMaterialSet(VulkanTextureTable* table, Texture* const maps[4],
+                                         int& mask);
 
 // Drops the entry for `texture` (image + view + descriptor set).
 // Safe on a texture with no entry.

@@ -25,6 +25,9 @@ class ModelLibrary {
 public:
     static ModelLibrary* sharedLibrary();
     static void SetSharedLibrary(ModelLibrary* library);
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    static ModelLibrary* ExchangeEditorLibrary(ModelLibrary* library);
+#endif
 
     void Clear();
 

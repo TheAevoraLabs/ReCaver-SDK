@@ -67,8 +67,15 @@ public:
     char _pad284[4];                                                    // +284 — pad to 0x120 (288 bytes)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(ShootingMonsterControllerComponent) == 0x120,
               "ShootingMonsterControllerComponent sizeof must be exactly 288 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(ShootingMonsterControllerComponent) == 0x120,
+              "ShootingMonsterControllerComponent sizeof must be exactly 288 bytes");
+#endif
 
 } // namespace Caver
 

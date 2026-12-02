@@ -68,6 +68,7 @@ namespace Caver {
 // 0x325AD4: type at +0 (4 = quaternion, 2 = vector3), start at +4,
 // stride at +8).
 struct FloatDataTrack {
+    enum { kGltfMorphWeights = 1 };
     int type;   // +0
     int start;  // +4
     int stride; // +8

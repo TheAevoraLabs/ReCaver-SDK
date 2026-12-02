@@ -23,6 +23,12 @@ namespace Mod {
 // Installs Mini, Mini.Character, Component, Caver.* into `state`.
 void RegisterLuaApis(lua_State* state);
 
+#if !defined(CAVER_ORIGINAL)
+// Destroys all Input.CreateButton() instances created in `state` (or all
+// states when `state` is nullptr) and releases their Lua callback refs.
+void DestroyLuaInputButtons(lua_State* state = 0);
+#endif
+
 // Pushes the sandbox environment for one mod. Leaves the table on the
 // stack; the caller sets it as the entry chunk's environment.
 //   identifier     manifest id, shown in logs and Mini.ListMods()

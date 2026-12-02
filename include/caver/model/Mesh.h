@@ -39,6 +39,7 @@
 #include <boost/scoped_array.hpp>
 #include <boost/shared_array.hpp>
 #include <boost/weak_ptr.hpp>
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -47,6 +48,46 @@ namespace Caver {
 class Matrix4;
 class MeshInstance;
 class GLBLoader;
+struct Vector3;
+
+#ifndef CAVER_ORIGINAL
+enum class GltfAlphaMode { Opaque = 1, Mask, Blend };
+
+enum class GltfTextureSlot : int { Surface, Normal, Occlusion, Emission, Count };
+
+struct GltfMaterial {
+    GltfAlphaMode alphaMode = GltfAlphaMode::Opaque;
+    bool doubleSided = false;
+    bool unlit = false;
+    bool specularGlossiness = false;
+    float alphaCutoff = 0.5f;
+    float baseColor[4] = {1, 1, 1, 1};
+    float roughness = 1.0f;
+    float metallic = 1.0f;
+    float specular[3] = {0.04f, 0.04f, 0.04f};
+    float emission[3] = {};
+    float normalScale = 1.0f;
+    float occlusionStrength = 1.0f;
+    boost::intrusive_ptr<Texture> maps[static_cast<int>(GltfTextureSlot::Count)];
+};
+
+struct GltfMorphTarget {
+    std::vector<float> positions;
+    std::vector<float> normals;
+};
+
+struct GltfJointWeight {
+    int joint;
+    float weight;
+};
+
+struct GltfDeformation {
+    std::vector<GltfMorphTarget> morphTargets;
+    size_t morphOffset = 0;
+    std::vector<GltfJointWeight> extraInfluences;
+    size_t extraInfluenceCount = 0;
+};
+#endif
 
 namespace Proto {
 class Mesh;
@@ -90,6 +131,12 @@ public:
     void AllocateBuffers(int numIndices);
 
     void GetVertexIndicesForFace(int face, int* indices);
+    bool HasStaticModelCollision(bool allowPOD) const;
+    void AppendStaticModelCollision(const Matrix4& transform, bool reverseWinding, bool allowPOD,
+                                    std::vector<Vector3>& vertices, std::vector<uint32_t>& indices);
+    void AppendStaticGLBCollision(const Matrix4& transform, bool reverseWinding,
+                                  std::vector<Vector3>& vertices,
+                                  std::vector<uint32_t>& indices);
 
     void LoadFromProtobufMessage(const Proto::Mesh& message);
     void SaveToProtobufMessage(Proto::Mesh* message) const;
@@ -103,15 +150,28 @@ public:
     void UpdateBoundingBox();
     void AddTriangleStrip(int numVertices);
     int numIndices() const;
+    int VertexCount() const { return m_numVertices; }
+    int TriangleCount() const { return m_numTriangles; }
+    bool ComputePositionBounds(Vector3& outMin, Vector3& outMax) const;
 
     Texture* GetTexture() const { return m_material.m_texture.get(); }
+#ifndef CAVER_ORIGINAL
+    float ImportedSortDepth(const Matrix4& view) const;
+    const GltfMaterial* ImportedMaterial() const { return m_gltfMaterial.get(); }
+#endif
+    bool HasSkin() const { return m_data112.m_data != nullptr; }
+    void AppendTriangleCollision(const Matrix4& transform, bool reverseWinding,
+                                 std::vector<Vector3>& vertices, std::vector<uint32_t>& indices) const;
 
     friend class PODLoader;
     friend class GLBLoader;
     friend class GroundMeshComponent;
+    friend class GroundMeshGenerator;
     friend class MeshBuilder;
 
 private:
+    bool HasTriangleCollisionGeometry() const;
+
     int m_numVertices;                                  // +0
     int m_numTriangles;                                 // +4
     MeshData m_indexData;                               // +8
@@ -134,6 +194,31 @@ private:
     std::vector<int> m_field312;                        // +312
     int m_numDataArray;                                 // +336
     float m_field340[6];                                // +340
+    bool m_staticGLBCollision = false;                 // +364, former tail padding
+    bool m_staticPODCollision = false;                 // +365, former tail padding
+
+#ifndef CAVER_ORIGINAL
+    std::unique_ptr<GltfMaterial> m_gltfMaterial;
+    std::unique_ptr<GltfDeformation> m_gltfDeformation;
+#endif
+
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+    static void _AssertLayout() {
+#ifdef CAVER_ORIGINAL
+        static_assert(sizeof(Mesh) == 368, "sizeof(Mesh) must be 368");
+#else
+        static_assert(offsetof(Mesh, m_gltfMaterial) == 368, "glTF metadata must follow the legacy layout");
+        static_assert(sizeof(Mesh) == 384, "sizeof(Mesh) must be 384");
+#endif
+        static_assert(offsetof(Mesh, m_material) == 160, "m_material offset must be 160");
+        static_assert(offsetof(Mesh, m_field248) == 248, "m_field248 offset must be 248");
+        static_assert(offsetof(Mesh, m_field264) == 264, "m_field264 offset must be 264");
+        static_assert(offsetof(Mesh, m_numDataArray) == 336, "m_numDataArray offset must be 336");
+        static_assert(offsetof(Mesh, m_field340) == 340, "m_field340 offset must be 340");
+        static_assert(offsetof(Mesh, m_staticGLBCollision) == 364,
+                      "m_staticGLBCollision offset must be 364");
+    }
+#endif
 };
 
 } // namespace Caver

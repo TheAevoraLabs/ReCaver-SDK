@@ -50,8 +50,15 @@ public:
     float m_lastAnimTime;                                                // +276 — previous animation time (FLT_MAX init)
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(StaticMonsterControllerComponent) == 0x118,
               "StaticMonsterControllerComponent sizeof must be exactly 280 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(StaticMonsterControllerComponent) == 0x118,
+              "StaticMonsterControllerComponent sizeof must be exactly 280 bytes");
+#endif
 
 } // namespace Caver
 

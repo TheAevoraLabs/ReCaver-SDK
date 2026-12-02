@@ -76,6 +76,10 @@ public:
         const std::string& name);
     static void SaveModifiedLibraries();
     static void ClearLoadedLibraries();
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    using EditorCache = std::map<std::string, boost::weak_ptr<ObjectLibrary>>;
+    static EditorCache* ExchangeEditorCache(EditorCache* cache);
+#endif
 
     void LoadFromFile(const std::string& filePath);
     void SaveToFile(const std::string& filePath);

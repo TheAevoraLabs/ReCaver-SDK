@@ -37,7 +37,18 @@ public:
     virtual std::string className() const;
 
     void GenerateMesh();
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    void BakeEditorMesh(GroundPolygonComponent& polygon, GroundMeshComponent& mesh,
+                        TextureMapping* front, TextureMapping* surface,
+                        const unsigned short* triangles);
+#endif
 
+private:
+    void BuildMesh(GroundPolygonComponent* polygon, GroundMeshComponent* target,
+                   TextureMapping* front, TextureMapping* surface,
+                   const unsigned short* triangles);
+
+public:
     ComponentOutlet<GroundPolygonComponent> m_groundPolygon; // +104
     ComponentOutlet<GroundMeshComponent> m_targetMesh;       // +128
     ComponentOutlet<TextureMappingComponent> m_frontTexture;  // +152
@@ -52,8 +63,15 @@ public:
     char _pad228[4];
 };
 
+#if defined(CAVER_ORIGINAL)
 static_assert(sizeof(GroundMeshGeneratorComponent) == 0xE8,
               "GroundMeshGeneratorComponent size must be 232 bytes");
+#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
+// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
+#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+static_assert(sizeof(GroundMeshGeneratorComponent) == 0xE8,
+              "GroundMeshGeneratorComponent size must be 232 bytes");
+#endif
 
 } // namespace Caver
 

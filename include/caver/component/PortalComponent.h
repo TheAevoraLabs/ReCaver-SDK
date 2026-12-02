@@ -21,6 +21,7 @@
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "CollisionShapeComponent.h"
+#include "../core/SizedString.h"
 
 namespace Caver {
 
@@ -67,8 +68,13 @@ public:
     // loaded from proto field 4 and re-adopted by Prepare when a portal
     // shape is found on the object.
     ComponentOutlet<CollisionShapeComponent> m_shapeOutlet;
+#if defined(CAVER_EXPT)
+    SizedString m_destinationSceneName;                         // +128 (0x80) — proto field 1
+    SizedString m_spawnPointName;                               // +152 (0x98) — proto field 2
+#else
     std::string m_destinationSceneName;                         // +128 (0x80) — proto field 1
     std::string m_spawnPointName;                               // +152 (0x98) — proto field 2
+#endif
     bool m_tapToEnter;                                          // +176 (0xB0) — proto field 3
     char _pad177[7];                                            // +177
     boost::intrusive_ptr<SceneObject> m_portalEffectObject;     // +184 (0xB8) — the spawned effect object
@@ -77,8 +83,12 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#ifndef _MSC_VER
+#if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(PortalComponent) == 192, "PortalComponent size must be 192 bytes");
+static_assert(offsetof(PortalComponent, m_destinationSceneName) == 128, "m_destinationSceneName offset must be 128");
+static_assert(offsetof(PortalComponent, m_spawnPointName) == 152, "m_spawnPointName offset must be 152");
+static_assert(offsetof(PortalComponent, m_tapToEnter) == 176, "m_tapToEnter offset must be 176");
+static_assert(offsetof(PortalComponent, m_portalEffectObject) == 184, "m_portalEffectObject offset must be 184");
 #endif
 
 } // namespace Caver

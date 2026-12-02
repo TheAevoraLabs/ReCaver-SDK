@@ -154,6 +154,8 @@ public:
 
     void RegisterProgramLibrary(ProgramState* state);
 
+    friend class GameViewController;
+
 private:
     bool m_enabled;                                        // +0
     bool m_suspended;                                      // +1
