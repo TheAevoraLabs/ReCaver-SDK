@@ -74,7 +74,7 @@ private:
     bool MatchesTarget(SceneObject* obj) const;
     void FireEnter(SceneObject* obj);
     void FireExit(SceneObject* obj);
-    void ExecuteProgram(const Program& prog);
+    void ExecuteProgram(const Program& prog, SceneObject* other);
 
     float m_radius;
     Vector3 m_halfExtents;
@@ -87,7 +87,7 @@ private:
     int m_exitMessage;
     std::string m_messageTargetId;
 
-    std::vector<SceneObject*> m_insideObjects;
+    std::vector<boost::intrusive_ptr<SceneObject>> m_insideObjects;
     std::function<void(SceneObject*)> m_onEnterCallback;
     std::function<void(SceneObject*)> m_onExitCallback;
 };

@@ -96,6 +96,9 @@ public:
     void Draw(RenderingContext* context, const Matrix4& transform,
               bool flag) const;
     Matrix4 WorldMatrix() const;
+#if defined(RUBY_CAVER) && RUBY_CAVER && defined(CAVER_DESKTOP_EXPERIMENTAL)
+    Matrix4 VisualWorldMatrix() const;
+#endif
     bool HasStaticModelCollision() const;
     void BuildStaticModelCollision(std::vector<Vector3>& vertices, std::vector<uint32_t>& indices) const;
     void BuildStaticGLBCollision(std::vector<Vector3>& vertices,

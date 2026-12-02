@@ -132,6 +132,8 @@ class Body3DComponent;
 class CharController3DComponent;
 class WorldWindComponent;
 class MonsterAI3DConfig;
+class Platform3DComponent;
+class Trigger3DComponent;
 
 enum GroundMeshGeneratorComponent_Type {
   GroundMeshGeneratorComponent_Type_MESH_TYPE_PLAIN = 0,
@@ -11093,6 +11095,13 @@ class Body3DComponent : public ::google::protobuf::MessageLite {
   inline ::google::protobuf::int32 shape_type() const;
   inline void set_shape_type(::google::protobuf::int32 value);
   
+  // optional .Caver.Proto.Vector3 box_half_extents = 9;
+  inline bool has_box_half_extents() const;
+  inline void clear_box_half_extents();
+  static const int kBoxHalfExtentsFieldNumber = 9;
+  inline const ::Caver::Proto::Vector3& box_half_extents() const;
+  inline ::Caver::Proto::Vector3* mutable_box_half_extents();
+
   static const int kExtensionFieldNumber = 561;
   static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
       ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::Body3DComponent >, 11, false >
@@ -11109,11 +11118,12 @@ class Body3DComponent : public ::google::protobuf::MessageLite {
   float floor_snap_length_;
   ::google::protobuf::int32 mode_;
   ::google::protobuf::int32 shape_type_;
+  ::Caver::Proto::Vector3* box_half_extents_;
   friend void  protobuf_AddDesc_Scene_2eproto();
   friend void protobuf_AssignDesc_Scene_2eproto();
   friend void protobuf_ShutdownFile_Scene_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(8 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(9 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -11775,6 +11785,288 @@ class MonsterAI3DConfig : public ::google::protobuf::MessageLite {
   
   void InitAsDefaultInstance();
   static MonsterAI3DConfig* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Platform3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  Platform3DComponent();
+  virtual ~Platform3DComponent();
+
+  Platform3DComponent(const Platform3DComponent& from);
+
+  inline Platform3DComponent& operator=(const Platform3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const Platform3DComponent& default_instance();
+
+  void Swap(Platform3DComponent* other);
+
+  // implements Message ----------------------------------------------
+
+  Platform3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const Platform3DComponent& from);
+  void MergeFrom(const Platform3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+
+  ::std::string GetTypeName() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional .Caver.Proto.Vector3 end_offset = 1;
+  inline bool has_end_offset() const;
+  inline void clear_end_offset();
+  static const int kEndOffsetFieldNumber = 1;
+  inline const ::Caver::Proto::Vector3& end_offset() const;
+  inline ::Caver::Proto::Vector3* mutable_end_offset();
+
+  // optional .Caver.Proto.Vector3 angular_velocity = 2;
+  inline bool has_angular_velocity() const;
+  inline void clear_angular_velocity();
+  static const int kAngularVelocityFieldNumber = 2;
+  inline const ::Caver::Proto::Vector3& angular_velocity() const;
+  inline ::Caver::Proto::Vector3* mutable_angular_velocity();
+
+  // optional float speed = 3 [default = 2];
+  inline bool has_speed() const;
+  inline void clear_speed();
+  static const int kSpeedFieldNumber = 3;
+  inline float speed() const;
+  inline void set_speed(float value);
+
+  // optional float pause_time = 4 [default = 0.5];
+  inline bool has_pause_time() const;
+  inline void clear_pause_time();
+  static const int kPauseTimeFieldNumber = 4;
+  inline float pause_time() const;
+  inline void set_pause_time(float value);
+
+  // optional bool ping_pong = 5 [default = true];
+  inline bool has_ping_pong() const;
+  inline void clear_ping_pong();
+  static const int kPingPongFieldNumber = 5;
+  inline bool ping_pong() const;
+  inline void set_ping_pong(bool value);
+
+  // optional bool active = 6 [default = true];
+  inline bool has_active() const;
+  inline void clear_active();
+  static const int kActiveFieldNumber = 6;
+  inline bool active() const;
+  inline void set_active(bool value);
+
+  static const int kExtensionFieldNumber = 565;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::Platform3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.Platform3DComponent)
+ private:
+  mutable int _cached_size_;
+
+  ::Caver::Proto::Vector3* end_offset_;
+  ::Caver::Proto::Vector3* angular_velocity_;
+  float speed_;
+  float pause_time_;
+  bool ping_pong_;
+  bool active_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+
+  ::google::protobuf::uint32 _has_bits_[(6 + 31) / 32];
+
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+
+  void InitAsDefaultInstance();
+  static Platform3DComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Trigger3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  Trigger3DComponent();
+  virtual ~Trigger3DComponent();
+
+  Trigger3DComponent(const Trigger3DComponent& from);
+
+  inline Trigger3DComponent& operator=(const Trigger3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const Trigger3DComponent& default_instance();
+
+  void Swap(Trigger3DComponent* other);
+
+  // implements Message ----------------------------------------------
+
+  Trigger3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const Trigger3DComponent& from);
+  void MergeFrom(const Trigger3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+
+  ::std::string GetTypeName() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional float radius = 1 [default = 2];
+  inline bool has_radius() const;
+  inline void clear_radius();
+  static const int kRadiusFieldNumber = 1;
+  inline float radius() const;
+  inline void set_radius(float value);
+
+  // optional .Caver.Proto.Vector3 half_extents = 2;
+  inline bool has_half_extents() const;
+  inline void clear_half_extents();
+  static const int kHalfExtentsFieldNumber = 2;
+  inline const ::Caver::Proto::Vector3& half_extents() const;
+  inline ::Caver::Proto::Vector3* mutable_half_extents();
+
+  // optional bool use_box = 3 [default = false];
+  inline bool has_use_box() const;
+  inline void clear_use_box();
+  static const int kUseBoxFieldNumber = 3;
+  inline bool use_box() const;
+  inline void set_use_box(bool value);
+
+  // optional string target_tag = 4 [default = "hero"];
+  inline bool has_target_tag() const;
+  inline void clear_target_tag();
+  static const int kTargetTagFieldNumber = 4;
+  inline const ::std::string& target_tag() const;
+  inline void set_target_tag(const ::std::string& value);
+  inline void set_target_tag(const char* value);
+  inline void set_target_tag(const char* value, size_t size);
+  inline ::std::string* mutable_target_tag();
+
+  // optional bool one_shot = 5 [default = false];
+  inline bool has_one_shot() const;
+  inline void clear_one_shot();
+  static const int kOneShotFieldNumber = 5;
+  inline bool one_shot() const;
+  inline void set_one_shot(bool value);
+
+  // optional int32 enter_message = 6;
+  inline bool has_enter_message() const;
+  inline void clear_enter_message();
+  static const int kEnterMessageFieldNumber = 6;
+  inline ::google::protobuf::int32 enter_message() const;
+  inline void set_enter_message(::google::protobuf::int32 value);
+
+  // optional int32 exit_message = 7;
+  inline bool has_exit_message() const;
+  inline void clear_exit_message();
+  static const int kExitMessageFieldNumber = 7;
+  inline ::google::protobuf::int32 exit_message() const;
+  inline void set_exit_message(::google::protobuf::int32 value);
+
+  // optional string message_target = 8;
+  inline bool has_message_target() const;
+  inline void clear_message_target();
+  static const int kMessageTargetFieldNumber = 8;
+  inline const ::std::string& message_target() const;
+  inline void set_message_target(const ::std::string& value);
+  inline void set_message_target(const char* value);
+  inline void set_message_target(const char* value, size_t size);
+  inline ::std::string* mutable_message_target();
+
+  // optional .Caver.Proto.Program on_enter = 9;
+  inline bool has_on_enter() const;
+  inline void clear_on_enter();
+  static const int kOnEnterFieldNumber = 9;
+  inline const ::Caver::Proto::Program& on_enter() const;
+  inline ::Caver::Proto::Program* mutable_on_enter();
+
+  // optional .Caver.Proto.Program on_exit = 10;
+  inline bool has_on_exit() const;
+  inline void clear_on_exit();
+  static const int kOnExitFieldNumber = 10;
+  inline const ::Caver::Proto::Program& on_exit() const;
+  inline ::Caver::Proto::Program* mutable_on_exit();
+
+  static const int kExtensionFieldNumber = 566;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::Trigger3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.Trigger3DComponent)
+ private:
+  mutable int _cached_size_;
+
+  float radius_;
+  ::Caver::Proto::Vector3* half_extents_;
+  bool use_box_;
+  ::std::string* target_tag_;
+  static const ::std::string _default_target_tag_;
+  bool one_shot_;
+  ::google::protobuf::int32 enter_message_;
+  ::google::protobuf::int32 exit_message_;
+  ::std::string* message_target_;
+  static const ::std::string _default_message_target_;
+  ::Caver::Proto::Program* on_enter_;
+  ::Caver::Proto::Program* on_exit_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+
+  ::google::protobuf::uint32 _has_bits_[(10 + 31) / 32];
+
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+
+  void InitAsDefaultInstance();
+  static Trigger3DComponent* default_instance_;
 };
 // ===================================================================
 
@@ -20342,6 +20634,23 @@ inline void Body3DComponent::set_shape_type(::google::protobuf::int32 value) {
   shape_type_ = value;
 }
 
+// optional .Caver.Proto.Vector3 box_half_extents = 9;
+inline bool Body3DComponent::has_box_half_extents() const {
+  return _has_bit(8);
+}
+inline void Body3DComponent::clear_box_half_extents() {
+  if (box_half_extents_ != NULL) box_half_extents_->::Caver::Proto::Vector3::Clear();
+  _clear_bit(8);
+}
+inline const ::Caver::Proto::Vector3& Body3DComponent::box_half_extents() const {
+  return box_half_extents_ != NULL ? *box_half_extents_ : *default_instance_->box_half_extents_;
+}
+inline ::Caver::Proto::Vector3* Body3DComponent::mutable_box_half_extents() {
+  _set_bit(8);
+  if (box_half_extents_ == NULL) box_half_extents_ = new ::Caver::Proto::Vector3;
+  return box_half_extents_;
+}
+
 // -------------------------------------------------------------------
 
 // CharController3DComponent
@@ -21268,6 +21577,327 @@ inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_death() {
   _set_bit(34);
   if (on_death_ == NULL) on_death_ = new ::Caver::Proto::Program;
   return on_death_;
+}
+
+// -------------------------------------------------------------------
+
+// Platform3DComponent
+
+// optional .Caver.Proto.Vector3 end_offset = 1;
+inline bool Platform3DComponent::has_end_offset() const {
+  return _has_bit(0);
+}
+inline void Platform3DComponent::clear_end_offset() {
+  if (end_offset_ != NULL) end_offset_->::Caver::Proto::Vector3::Clear();
+  _clear_bit(0);
+}
+inline const ::Caver::Proto::Vector3& Platform3DComponent::end_offset() const {
+  return end_offset_ != NULL ? *end_offset_ : *default_instance_->end_offset_;
+}
+inline ::Caver::Proto::Vector3* Platform3DComponent::mutable_end_offset() {
+  _set_bit(0);
+  if (end_offset_ == NULL) end_offset_ = new ::Caver::Proto::Vector3;
+  return end_offset_;
+}
+
+// optional .Caver.Proto.Vector3 angular_velocity = 2;
+inline bool Platform3DComponent::has_angular_velocity() const {
+  return _has_bit(1);
+}
+inline void Platform3DComponent::clear_angular_velocity() {
+  if (angular_velocity_ != NULL) angular_velocity_->::Caver::Proto::Vector3::Clear();
+  _clear_bit(1);
+}
+inline const ::Caver::Proto::Vector3& Platform3DComponent::angular_velocity() const {
+  return angular_velocity_ != NULL ? *angular_velocity_ : *default_instance_->angular_velocity_;
+}
+inline ::Caver::Proto::Vector3* Platform3DComponent::mutable_angular_velocity() {
+  _set_bit(1);
+  if (angular_velocity_ == NULL) angular_velocity_ = new ::Caver::Proto::Vector3;
+  return angular_velocity_;
+}
+
+// optional float speed = 3 [default = 2];
+inline bool Platform3DComponent::has_speed() const {
+  return _has_bit(2);
+}
+inline void Platform3DComponent::clear_speed() {
+  speed_ = 2;
+  _clear_bit(2);
+}
+inline float Platform3DComponent::speed() const {
+  return speed_;
+}
+inline void Platform3DComponent::set_speed(float value) {
+  _set_bit(2);
+  speed_ = value;
+}
+
+// optional float pause_time = 4 [default = 0.5];
+inline bool Platform3DComponent::has_pause_time() const {
+  return _has_bit(3);
+}
+inline void Platform3DComponent::clear_pause_time() {
+  pause_time_ = 0.5f;
+  _clear_bit(3);
+}
+inline float Platform3DComponent::pause_time() const {
+  return pause_time_;
+}
+inline void Platform3DComponent::set_pause_time(float value) {
+  _set_bit(3);
+  pause_time_ = value;
+}
+
+// optional bool ping_pong = 5 [default = true];
+inline bool Platform3DComponent::has_ping_pong() const {
+  return _has_bit(4);
+}
+inline void Platform3DComponent::clear_ping_pong() {
+  ping_pong_ = true;
+  _clear_bit(4);
+}
+inline bool Platform3DComponent::ping_pong() const {
+  return ping_pong_;
+}
+inline void Platform3DComponent::set_ping_pong(bool value) {
+  _set_bit(4);
+  ping_pong_ = value;
+}
+
+// optional bool active = 6 [default = true];
+inline bool Platform3DComponent::has_active() const {
+  return _has_bit(5);
+}
+inline void Platform3DComponent::clear_active() {
+  active_ = true;
+  _clear_bit(5);
+}
+inline bool Platform3DComponent::active() const {
+  return active_;
+}
+inline void Platform3DComponent::set_active(bool value) {
+  _set_bit(5);
+  active_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// Trigger3DComponent
+
+// optional float radius = 1 [default = 2];
+inline bool Trigger3DComponent::has_radius() const {
+  return _has_bit(0);
+}
+inline void Trigger3DComponent::clear_radius() {
+  radius_ = 2;
+  _clear_bit(0);
+}
+inline float Trigger3DComponent::radius() const {
+  return radius_;
+}
+inline void Trigger3DComponent::set_radius(float value) {
+  _set_bit(0);
+  radius_ = value;
+}
+
+// optional .Caver.Proto.Vector3 half_extents = 2;
+inline bool Trigger3DComponent::has_half_extents() const {
+  return _has_bit(1);
+}
+inline void Trigger3DComponent::clear_half_extents() {
+  if (half_extents_ != NULL) half_extents_->::Caver::Proto::Vector3::Clear();
+  _clear_bit(1);
+}
+inline const ::Caver::Proto::Vector3& Trigger3DComponent::half_extents() const {
+  return half_extents_ != NULL ? *half_extents_ : *default_instance_->half_extents_;
+}
+inline ::Caver::Proto::Vector3* Trigger3DComponent::mutable_half_extents() {
+  _set_bit(1);
+  if (half_extents_ == NULL) half_extents_ = new ::Caver::Proto::Vector3;
+  return half_extents_;
+}
+
+// optional bool use_box = 3 [default = false];
+inline bool Trigger3DComponent::has_use_box() const {
+  return _has_bit(2);
+}
+inline void Trigger3DComponent::clear_use_box() {
+  use_box_ = false;
+  _clear_bit(2);
+}
+inline bool Trigger3DComponent::use_box() const {
+  return use_box_;
+}
+inline void Trigger3DComponent::set_use_box(bool value) {
+  _set_bit(2);
+  use_box_ = value;
+}
+
+// optional string target_tag = 4 [default = "hero"];
+inline bool Trigger3DComponent::has_target_tag() const {
+  return _has_bit(3);
+}
+inline void Trigger3DComponent::clear_target_tag() {
+  if (target_tag_ != &_default_target_tag_) {
+    target_tag_->assign(_default_target_tag_);
+  }
+  _clear_bit(3);
+}
+inline const ::std::string& Trigger3DComponent::target_tag() const {
+  return *target_tag_;
+}
+inline void Trigger3DComponent::set_target_tag(const ::std::string& value) {
+  _set_bit(3);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(value);
+}
+inline void Trigger3DComponent::set_target_tag(const char* value) {
+  _set_bit(3);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(value);
+}
+inline void Trigger3DComponent::set_target_tag(const char* value, size_t size) {
+  _set_bit(3);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string;
+  }
+  target_tag_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* Trigger3DComponent::mutable_target_tag() {
+  _set_bit(3);
+  if (target_tag_ == &_default_target_tag_) {
+    target_tag_ = new ::std::string(_default_target_tag_);
+  }
+  return target_tag_;
+}
+
+// optional bool one_shot = 5 [default = false];
+inline bool Trigger3DComponent::has_one_shot() const {
+  return _has_bit(4);
+}
+inline void Trigger3DComponent::clear_one_shot() {
+  one_shot_ = false;
+  _clear_bit(4);
+}
+inline bool Trigger3DComponent::one_shot() const {
+  return one_shot_;
+}
+inline void Trigger3DComponent::set_one_shot(bool value) {
+  _set_bit(4);
+  one_shot_ = value;
+}
+
+// optional int32 enter_message = 6;
+inline bool Trigger3DComponent::has_enter_message() const {
+  return _has_bit(5);
+}
+inline void Trigger3DComponent::clear_enter_message() {
+  enter_message_ = 0;
+  _clear_bit(5);
+}
+inline ::google::protobuf::int32 Trigger3DComponent::enter_message() const {
+  return enter_message_;
+}
+inline void Trigger3DComponent::set_enter_message(::google::protobuf::int32 value) {
+  _set_bit(5);
+  enter_message_ = value;
+}
+
+// optional int32 exit_message = 7;
+inline bool Trigger3DComponent::has_exit_message() const {
+  return _has_bit(6);
+}
+inline void Trigger3DComponent::clear_exit_message() {
+  exit_message_ = 0;
+  _clear_bit(6);
+}
+inline ::google::protobuf::int32 Trigger3DComponent::exit_message() const {
+  return exit_message_;
+}
+inline void Trigger3DComponent::set_exit_message(::google::protobuf::int32 value) {
+  _set_bit(6);
+  exit_message_ = value;
+}
+
+// optional string message_target = 8;
+inline bool Trigger3DComponent::has_message_target() const {
+  return _has_bit(7);
+}
+inline void Trigger3DComponent::clear_message_target() {
+  if (message_target_ != &_default_message_target_) {
+    message_target_->clear();
+  }
+  _clear_bit(7);
+}
+inline const ::std::string& Trigger3DComponent::message_target() const {
+  return *message_target_;
+}
+inline void Trigger3DComponent::set_message_target(const ::std::string& value) {
+  _set_bit(7);
+  if (message_target_ == &_default_message_target_) {
+    message_target_ = new ::std::string;
+  }
+  message_target_->assign(value);
+}
+inline void Trigger3DComponent::set_message_target(const char* value) {
+  _set_bit(7);
+  if (message_target_ == &_default_message_target_) {
+    message_target_ = new ::std::string;
+  }
+  message_target_->assign(value);
+}
+inline void Trigger3DComponent::set_message_target(const char* value, size_t size) {
+  _set_bit(7);
+  if (message_target_ == &_default_message_target_) {
+    message_target_ = new ::std::string;
+  }
+  message_target_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* Trigger3DComponent::mutable_message_target() {
+  _set_bit(7);
+  if (message_target_ == &_default_message_target_) {
+    message_target_ = new ::std::string;
+  }
+  return message_target_;
+}
+
+// optional .Caver.Proto.Program on_enter = 9;
+inline bool Trigger3DComponent::has_on_enter() const {
+  return _has_bit(8);
+}
+inline void Trigger3DComponent::clear_on_enter() {
+  if (on_enter_ != NULL) on_enter_->::Caver::Proto::Program::Clear();
+  _clear_bit(8);
+}
+inline const ::Caver::Proto::Program& Trigger3DComponent::on_enter() const {
+  return on_enter_ != NULL ? *on_enter_ : *default_instance_->on_enter_;
+}
+inline ::Caver::Proto::Program* Trigger3DComponent::mutable_on_enter() {
+  _set_bit(8);
+  if (on_enter_ == NULL) on_enter_ = new ::Caver::Proto::Program;
+  return on_enter_;
+}
+
+// optional .Caver.Proto.Program on_exit = 10;
+inline bool Trigger3DComponent::has_on_exit() const {
+  return _has_bit(9);
+}
+inline void Trigger3DComponent::clear_on_exit() {
+  if (on_exit_ != NULL) on_exit_->::Caver::Proto::Program::Clear();
+  _clear_bit(9);
+}
+inline const ::Caver::Proto::Program& Trigger3DComponent::on_exit() const {
+  return on_exit_ != NULL ? *on_exit_ : *default_instance_->on_exit_;
+}
+inline ::Caver::Proto::Program* Trigger3DComponent::mutable_on_exit() {
+  _set_bit(9);
+  if (on_exit_ == NULL) on_exit_ = new ::Caver::Proto::Program;
+  return on_exit_;
 }
 
 

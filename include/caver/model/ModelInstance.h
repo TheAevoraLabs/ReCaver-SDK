@@ -37,6 +37,14 @@ public:
 
     void InitWithModel(const boost::shared_ptr<const Model>& model);
     void Draw(RenderingContext* context);
+#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)) && !defined(CAVER_ORIGINAL)
+    void Draw(RenderingContext* context, bool allowLod);
+#endif
+#if defined(RUBY_CAVER) && RUBY_CAVER && defined(CAVER_DESKTOP_EXPERIMENTAL)
+    void DrawEditor(RenderingContext* context, const std::vector<int>* ids,
+                    const std::vector<int>* excluded, const Matrix4* movedView = nullptr,
+                    const std::vector<bool>* movedMeshes = nullptr);
+#endif
     void SkinMeshes(const Matrix4& matrix);
     void ExtractSkeletonDataFromBuffer(const FloatDataBuffer* buffer);
 #if CAVER_MOD_ENABLED
@@ -73,6 +81,9 @@ private:
     Matrix4 m_lastSkinMatrix;                          // +72
 #ifndef CAVER_ORIGINAL
     std::vector<float> m_morphWeights;
+#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+    std::vector<unsigned char> m_meshLodLevels;
+#endif
 #endif
 };
 

@@ -84,6 +84,10 @@ public:
     void SetCollisionEnabled(bool enabled) { m_collisionEnabled = enabled; }
 
     void Draw(RenderingContext* context, const Matrix4& matrix) const;
+#if defined(RUBY_CAVER) && RUBY_CAVER && defined(CAVER_DESKTOP_EXPERIMENTAL)
+    void DrawEditor(RenderingContext* context, const Matrix4& matrix, bool ids,
+                    const std::vector<int>* excluded = nullptr) const;
+#endif
     void Draw(RenderingContext* context, const Rectangle& /*rect*/,
               const Matrix4& matrix) const {
         Draw(context, matrix);

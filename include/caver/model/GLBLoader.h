@@ -54,6 +54,10 @@ public:
     ~GLBLoader();
 
     bool ReadModelFromFile(const std::string& file);
+    // Resolve and read on the resource owner thread. ReadOwnedModel parses
+    // immutable bytes and can run before renderer resources are created.
+    static std::vector<uint8_t> ReadSourceBytes(const std::string& file, size_t limit);
+    bool ReadOwnedModel(std::vector<uint8_t> bytes, const std::string& name);
     bool ReadModelFromMemory(const void* data, size_t size, const std::string& name = "");
     void DestroyModel();
 
@@ -63,6 +67,7 @@ public:
     const std::string& Name() const { return m_name; }
 
     boost::shared_ptr<Model> CreateModel();
+    boost::shared_ptr<Model> CreateModel(std::vector<int>* meshNodes);
     boost::shared_ptr<Mesh> CreateMesh(int meshIndex);
     boost::shared_ptr<Skeleton> CreateSkeleton();
 

@@ -55,6 +55,11 @@ enum class GltfAlphaMode { Opaque = 1, Mask, Blend };
 
 enum class GltfTextureSlot : int { Surface, Normal, Occlusion, Emission, Count };
 
+struct GltfIndexLod {
+    float error = 0.0f;
+    std::vector<uint32_t> indices;
+};
+
 struct GltfMaterial {
     GltfAlphaMode alphaMode = GltfAlphaMode::Opaque;
     bool doubleSided = false;
@@ -69,6 +74,7 @@ struct GltfMaterial {
     float normalScale = 1.0f;
     float occlusionStrength = 1.0f;
     boost::intrusive_ptr<Texture> maps[static_cast<int>(GltfTextureSlot::Count)];
+    std::vector<GltfIndexLod> indexLods;
 };
 
 struct GltfMorphTarget {
@@ -157,6 +163,8 @@ public:
     Texture* GetTexture() const { return m_material.m_texture.get(); }
 #ifndef CAVER_ORIGINAL
     float ImportedSortDepth(const Matrix4& view) const;
+    float ImportedLodNearDepth(const Matrix4& view) const;
+    bool ImportedStaticBoundsVisible(const Matrix4& clipFromLocal) const;
     const GltfMaterial* ImportedMaterial() const { return m_gltfMaterial.get(); }
 #endif
     bool HasSkin() const { return m_data112.m_data != nullptr; }

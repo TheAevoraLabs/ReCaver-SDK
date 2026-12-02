@@ -3,7 +3,9 @@
 #if defined(RUBY_CAVER) && RUBY_CAVER && defined(CAVER_DESKTOP_EXPERIMENTAL)
 
 #include "EditorViewport.h"
+#include "ModelSketch.h"
 
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
@@ -43,7 +45,19 @@ public:
 
     void SetPalette(const ViewportPalette& palette);
 
-    bool LoadModel(const std::string& modelPath, const std::string& resourcesDirectory);
+    bool LoadModel(const std::string& modelPath, const std::string& resourcesDirectory,
+                   const void* bytes = nullptr, std::size_t size = 0, bool preserveView = false);
+    void SetSketchSelection(int id, SketchElement mode, int element, const Vector3& pivot,
+                            const Quaternion& orientation);
+    void SetSketchTools(int operation, bool local, bool snap);
+    bool BeginSketchDrag(float x, float y, int width, int height);
+    void UpdateSketchDrag(float x, float y, int width, int height, bool fine);
+    bool EndSketchDrag(Matrix4* transform);
+    void FrameSketchSelection();
+    std::vector<int> PickSketch(unsigned int target, int drawWidth, int drawHeight,
+                                int width, int height, float x, float y, bool overlap);
+    bool PickWorldMeshFace(float x, float y, int width, int height, int& part, int& face) const;
+    bool PickWorldMeshVertex(float x, float y, int width, int height, int& part, int& vertex) const;
     bool LoadTexture(const std::string& imagePath, const std::string& resourcesDirectory);
     void Clear();
 

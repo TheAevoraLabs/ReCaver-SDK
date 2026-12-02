@@ -36,6 +36,7 @@ class Skeleton;
 class GLBLoader;
 
 class PODLoader {
+    friend class ModelLibrary;
 public:
     PODLoader();
     ~PODLoader();

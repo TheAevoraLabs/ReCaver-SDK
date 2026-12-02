@@ -4,6 +4,7 @@
 #include "Component.h"
 #include "Body3DComponent.h"
 #include "../core/Vector3.h"
+#include "../core/Quaternion.h"
 
 #include <boost/intrusive_ptr.hpp>
 #include <string>
@@ -57,13 +58,14 @@ public:
     void SetAngularVelocity(const Vector3& angVel) { m_angularVelocity = angVel; }
     Vector3 GetAngularVelocity() const { return m_angularVelocity; }
 
-    void SetActive(bool active) { m_active = active; }
+    void SetActive(bool active);
     bool IsActive() const { return m_active; }
 
     void ResetToStart();
 
 private:
     Body3DComponent* ResolveKinematicBody();
+    void CaptureStart();
 
     boost::intrusive_ptr<Body3DComponent> m_body;
 
@@ -79,6 +81,8 @@ private:
     bool m_pingPong;
     bool m_active;
     bool m_startCaptured;
+    bool m_startOriented = false;
+    Quaternion m_startOrientation{0.0f, 0.0f, 0.0f, 1.0f};
 };
 
 } // namespace Caver

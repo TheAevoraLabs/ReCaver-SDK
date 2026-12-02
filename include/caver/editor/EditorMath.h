@@ -29,6 +29,17 @@ struct EditorAABB {
     bool valid = false;
 
     void Merge(const Vector3& p);
+    void MergeTransformed(const Vector3& minimum, const Vector3& maximum, const Matrix4& matrix);
+};
+
+// Authoring cameras derive clip distances from render geometry in view space.
+struct EditorDepthRange {
+    float closest = 0;
+    float farthest = 0;
+    bool valid = false;
+
+    void Include(const EditorAABB& box, const Camera& camera);
+    void Apply(Camera& camera, float aspect, float navigationDistance) const;
 };
 
 float Vec3Dot(const Vector3& a, const Vector3& b);
@@ -54,6 +65,8 @@ EditorRay ScreenToEditorRay(const Camera& camera, float screenX, float screenY,
                             int viewportWidth, int viewportHeight);
 
 bool IntersectRayPlane(const EditorRay& ray, const EditorPlane& plane, Vector3& outPoint, float* outT = nullptr);
+bool IntersectRayTriangle(const EditorRay& ray, const Vector3& a, const Vector3& b,
+                          const Vector3& c, float& distance);
 bool IntersectRayAABB(const EditorRay& ray, const Vector3& boxMin, const Vector3& boxMax, float* outT = nullptr);
 bool IntersectRaySphere(const EditorRay& ray, const Vector3& center, float radius, float* outT = nullptr);
 

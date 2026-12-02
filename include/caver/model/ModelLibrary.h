@@ -14,6 +14,7 @@
 #include <boost/shared_ptr.hpp>
 #include <map>
 #include <string>
+#include <vector>
 
 namespace Caver {
 
@@ -32,6 +33,9 @@ public:
     void Clear();
 
     boost::shared_ptr<const Model> ModelForName(const std::string& name);
+#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)) && !defined(CAVER_ORIGINAL)
+    void PreloadGLBModels(const std::vector<std::string>& names);
+#endif
     boost::shared_ptr<const KeyframeAnimation> AnimationForModel(
         const Model* model, const std::string& name);
 

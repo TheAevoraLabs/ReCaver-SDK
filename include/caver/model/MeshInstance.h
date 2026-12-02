@@ -44,6 +44,9 @@ public:
     void InitWithMesh(const boost::shared_ptr<Mesh>& mesh, bool flag);
 
     void Draw(RenderingContext* context);
+#ifndef CAVER_ORIGINAL
+    void DrawLod(RenderingContext* context, unsigned int level);
+#endif
 
     void CopyAllData();
     void CopyData(const MeshData& dst, const MeshData& src);

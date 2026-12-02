@@ -65,6 +65,7 @@ public:
     void SetGameLighting(bool enabled);
     bool GameLighting() const;
     void SceneOpened();
+    bool RefreshSceneAssets();
     Vector3 PlacementPoint() const;
     // Screen coordinates are normalized, with positive Y pointing up.
     Vector3 PlacementPoint(float screenX, float screenY) const;
@@ -97,6 +98,7 @@ public:
     void PointerButton(ViewportButton button, bool down, bool additiveSelection = false);
     void Wheel(float steps);
     void Key(ViewportKey key, bool down);
+    void FocusGained();
     void FocusLost();
     void PointerLeft();
     int Selection() const;

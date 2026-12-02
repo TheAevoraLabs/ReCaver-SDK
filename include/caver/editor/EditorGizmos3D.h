@@ -63,7 +63,7 @@ public:
     void Release();
 
     // Computes constant screen-space scale for the gizmo at `gizmoPos`.
-    static float ComputeGizmoScale(const Camera& camera, const Vector3& gizmoPos, int viewportHeight);
+    static float ComputeGizmoScale(const Camera& camera, const Vector3& gizmoPos, int viewportHeight, float minimumDistance = 1.0f);
 
     GizmoHandle UpdateHover(const EditorRay& ray, const Vector3& gizmoPos,
                             const Quaternion& gizmoRot, float gizmoScale,
