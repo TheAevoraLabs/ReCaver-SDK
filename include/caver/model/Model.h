@@ -11,12 +11,14 @@
 #define CAVER_MODEL_H
 
 #include <boost/shared_ptr.hpp>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace Caver {
 
 class Mesh;
+class MeshRenderStream;
 class Skeleton;
 class KeyframeAnimation;
 
@@ -29,6 +31,7 @@ public:
     boost::shared_ptr<const Skeleton> m_skeleton;         // +48
 #ifndef CAVER_ORIGINAL
     boost::shared_ptr<const KeyframeAnimation> m_importedRestPose;
+    std::shared_ptr<MeshRenderStream> m_renderStream;
 #endif
 };
 

@@ -20,6 +20,7 @@
 #include <boost/intrusive_ptr.hpp>
 
 #include "../core/Vector2.h"
+#include "../core/Vector3.h"
 
 namespace Caver {
 
@@ -107,7 +108,8 @@ public:
     bool m_field124;                                    // +124 — enables the +128 clamp in UpdateSpeedComponents
     char _pad125[3];                                    // +125
     float m_field128;                                   // +128 — clamp limit for the +92 component (not initialised by the ctor)
-    char _pad132[16];                                   // +132 — UNRECOVERED (untouched by this class's functions)
+    char _pad132[4];                                    // +132 — UNRECOVERED (untouched by this class's functions)
+    Vector3 m_savedPosition;                            // +136 — PhysicsObjectComponent +248 (OriginalPosition)
     float m_field148;                                   // +148 — written by the embedding components' LoadFromProtobufMessage (1500 default in PhysicsObjectComponent)
 };
 

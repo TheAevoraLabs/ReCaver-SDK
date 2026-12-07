@@ -81,7 +81,7 @@ private:
     Matrix4 m_lastSkinMatrix;                          // +72
 #ifndef CAVER_ORIGINAL
     std::vector<float> m_morphWeights;
-#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN))
     std::vector<unsigned char> m_meshLodLevels;
 #endif
 #endif

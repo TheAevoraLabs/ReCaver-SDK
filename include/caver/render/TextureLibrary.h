@@ -32,6 +32,7 @@ public:
     void ReloadTextures(bool flag);
     void Clear();
     void PurgeTexturesIfNecessary();
+    void PumpPendingUploads(double budgetMs = 2.0);
 
     void TextureLoaded(Texture* texture) override;
     void TextureUnloaded(Texture* texture) override;

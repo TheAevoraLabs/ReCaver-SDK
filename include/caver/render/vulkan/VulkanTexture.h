@@ -27,6 +27,7 @@
 namespace Caver {
 
 class Texture;
+namespace BasisTexture { enum class BlockFormat; struct Blocks; }
 struct VulkanDevice;
 struct VulkanPipelines;
 
@@ -71,7 +72,9 @@ struct VulkanTextureTable {
 // renders as the white fallback, loudly logged once per texture).
 bool VulkanTextureUpload(VulkanTextureTable* table, Texture* texture,
                          const void* data, int width, int height,
-                         int pixelFormat, const int* gltfSampler = nullptr);
+                         int pixelFormat, const int* gltfSampler = nullptr,
+                         const BasisTexture::Blocks* blocks = nullptr);
+BasisTexture::BlockFormat VulkanTextureBlockFormat(VulkanTextureTable* table);
 
 // Descriptor set (set 0) for `texture`, or VK_NULL_HANDLE when the
 // texture has no upload (the caller falls back to the white set).

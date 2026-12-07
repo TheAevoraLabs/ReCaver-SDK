@@ -1,6 +1,6 @@
 // ReCaver Ephemeral Developer Runtime State
 // Credit: Quantum Creeper / Aevora Labs
-// Cross-scene singleton holding volatile dev state (gamemode, spectator, perflog,
+// Cross-scene singleton holding volatile dev state (gamemode, perflog,
 // flightSpeed). Never serialized to PlayerProfile or save files.
 
 #ifndef CAVER_CONSOLE_DEVRUNTIMESTATE_H
@@ -11,7 +11,8 @@ namespace Console {
 
 enum class GameMode {
     Survival = 0,
-    Creative = 1
+    Creative = 1,
+    Spectator = 2
 };
 
 class DevRuntimeState {
@@ -23,9 +24,7 @@ public:
 
     bool IsCreative() const { return m_gameMode == GameMode::Creative; }
     bool IsSurvival() const { return m_gameMode == GameMode::Survival; }
-
-    bool IsSpectator() const { return m_spectator; }
-    void SetSpectator(bool spectator) { m_spectator = spectator; }
+    bool IsSpectator() const { return m_gameMode == GameMode::Spectator; }
 
     bool IsPerfLogEnabled() const { return m_perfLogEnabled; }
     void SetPerfLogEnabled(bool enabled) { m_perfLogEnabled = enabled; }
@@ -41,7 +40,6 @@ private:
     DevRuntimeState& operator=(const DevRuntimeState&) = delete;
 
     GameMode m_gameMode;
-    bool m_spectator;
     bool m_perfLogEnabled;
     float m_flightSpeed;
 };

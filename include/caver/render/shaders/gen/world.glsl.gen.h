@@ -1216,7 +1216,7 @@ protected:
             "        } else if (u_matEmission.a > 2.5) {\n"
             "            float luma = dot(c.rgb, kLuma);\n"
             "            float core = smoothstep(0.30, 0.95, luma);\n"
-            "            vec3 hot = c.rgb * vec3(1.0, 0.97, 0.90) + vec3(0.10, 0.08, 0.05) * core;\n"
+            "            vec3 hot = c.rgb * vec3(1.0, 0.97, 0.90) + c.rgb * vec3(0.10, 0.08, 0.05) * core;\n"
             "            c.rgb = mix(c.rgb, hot, 0.5) * (1.0 + core * 1.35);\n"
             "        }\n"
             "        fragColor = c;\n"

@@ -1,13 +1,17 @@
+// NativeHook.h -- In-engine hooking, symbol resolution, and mod event bridge.
+// Credit: Quantum Creeper / Aevora Labs.
+
 #ifndef CAVER_NATIVEHOOK_H
 #define CAVER_NATIVEHOOK_H
 
 #include "ModSupport.h"
 
-#include <string>
-#include <vector>
-#include <functional>
-#include <unordered_map>
 #include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 #if defined(_WIN32)
     #define CAVER_MOD_API __declspec(dllexport)
@@ -47,6 +51,18 @@ public:
     // In-Engine VTable Swizzling / Hooking Utility
     // Allows native mods to hook any C++ virtual function without external assembly libraries.
     static bool HookVTable(void* instance, size_t slotIndex, void* hookFunc, void** outOrigFunc);
+
+    // Dobby-backed Native Function Hooking & Code Patching
+    typedef void* HookHandle;
+    static HookHandle HookFunction(void* target, void* detour, void** original);
+    static HookHandle HookSymbol(const char* imageName, const char* symbolName, void* detour, void** original);
+    static bool Unhook(void* target);
+    static bool UnhookHandle(HookHandle handle);
+    static bool SetHookEnabled(HookHandle handle, bool enabled);
+    static bool CodePatch(void* address, const uint8_t* bytes, uint32_t size);
+    static void* ResolveSymbol(const char* imageName, const char* symbolName);
+    static const char* GetInfo();
+    static void UnhookAll();
 
     // High-Level Native Event Registration
     static void RegisterDamageInterceptor(std::function<void(NativeCombatContext* ctx)> interceptor);

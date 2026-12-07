@@ -93,6 +93,22 @@ public:
     void RegisterTreasure(const boost::intrusive_ptr<SceneObject>& object);
     void RegisterTreasureCollection(
         const boost::intrusive_ptr<SceneObject>& object);
+    struct HeroSpawn {
+        boost::intrusive_ptr<SceneObject> source;
+        Vector3 position{};
+        int facing = 1;
+    };
+    static HeroSpawn ResolveHeroSpawn(Scene& scene, const std::string& marker);
+    static void InitializeGameplayCamera(CameraController& camera, float aspect);
+    static void InitializeCameraParallax(Scene& scene, const CameraController& camera);
+    static void SeedHeroCamera(CameraController& camera, const Vector3& position);
+    static void ConfigureHeroForWorld(Scene& scene, SceneObject& hero,
+                                      EntityComponent* entity, CameraController& camera);
+    static void InitializeHeroOrbit(CameraController& camera);
+    static void UpdateHeroCamera2D(CameraController& camera, const Scene& scene,
+                                   const SceneObject& hero, float facingTarget,
+                                   float& facingLerp, float dt);
+    static Vector3 ResolveHeroGroundPosition(Scene& scene, const Vector3& position);
     void SpawnHeroAt(const std::string& marker);
     void CreateHeroObjectAt(const Vector3& position, int facing,
                             bool addToScene);

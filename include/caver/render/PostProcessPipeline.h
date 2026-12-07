@@ -60,6 +60,9 @@ public:
     void Destroy();
     void Resize(int width, int height);
     void SetOutputViewport(int x, int y, int width, int height);
+    void SetRenderScale(float scale);
+    float RenderScale() const { return m_renderScale; }
+    float EffectiveRenderScale(int outputWidth, int outputHeight) const;
 
     // Call before 3D world scene draws (binds MSAA HDR FBO)
     void BeginScene(RenderingContext* context);
@@ -145,6 +148,8 @@ private:
     int m_height;
     int m_aoWidth;
     int m_aoHeight;
+    float m_renderScale;
+    bool m_renderScaleExplicit;
     bool m_active;
     bool m_vanillaMode;
     int m_msaaSamples;

@@ -97,6 +97,9 @@ class GameState;
 class GUIEvent;
 class IGameControlDelegate;
 class Skill;
+#if !defined(CAVER_ORIGINAL)
+class DesktopSkillEmblem;
+#endif
 
 // GameControlButton values proven by ControlForButton (@0x48CEA4:
 // buttons in declaration order map to 1..9) and SetGameControlButtonState
@@ -209,6 +212,9 @@ public:
     bool m_configurePreviewMode;
     std::vector<Input::GameInputButton*> m_dynamicInputButtons;
     uint64_t m_syncedButtonRegistryGen;
+#if defined(CAVER_DESKTOP)
+    boost::shared_ptr<DesktopSkillEmblem> m_desktopSkillEmblem;
+#endif
 #endif
 };
 

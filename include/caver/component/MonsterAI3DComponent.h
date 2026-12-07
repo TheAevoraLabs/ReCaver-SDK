@@ -84,6 +84,7 @@ public:
     void LookAtObject(SceneObject* target, float turnRate = 0.0f);
     void SetTargetTag(const std::string& tag) { m_targetTag = tag; }
     SceneObject* FindTarget() const;
+    SceneObject* DetectedTarget() const;
     void SetTargetIdentifier(const std::string& identifier);
     bool CanSee(const SceneObject& target) const;
     bool TryAttack(SceneObject& target);
@@ -160,6 +161,7 @@ private:
     void ApplyDamageToObject(SceneObject* target, int damage);
     void SteerGround(const Vector3& goal, float speed, bool route);
     void UpdateAnimation(float deltaTime);
+    void UpdateIdle3D(float deltaTime);
     GroundNavigationSettings3D NavigationSettings() const;
     void SpawnProjectileToward(const Vector3& targetPos);
     void UpdateFlyingBat(float deltaTime, SceneObject* target, Body3DComponent* body);
@@ -226,6 +228,17 @@ private:
     Vector3 m_moveGoal{0, 0, 0};
     float m_moveGoalSpeed = 0.0f;
     float m_repathTimer = 0.0f;
+    uint64_t m_navigationRevision = 0;
+    int m_idleStyle = 0;
+    float m_idleRadius = 0;
+    float m_idleSpeed = 0;
+    float m_idleInterval = 2.5f;
+    float m_idleTimer = 0;
+    float m_seenTimer = 0;
+    unsigned m_idleStep = 0;
+    bool m_idleInitialized = false;
+    Vector3 m_idleHome{0, 0, 0};
+    Vector3 m_idleGoal{0, 0, 0};
     Vector3 m_pathGoal{0, 0, 0};
     std::vector<Vector3> m_path;
     size_t m_nextWaypoint = 0;

@@ -1,6 +1,6 @@
 // ReCaver Built-in Console Commands
 // Credit: Quantum Creeper / Aevora Labs
-// Registers /help, /gamemode, /spectator, /tp (/teleport), /lua, /recaver, /perflog.
+// Registers /help, /gamemode, /tp (/teleport), /lua, /recaver, /perflog.
 
 #ifndef CAVER_CONSOLE_BUILTINCOMMANDS_H
 #define CAVER_CONSOLE_BUILTINCOMMANDS_H

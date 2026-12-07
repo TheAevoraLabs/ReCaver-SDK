@@ -134,6 +134,8 @@ class WorldWindComponent;
 class MonsterAI3DConfig;
 class Platform3DComponent;
 class Trigger3DComponent;
+class NavigationAgent3DComponent;
+class NavigationRegion3DComponent;
 
 enum GroundMeshGeneratorComponent_Type {
   GroundMeshGeneratorComponent_Type_MESH_TYPE_PLAIN = 0,
@@ -11720,6 +11722,34 @@ class MonsterAI3DConfig : public ::google::protobuf::MessageLite {
   inline const ::Caver::Proto::Program& on_death() const;
   inline ::Caver::Proto::Program* mutable_on_death();
   
+  // optional int32 idle_style = 36;
+  inline bool has_idle_style() const;
+  inline void clear_idle_style();
+  static const int kIdleStyleFieldNumber = 36;
+  inline ::google::protobuf::int32 idle_style() const;
+  inline void set_idle_style(::google::protobuf::int32 value);
+
+  // optional float idle_radius = 37 [default = 3];
+  inline bool has_idle_radius() const;
+  inline void clear_idle_radius();
+  static const int kIdleRadiusFieldNumber = 37;
+  inline float idle_radius() const;
+  inline void set_idle_radius(float value);
+
+  // optional float idle_speed = 38 [default = 1.4];
+  inline bool has_idle_speed() const;
+  inline void clear_idle_speed();
+  static const int kIdleSpeedFieldNumber = 38;
+  inline float idle_speed() const;
+  inline void set_idle_speed(float value);
+
+  // optional float idle_interval = 39 [default = 2.5];
+  inline bool has_idle_interval() const;
+  inline void clear_idle_interval();
+  static const int kIdleIntervalFieldNumber = 39;
+  inline float idle_interval() const;
+  inline void set_idle_interval(float value);
+
   static const int kExtensionFieldNumber = 564;
   static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
       ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::MonsterAI3DConfig >, 11, false >
@@ -11766,11 +11796,15 @@ class MonsterAI3DConfig : public ::google::protobuf::MessageLite {
   ::Caver::Proto::Program* on_slam_;
   ::Caver::Proto::Program* on_hurt_;
   ::Caver::Proto::Program* on_death_;
+  ::google::protobuf::int32 idle_style_;
+  float idle_radius_;
+  float idle_speed_;
+  float idle_interval_;
   friend void  protobuf_AddDesc_Scene_2eproto();
   friend void protobuf_AssignDesc_Scene_2eproto();
   friend void protobuf_ShutdownFile_Scene_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(35 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(39 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -12067,6 +12101,196 @@ class Trigger3DComponent : public ::google::protobuf::MessageLite {
 
   void InitAsDefaultInstance();
   static Trigger3DComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class NavigationAgent3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  NavigationAgent3DComponent();
+  virtual ~NavigationAgent3DComponent();
+
+  NavigationAgent3DComponent(const NavigationAgent3DComponent& from);
+
+  inline NavigationAgent3DComponent& operator=(const NavigationAgent3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const NavigationAgent3DComponent& default_instance();
+
+  void Swap(NavigationAgent3DComponent* other);
+
+  // implements Message ----------------------------------------------
+
+  NavigationAgent3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const NavigationAgent3DComponent& from);
+  void MergeFrom(const NavigationAgent3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+
+  ::std::string GetTypeName() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional bool enabled = 1 [default = true];
+  inline bool has_enabled() const;
+  inline void clear_enabled();
+  static const int kEnabledFieldNumber = 1;
+  inline bool enabled() const;
+  inline void set_enabled(bool value);
+
+  // optional float repath_interval = 2 [default = 0.45];
+  inline bool has_repath_interval() const;
+  inline void clear_repath_interval();
+  static const int kRepathIntervalFieldNumber = 2;
+  inline float repath_interval() const;
+  inline void set_repath_interval(float value);
+
+  // optional float arrival_radius = 3 [default = 6];
+  inline bool has_arrival_radius() const;
+  inline void clear_arrival_radius();
+  static const int kArrivalRadiusFieldNumber = 3;
+  inline float arrival_radius() const;
+  inline void set_arrival_radius(float value);
+
+  static const int kExtensionFieldNumber = 567;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::NavigationAgent3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.NavigationAgent3DComponent)
+ private:
+  mutable int _cached_size_;
+
+  bool enabled_;
+  float repath_interval_;
+  float arrival_radius_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+
+  ::google::protobuf::uint32 _has_bits_[(3 + 31) / 32];
+
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+
+  void InitAsDefaultInstance();
+  static NavigationAgent3DComponent* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class NavigationRegion3DComponent : public ::google::protobuf::MessageLite {
+ public:
+  NavigationRegion3DComponent();
+  virtual ~NavigationRegion3DComponent();
+
+  NavigationRegion3DComponent(const NavigationRegion3DComponent& from);
+
+  inline NavigationRegion3DComponent& operator=(const NavigationRegion3DComponent& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const NavigationRegion3DComponent& default_instance();
+
+  void Swap(NavigationRegion3DComponent* other);
+
+  // implements Message ----------------------------------------------
+
+  NavigationRegion3DComponent* New() const;
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from);
+  void CopyFrom(const NavigationRegion3DComponent& from);
+  void MergeFrom(const NavigationRegion3DComponent& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+
+  ::std::string GetTypeName() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string asset = 1;
+  inline bool has_asset() const;
+  inline void clear_asset();
+  static const int kAssetFieldNumber = 1;
+  inline const ::std::string& asset() const;
+  inline void set_asset(const ::std::string& value);
+  inline void set_asset(const char* value);
+  inline void set_asset(const char* value, size_t size);
+  inline ::std::string* mutable_asset();
+
+  // optional bool enabled = 2 [default = true];
+  inline bool has_enabled() const;
+  inline void clear_enabled();
+  static const int kEnabledFieldNumber = 2;
+  inline bool enabled() const;
+  inline void set_enabled(bool value);
+
+  static const int kExtensionFieldNumber = 568;
+  static ::google::protobuf::internal::ExtensionIdentifier< ::Caver::Proto::Component,
+      ::google::protobuf::internal::MessageTypeTraits< ::Caver::Proto::NavigationRegion3DComponent >, 11, false >
+    extension;
+  // @@protoc_insertion_point(class_scope:Caver.Proto.NavigationRegion3DComponent)
+ private:
+  mutable int _cached_size_;
+
+  ::std::string* asset_;
+  static const ::std::string _default_asset_;
+  bool enabled_;
+  friend void  protobuf_AddDesc_Scene_2eproto();
+  friend void protobuf_AssignDesc_Scene_2eproto();
+  friend void protobuf_ShutdownFile_Scene_2eproto();
+
+  ::google::protobuf::uint32 _has_bits_[(2 + 31) / 32];
+
+  // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
+  inline bool _has_bit(int index) const {
+    return (_has_bits_[index / 32] & (1u << (index % 32))) != 0;
+  }
+  inline void _set_bit(int index) {
+    _has_bits_[index / 32] |= (1u << (index % 32));
+  }
+  inline void _clear_bit(int index) {
+    _has_bits_[index / 32] &= ~(1u << (index % 32));
+  }
+
+  void InitAsDefaultInstance();
+  static NavigationRegion3DComponent* default_instance_;
 };
 // ===================================================================
 
@@ -21579,6 +21803,70 @@ inline ::Caver::Proto::Program* MonsterAI3DConfig::mutable_on_death() {
   return on_death_;
 }
 
+// optional int32 idle_style = 36;
+inline bool MonsterAI3DConfig::has_idle_style() const {
+  return _has_bit(35);
+}
+inline void MonsterAI3DConfig::clear_idle_style() {
+  idle_style_ = 0;
+  _clear_bit(35);
+}
+inline ::google::protobuf::int32 MonsterAI3DConfig::idle_style() const {
+  return idle_style_;
+}
+inline void MonsterAI3DConfig::set_idle_style(::google::protobuf::int32 value) {
+  _set_bit(35);
+  idle_style_ = value;
+}
+
+// optional float idle_radius = 37 [default = 3];
+inline bool MonsterAI3DConfig::has_idle_radius() const {
+  return _has_bit(36);
+}
+inline void MonsterAI3DConfig::clear_idle_radius() {
+  idle_radius_ = 3;
+  _clear_bit(36);
+}
+inline float MonsterAI3DConfig::idle_radius() const {
+  return idle_radius_;
+}
+inline void MonsterAI3DConfig::set_idle_radius(float value) {
+  _set_bit(36);
+  idle_radius_ = value;
+}
+
+// optional float idle_speed = 38 [default = 1.4];
+inline bool MonsterAI3DConfig::has_idle_speed() const {
+  return _has_bit(37);
+}
+inline void MonsterAI3DConfig::clear_idle_speed() {
+  idle_speed_ = 1.4f;
+  _clear_bit(37);
+}
+inline float MonsterAI3DConfig::idle_speed() const {
+  return idle_speed_;
+}
+inline void MonsterAI3DConfig::set_idle_speed(float value) {
+  _set_bit(37);
+  idle_speed_ = value;
+}
+
+// optional float idle_interval = 39 [default = 2.5];
+inline bool MonsterAI3DConfig::has_idle_interval() const {
+  return _has_bit(38);
+}
+inline void MonsterAI3DConfig::clear_idle_interval() {
+  idle_interval_ = 2.5f;
+  _clear_bit(38);
+}
+inline float MonsterAI3DConfig::idle_interval() const {
+  return idle_interval_;
+}
+inline void MonsterAI3DConfig::set_idle_interval(float value) {
+  _set_bit(38);
+  idle_interval_ = value;
+}
+
 // -------------------------------------------------------------------
 
 // Platform3DComponent
@@ -21898,6 +22186,120 @@ inline ::Caver::Proto::Program* Trigger3DComponent::mutable_on_exit() {
   _set_bit(9);
   if (on_exit_ == NULL) on_exit_ = new ::Caver::Proto::Program;
   return on_exit_;
+}
+
+// -------------------------------------------------------------------
+
+// NavigationAgent3DComponent
+
+// optional bool enabled = 1 [default = true];
+inline bool NavigationAgent3DComponent::has_enabled() const {
+  return _has_bit(0);
+}
+inline void NavigationAgent3DComponent::clear_enabled() {
+  enabled_ = true;
+  _clear_bit(0);
+}
+inline bool NavigationAgent3DComponent::enabled() const {
+  return enabled_;
+}
+inline void NavigationAgent3DComponent::set_enabled(bool value) {
+  _set_bit(0);
+  enabled_ = value;
+}
+
+// optional float repath_interval = 2 [default = 0.45];
+inline bool NavigationAgent3DComponent::has_repath_interval() const {
+  return _has_bit(1);
+}
+inline void NavigationAgent3DComponent::clear_repath_interval() {
+  repath_interval_ = 0.45f;
+  _clear_bit(1);
+}
+inline float NavigationAgent3DComponent::repath_interval() const {
+  return repath_interval_;
+}
+inline void NavigationAgent3DComponent::set_repath_interval(float value) {
+  _set_bit(1);
+  repath_interval_ = value;
+}
+
+// optional float arrival_radius = 3 [default = 6];
+inline bool NavigationAgent3DComponent::has_arrival_radius() const {
+  return _has_bit(2);
+}
+inline void NavigationAgent3DComponent::clear_arrival_radius() {
+  arrival_radius_ = 6;
+  _clear_bit(2);
+}
+inline float NavigationAgent3DComponent::arrival_radius() const {
+  return arrival_radius_;
+}
+inline void NavigationAgent3DComponent::set_arrival_radius(float value) {
+  _set_bit(2);
+  arrival_radius_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// NavigationRegion3DComponent
+
+// optional string asset = 1;
+inline bool NavigationRegion3DComponent::has_asset() const {
+  return _has_bit(0);
+}
+inline void NavigationRegion3DComponent::clear_asset() {
+  if (asset_ != &_default_asset_) {
+    asset_->clear();
+  }
+  _clear_bit(0);
+}
+inline const ::std::string& NavigationRegion3DComponent::asset() const {
+  return *asset_;
+}
+inline void NavigationRegion3DComponent::set_asset(const ::std::string& value) {
+  _set_bit(0);
+  if (asset_ == &_default_asset_) {
+    asset_ = new ::std::string;
+  }
+  asset_->assign(value);
+}
+inline void NavigationRegion3DComponent::set_asset(const char* value) {
+  _set_bit(0);
+  if (asset_ == &_default_asset_) {
+    asset_ = new ::std::string;
+  }
+  asset_->assign(value);
+}
+inline void NavigationRegion3DComponent::set_asset(const char* value, size_t size) {
+  _set_bit(0);
+  if (asset_ == &_default_asset_) {
+    asset_ = new ::std::string;
+  }
+  asset_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* NavigationRegion3DComponent::mutable_asset() {
+  _set_bit(0);
+  if (asset_ == &_default_asset_) {
+    asset_ = new ::std::string;
+  }
+  return asset_;
+}
+
+// optional bool enabled = 2 [default = true];
+inline bool NavigationRegion3DComponent::has_enabled() const {
+  return _has_bit(1);
+}
+inline void NavigationRegion3DComponent::clear_enabled() {
+  enabled_ = true;
+  _clear_bit(1);
+}
+inline bool NavigationRegion3DComponent::enabled() const {
+  return enabled_;
+}
+inline void NavigationRegion3DComponent::set_enabled(bool value) {
+  _set_bit(1);
+  enabled_ = value;
 }
 
 

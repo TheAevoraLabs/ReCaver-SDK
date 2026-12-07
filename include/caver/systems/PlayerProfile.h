@@ -138,6 +138,9 @@ public:
 
     void LoadGameStateFromProtobufMessage(const Proto::GameState& message);
     void Save(bool notify);
+    static void SetAsyncAutosaveEnabled(bool enabled);
+    static bool IsAsyncAutosaveEnabled();
+    static void FlushPendingSaves();
     void DeleteProfile();
     bool Load();
     bool LoadFromPath(const std::string& path, bool loadGameState);

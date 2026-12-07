@@ -56,6 +56,7 @@ public:
 
     boost::intrusive_ptr<SoundEffect> EffectForName(const std::string& name);
     boost::shared_ptr<AudioBuffer> BufferForResourceWithName(const std::string& name);
+    void PumpPreloadedBuffers(double budgetMs = 1.5);
 
     void RegisterProgramLibrary(ProgramState* state);
 

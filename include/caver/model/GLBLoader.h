@@ -8,8 +8,10 @@
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -25,6 +27,7 @@ struct cgltf_sampler;
 
 namespace Caver {
 
+class AssetRangeReader;
 class KeyframeAnimation;
 class Mesh;
 class Model;
@@ -54,6 +57,18 @@ public:
     ~GLBLoader();
 
     bool ReadModelFromFile(const std::string& file);
+    bool ReadLocalModelFromFile(const std::string& file);
+#ifndef CAVER_ORIGINAL
+    static bool CookRuntimeAsset(const std::string& source, const std::string& destination, std::string* report);
+    using TextureCooker = std::vector<uint8_t> (*)(const uint8_t*, uint32_t, uint32_t, bool, bool);
+    static bool CookRuntimeAssetV2(const std::string& source, const std::string& destination,
+                                   TextureCooker encode, std::string* report);
+    unsigned RuntimeAssetVersion() const { return m_runtimeVersion; }
+    bool ReadRuntimeAssetFromFile(const std::string& file, const std::vector<uint8_t>* source);
+    bool ReadRuntimeAssetWithSourceFile(const std::string& file, const std::string& sourceFile);
+    bool ReadRuntimeAsset(std::vector<uint8_t> cooked, const std::string& name,
+                          const std::vector<uint8_t>* source);
+#endif
     // Resolve and read on the resource owner thread. ReadOwnedModel parses
     // immutable bytes and can run before renderer resources are created.
     static std::vector<uint8_t> ReadSourceBytes(const std::string& file, size_t limit);
@@ -64,11 +79,15 @@ public:
     bool HasSkeleton() const;
     int BoneCount() const;
     int PrimitiveCount() const;
+    void SourceGeometryCounts(size_t& vertices, size_t& triangles) const;
     const std::string& Name() const { return m_name; }
 
     boost::shared_ptr<Model> CreateModel();
     boost::shared_ptr<Model> CreateModel(std::vector<int>* meshNodes);
     boost::shared_ptr<Mesh> CreateMesh(int meshIndex);
+#ifndef CAVER_ORIGINAL
+    boost::shared_ptr<Model> CreateStreamingModel(const boost::shared_ptr<GLBLoader>& owner);
+#endif
     boost::shared_ptr<Skeleton> CreateSkeleton();
 
     // Authored skeletal animation and bind pose adapters
@@ -84,6 +103,9 @@ public:
     std::vector<std::string> RequiredExtensions() const;
 
 private:
+    bool ParseSource(const void* bytes, size_t size, const std::string& name,
+                     bool manifestOnly = false);
+    boost::shared_ptr<Mesh> CreateMesh(int meshIndex, bool collisionOnly);
     void CollectNodes(cgltf_node* node, const float* parentMatrix);
     void SetupPrimitives();
     void SetupSkeleton();
@@ -96,6 +118,11 @@ private:
     std::string m_name;
     std::string m_textureBaseName;
     std::vector<uint8_t> m_buffer;
+    std::shared_ptr<AssetRangeReader> m_sourceRange;
+#ifndef CAVER_ORIGINAL
+    struct PreparedImages;
+    const PreparedImages* m_preparedImages = nullptr;
+#endif
     cgltf_data* m_data;
     struct Joint {
         const cgltf_node* node;
@@ -110,7 +137,38 @@ private:
     std::vector<float> m_morphDefaults;
     std::vector<GLBFlattenedPrimitive> m_primitives;
     std::map<std::tuple<const cgltf_image*, const cgltf_sampler*, bool>, boost::intrusive_ptr<Texture>> m_embeddedTextures;
+    std::set<Texture*> m_ownedEmbeddedTextures;
     boost::intrusive_ptr<Texture> m_whiteTexture;
+#ifndef CAVER_ORIGINAL
+    bool ReadRuntimeLods(const uint8_t* payload, size_t payloadSize);
+    struct CookedView {
+        size_t offset = 0;
+        size_t size = 0;
+        uint64_t hash = 0;
+        unsigned kind = 0;
+        uint32_t width = 0;
+        uint32_t height = 0;
+    };
+    using ReadCookedRange = std::function<bool(size_t, void*, size_t)>;
+    static bool CookAsset(const std::string& source, const std::string& destination,
+                          TextureCooker encoder, std::string* report);
+    bool WriteV2(const std::string& destination, const std::vector<uint8_t>& lods,
+                 TextureCooker encoder, std::string& report);
+    bool ReadV2(const std::string& name, size_t size, const uint8_t* mapped,
+                const ReadCookedRange& read, const uint8_t* source, size_t sourceSize);
+    const CookedView* CookedImageView(const cgltf_image* image) const;
+    std::vector<uint8_t> ReadCookedImage(const CookedView& view) const;
+    std::vector<CookedView> m_v2Views;
+    std::vector<uint8_t> m_v2Manifest;
+    unsigned m_runtimeVersion = 0;
+    bool m_v2Borrowed = false;
+    bool m_v2FastHash = false;
+    // Each record points into the validated cooked payload for one primitive.
+    std::vector<std::pair<size_t, size_t>> m_cookedLods;
+    std::vector<uint8_t> m_cookedPayload;
+    std::string m_cacheSourceIdentity;
+    bool m_cooking = false;
+#endif
 
 };
 

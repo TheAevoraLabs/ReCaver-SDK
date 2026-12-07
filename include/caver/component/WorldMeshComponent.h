@@ -9,12 +9,14 @@
 #include "../core/Vector3.h"
 #include "../render/WorldMeshAsset.h"
 #include <boost/shared_ptr.hpp>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace Caver {
 
 class RenderingContext;
+class MeshRenderStream;
 
 class WorldMeshComponent : public Component {
 public:
@@ -75,7 +77,7 @@ public:
     void SetTint(const FloatColor& tint) { m_tint = tint; }
 
     const Vector2& UVScale() const { return m_uvScale; }
-    void SetUVScale(const Vector2& scale) { m_uvScale = scale; }
+    void SetUVScale(const Vector2& scale);
 
     bool IsVisible() const { return m_visible; }
     void SetVisible(bool visible) { m_visible = visible; }
@@ -124,6 +126,11 @@ private:
     Rectangle m_localAABB;
     float m_minDepth;
     float m_maxDepth;
+#if !defined(CAVER_ORIGINAL) && (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN))
+    mutable std::shared_ptr<MeshRenderStream> m_renderStream;
+    mutable RenderingContext* m_renderStreamContext = nullptr;
+    mutable bool m_renderStreamDirty = false;
+#endif
 };
 
 } // namespace Caver

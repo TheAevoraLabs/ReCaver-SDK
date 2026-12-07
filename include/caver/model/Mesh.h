@@ -165,6 +165,7 @@ public:
     float ImportedSortDepth(const Matrix4& view) const;
     float ImportedLodNearDepth(const Matrix4& view) const;
     bool ImportedStaticBoundsVisible(const Matrix4& clipFromLocal) const;
+    bool StreamBoundsVisible(const Matrix4& clipFromLocal) const;
     const GltfMaterial* ImportedMaterial() const { return m_gltfMaterial.get(); }
 #endif
     bool HasSkin() const { return m_data112.m_data != nullptr; }

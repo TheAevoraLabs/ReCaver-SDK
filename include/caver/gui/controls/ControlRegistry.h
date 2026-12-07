@@ -73,6 +73,9 @@ private:
     }
 
     void RegisterDefaults() {
+#if defined(RUBY_CAVER) && RUBY_CAVER
+        RegisterControl(ControlDescriptor{"previewHero", "Control Preview Hero", "H", ControlMode_Both, false, false, false});
+#endif
         RegisterControl(ControlDescriptor{"analogPad",   "Analog Pad",     "WASD / SHIFT", ControlMode_3D,   true,  true,  false});
         RegisterControl(ControlDescriptor{"left",        "Move Left",      "A / <",     ControlMode_2D,   true,  true,  false});
         RegisterControl(ControlDescriptor{"right",       "Move Right",     "D / >",     ControlMode_2D,   true,  true,  false});
@@ -87,9 +90,19 @@ private:
         RegisterControl(ControlDescriptor{"exp",         "Experience Bar", "",          ControlMode_Both, false, false, true});
         RegisterControl(ControlDescriptor{"target",      "Target Info",    "",          ControlMode_Both, false, false, true});
 #if !defined(CAVER_ORIGINAL)
+#if defined(CAVER_DESKTOP)
+        RegisterControl(ControlDescriptor{"gameSettings", "Game Settings", "F4", ControlMode_Both, false, false, false});
+#endif
         RegisterControl(ControlDescriptor{"interact",    "Interact",       "E",             ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"console",     "Console",        "/ / ~ / F2",    ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"f3_debug",    "Debug HUD",      "F3 / Shift+F3", ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_up",       "Navigate Up",    "UP / W",        ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_down",     "Navigate Down",  "DOWN / S",      ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_left",     "Navigate Left",  "LEFT / A",      ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_right",    "Navigate Right", "RIGHT / D",     ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_confirm",  "Confirm",        "ENTER / SPACE", ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"ui_cancel",   "Back / Reset",   "BACKSPACE",     ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"skillEmblem", "Active Powerup", "",              ControlMode_Both, false, false, true});
 #endif
     }
 

@@ -234,6 +234,9 @@ public:
     void ResetView();
     void BackgroundLoad();
     void RegisterSceneLibrary(Scene* scene);
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    static void RegisterEditorCharacterLibrary(Scene& scene);
+#endif
     void CheckAndEnableNewPurchases();
     void UpdateGuideTarget(bool guideEnabled);
     void CheckRevokedPurchases();

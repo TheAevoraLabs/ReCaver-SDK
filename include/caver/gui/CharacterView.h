@@ -126,6 +126,9 @@ public:
     void UpdateAvailablePoints();
     void SetLevelUpMode();
     void AddAnimations(bool dismiss);
+#if !defined(CAVER_ORIGINAL)
+    bool HandleDesktopNavAction(const std::string& action);
+#endif
 
     void Update(float deltaTime) override;            // slot 9
     void DrawRect(RenderingContext* context, const Rectangle& rect,

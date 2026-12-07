@@ -65,7 +65,7 @@ public:
     // Computes constant screen-space scale for the gizmo at `gizmoPos`.
     static float ComputeGizmoScale(const Camera& camera, const Vector3& gizmoPos, int viewportHeight, float minimumDistance = 1.0f);
 
-    GizmoHandle UpdateHover(const EditorRay& ray, const Vector3& gizmoPos,
+    GizmoHandle UpdateHover(float x, float y, int width, int height, const Vector3& gizmoPos,
                             const Quaternion& gizmoRot, float gizmoScale,
                             GizmoOp op, GizmoAxisMask axisMask, const Camera& camera);
 
@@ -143,7 +143,6 @@ private:
     MeshBuffer unitQuad_;
     MeshBuffer fullTorus_;
     MeshBuffer halfTorus_;
-    std::vector<EditorAABB> halfTorusAABBs_;
 
     // Rotate ring orientations (updated each frame to face camera)
     Quaternion rotX_{0, 0, 0, 1};
@@ -162,6 +161,11 @@ private:
     Quaternion gizmoStartRot_{0, 0, 0, 1};
     Vector3 cursorStartOffset_{0, 0, 0};
     Vector3 rotationAxis_{0, 0, 1};
+    Vector3 linearRotationDirection_{};
+    float lastRotation_ = 0;
+    float accumulatedRotation_ = 0;
+    float hoverScale_ = 1;
+    bool linearRotation_ = false;
     Vector3 dragLinePoint_{0, 0, 0};
     bool hasDragLine_ = false;
 

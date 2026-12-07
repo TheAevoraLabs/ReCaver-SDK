@@ -1580,6 +1580,13 @@ class GameOptions : public ::google::protobuf::MessageLite {
   inline bool no_ads_unlocked() const;
   inline void set_no_ads_unlocked(bool value);
   
+  // optional bool use_original_pause_menu = 11 [default = false];
+  inline bool has_use_original_pause_menu() const;
+  inline void clear_use_original_pause_menu();
+  static const int kUseOriginalPauseMenuFieldNumber = 11;
+  inline bool use_original_pause_menu() const;
+  inline void set_use_original_pause_menu(bool value);
+
   // @@protoc_insertion_point(class_scope:Caver.Proto.GameOptions)
  private:
   mutable int _cached_size_;
@@ -1594,11 +1601,12 @@ class GameOptions : public ::google::protobuf::MessageLite {
   bool guide_unlocked_;
   bool coin_doubler_unlocked_;
   bool no_ads_unlocked_;
+  bool use_original_pause_menu_;
   friend void  protobuf_AddDesc_GameData_2eproto();
   friend void protobuf_AssignDesc_GameData_2eproto();
   friend void protobuf_ShutdownFile_GameData_2eproto();
   
-  ::google::protobuf::uint32 _has_bits_[(10 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(11 + 31) / 32];
   
   // WHY DOES & HAVE LOWER PRECEDENCE THAN != !?
   inline bool _has_bit(int index) const {
@@ -3594,6 +3602,22 @@ inline bool GameOptions::no_ads_unlocked() const {
 inline void GameOptions::set_no_ads_unlocked(bool value) {
   _set_bit(9);
   no_ads_unlocked_ = value;
+}
+
+// optional bool use_original_pause_menu = 11 [default = false];
+inline bool GameOptions::has_use_original_pause_menu() const {
+  return _has_bit(10);
+}
+inline void GameOptions::clear_use_original_pause_menu() {
+  use_original_pause_menu_ = false;
+  _clear_bit(10);
+}
+inline bool GameOptions::use_original_pause_menu() const {
+  return use_original_pause_menu_;
+}
+inline void GameOptions::set_use_original_pause_menu(bool value) {
+  _set_bit(10);
+  use_original_pause_menu_ = value;
 }
 
 // -------------------------------------------------------------------

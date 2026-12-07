@@ -235,6 +235,7 @@ void GL3BackendDrawTexturedRect(RenderingContext* context, const Rectangle& rect
 // Direct 3D preview mode (disables external scene shadow contamination & sets preview state)
 void GL3BackendSetPreviewMode(RenderingContext* context, bool active);
 bool GL3BackendPreviewMode(RenderingContext* context);
+bool GL3BackendIsProVanilla(RenderingContext* context);
 
 Render::PostProcessPipeline* GL3GetPostProcess(RenderingContext* context = 0);
 bool GL3GetShadowsEnabled();

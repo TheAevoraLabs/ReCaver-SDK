@@ -96,12 +96,14 @@ namespace DynamicLibrary {
 void* Open(const char* name);
 void* GetSymbol(void* handle, const char* sym);
 void Close(void* handle);
+uintptr_t GetModuleBase(const char* name);
 } // namespace DynamicLibrary
 
 namespace Memory {
 void* AlignedAlloc(size_t size, size_t alignment);
 void AlignedFree(void* ptr);
 bool ProtectRWX(void* addr, size_t len);
+void FlushInstructionCache(void* addr, size_t len);
 } // namespace Memory
 
 namespace FS {
@@ -138,6 +140,7 @@ static const SocketHandle InvalidSocket = static_cast<SocketHandle>(-1);
 using Memory::AlignedAlloc;
 using Memory::AlignedFree;
 using Memory::ProtectRWX;
+using Memory::FlushInstructionCache;
 
 using FS::Stat;
 using FS::MakeDir;

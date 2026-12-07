@@ -10,6 +10,12 @@
 
 namespace Caver {
 
+class Navigation3D;
+#ifdef CAVER_NAVIGATION_BAKER
+struct NavigationGeometry3D;
+#endif
+
+
 enum class Body3DMotionType {
     Static = 0,
     Dynamic = 1,
@@ -176,6 +182,11 @@ public:
                          const GroundNavigationSettings3D& settings, Vector3& next) const;
     std::vector<Vector3> FindGroundPath(const Vector3& foot, const Vector3& goal,
                                        const GroundNavigationSettings3D& settings) const;
+    Navigation3D* Navigation(bool create = false);
+    const Navigation3D* Navigation() const;
+#ifdef CAVER_NAVIGATION_BAKER
+    NavigationGeometry3D CaptureNavigationGeometry() const;
+#endif
     void AppendCapsuleHits(const Vector3& start, const Vector3& end, float radius,
                            const void* ignoredCharacter, std::vector<OverlapHit3D>& hits) const;
 

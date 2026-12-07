@@ -204,6 +204,10 @@ void VulkanBackendSetDepthWriteEnabled(RenderingContext* context,
 // (data in the texture's own format `pixelFormat`, codes 1-8 as in
 // Texture::InitWithData). False when no backend is live (the texture
 // renders as the white fallback). Drops `texture`'s side-table entry.
+namespace BasisTexture { enum class BlockFormat; struct Blocks; }
+BasisTexture::BlockFormat VulkanBackendTextureBlockFormat(RenderingContext* context);
+bool VulkanBackendUploadTextureBlocks(RenderingContext* context, Texture* texture,
+                                      const BasisTexture::Blocks& blocks, const int* sampler);
 bool VulkanBackendUploadTexture(RenderingContext* context, Texture* texture,
                                 const void* data, int width, int height,
                                 int pixelFormat, const int* gltfSampler = nullptr);

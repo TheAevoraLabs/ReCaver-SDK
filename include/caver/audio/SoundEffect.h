@@ -44,6 +44,7 @@ class SoundEffect : public ReferenceCountedObject {
     // symbol exists in the golden binary.
     friend class SoundEffectSource;
     friend class SoundLibrary;
+    friend class AudioSystem;
 public:
     SoundEffect();
     virtual ~SoundEffect();

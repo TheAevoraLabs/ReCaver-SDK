@@ -43,7 +43,12 @@ public:
     bool guidePurchased;                                        // +96
     bool coinDoublerPurchased;                                  // +97
     bool noAdsPurchased;                                        // +98
+#if defined(CAVER_ORIGINAL)
     char _pad99[5];                                             // +99 -> 104 (0x68)
+#else
+    bool useOriginalPauseMenu;                                 // +99, formerly padding
+    char _pad100[4];
+#endif
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,

@@ -5,12 +5,14 @@
 #include "EditorViewport.h"
 #include "ModelSketch.h"
 
+#include <boost/shared_ptr.hpp>
 #include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
 
 namespace Caver {
+class GLBLoader;
 class RenderingContext;
 
 namespace Editor {
@@ -47,6 +49,10 @@ public:
 
     bool LoadModel(const std::string& modelPath, const std::string& resourcesDirectory,
                    const void* bytes = nullptr, std::size_t size = 0, bool preserveView = false);
+    // Only parsing runs on the worker. The owner context materializes the prepared asset here.
+    bool LoadPreparedGLB(const std::string& modelPath, const std::string& resourcesDirectory,
+                         const boost::shared_ptr<GLBLoader>& prepared);
+    bool HasPendingMeshLoads() const;
     void SetSketchSelection(int id, SketchElement mode, int element, const Vector3& pivot,
                             const Quaternion& orientation);
     void SetSketchTools(int operation, bool local, bool snap);
@@ -79,6 +85,7 @@ public:
     // Display options
     void SetGameLighting(bool enabled);
     bool GameLighting() const;
+    void SetMeshLodPreview(bool enabled);
     void SetShowGrid(bool show);
     bool ShowGrid() const;
     void SetShowSkeleton(bool show);
@@ -103,6 +110,9 @@ public:
                 int logicalWidth, int logicalHeight, float seconds);
 
 private:
+    bool LoadModelImpl(const std::string& modelPath, const std::string& resourcesDirectory,
+                       const void* bytes, std::size_t size, bool preserveView,
+                       const boost::shared_ptr<GLBLoader>& prepared);
     struct State;
     std::unique_ptr<State> state_;
 };

@@ -44,13 +44,32 @@ struct ComponentField {
     std::vector<std::string> choices;
     bool authored = false;
     bool componentReference = false;
+    bool plainText = false;
+    std::string label;
+    std::string section;
 };
+
+struct LuaHook {
+    std::vector<int> path;
+    std::string label;
+    std::string source;
+    bool bytecodeOnly = false;
+};
+
+std::string ComponentDisplayName(const std::string& className);
+std::vector<LuaHook> LuaHooks(const std::string& bytes, const std::string& type);
+bool ValidateLuaHookSource(const std::string& source, std::string* error = nullptr);
+// An explicit empty Program masks any inherited hook and preserves its metadata.
+bool ClearLuaHook(const std::string& bytes, const std::string& type, const std::vector<int>& path,
+                  std::string& result, std::string* error = nullptr);
+bool SetLuaHook(const std::string& bytes, const std::string& type, const std::vector<int>& path,
+                const std::string& source, std::string& result, std::string* error = nullptr);
 
 std::string NewComponent(const std::string& className);
 std::vector<ComponentField> ComponentFields(const std::string& bytes);
 bool SetComponentField(const std::string& bytes, const std::vector<int>& path,
                        const std::string* value, std::string& result,
-                       std::string* error = nullptr);
+                       std::string* error = nullptr, bool plainText = false);
 std::vector<int> ComponentReferences(const std::string& bytes);
 bool RemapComponentReferences(const std::string& bytes, const std::map<int, int>& identifiers,
                               std::string& result);

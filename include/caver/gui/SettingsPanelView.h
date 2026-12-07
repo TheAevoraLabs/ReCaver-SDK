@@ -82,6 +82,9 @@ public:
     boost::shared_ptr<GUIVectorSlider> scaleSlider;
     boost::shared_ptr<GUILabel> scaleValueLabel;
 
+    boost::shared_ptr<GUILabel> asyncSaveLabel;
+    boost::shared_ptr<GUIVectorSwitch> asyncSaveSwitch;
+
     // --- Render Tab ---
     // Phase 8 backend selector: cycles the persisted render backend
     // (VULKAN CORE vs OPENGL 3.3 vs OPENGL ES1). The button shows the
@@ -111,12 +114,19 @@ public:
     boost::shared_ptr<GUILabel> shadowsLabel;
     boost::shared_ptr<GUIVectorSwitch> shadowsSwitch;
 
+    boost::shared_ptr<GUILabel> texDebugLabel;
+    boost::shared_ptr<GUIVectorSwitch> texDebugSwitch;
+
     boost::shared_ptr<GUILabel> renderNoteLabel;
 
     // --- Controls Tab ---
     boost::shared_ptr<GUIModernButton> configureControlsBtn;
     boost::shared_ptr<GUILabel> touchControlsLabel;
     boost::shared_ptr<GUIVectorSwitch> touchControlsSwitch;
+#if !defined(CAVER_ORIGINAL)
+    boost::shared_ptr<GUILabel> originalPauseLabel;
+    boost::shared_ptr<GUIVectorSwitch> originalPauseSwitch;
+#endif
     boost::shared_ptr<GUILabel> controlsHelpLabel;
 
     boost::intrusive_ptr<Texture> musicOnTexture;

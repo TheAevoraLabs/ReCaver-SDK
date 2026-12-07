@@ -19,6 +19,7 @@ public:
     void LoadView() override;
     void ViewDidAppear() override;
     void Update(float deltaTime) override;
+    void Close();
 
     void ButtonPressed(void* sender, GUIEvent* event);
     void SliderValueChanged(void* sender, GUIEvent* event);

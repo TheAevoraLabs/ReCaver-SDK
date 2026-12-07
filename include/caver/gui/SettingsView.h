@@ -52,6 +52,7 @@
 #ifndef CAVER_SETTINGSVIEW_H
 #define CAVER_SETTINGSVIEW_H
 
+#include <array>
 #include <vector>
 
 #include <boost/intrusive_ptr.hpp>
@@ -67,6 +68,7 @@ class GUIEvent;
 class GUILabel;
 class GUISlider;
 class PreviewSceneView;
+class GUISwitch;
 class SettingsView;
 class Texture;
 
@@ -77,8 +79,6 @@ public:
     virtual void SettingsViewWantsToPresentOnlineView(SettingsView* view) = 0;       // slot 2
     virtual void SettingsViewDidShowOfflineAchievements(SettingsView* view) = 0;     // slot 3
 };
-
-#ifdef CAVER_ORIGINAL
 
 class SettingsView : public MenuViewPage {
 public:
@@ -114,77 +114,60 @@ public:
     boost::intrusive_ptr<Texture> musicOffTexture;            // +488
     boost::intrusive_ptr<Texture> soundOnTexture;             // +496
     boost::intrusive_ptr<Texture> soundOffTexture;            // +504
+
+#if !defined(CAVER_ORIGINAL)
+    void DrawRect(RenderingContext* context, const Rectangle& rect, const Matrix4& transform) override;
+    bool UsesOriginalLayout() const { return originalLayout; }
+#endif
+
+private:
+    void BuildOriginal();
+    void BuildAudioControls();
+    void LayoutOriginal();
+    void AnimateOriginal();
+    void AddButton(const boost::shared_ptr<GUIButton>& button);
+
+#if !defined(CAVER_ORIGINAL)
+    void BuildDashboard();
+    void LayoutDashboard();
+    void RefreshDashboard();
+    void LayoutMeters(const Rectangle& box, float rowHeight);
+    void LayoutAudio(const Rectangle& box, float rowHeight, bool sideBySide);
+    void OriginalPauseToggled(void* sender, GUIEvent* event);
+
+    struct Meter {
+        boost::shared_ptr<GUILabel> label;
+        boost::shared_ptr<GUILabel> value;
+        Rectangle frame{};
+        float progress = 0.f;
+    };
+
+    bool originalLayout = false;
+    boost::shared_ptr<GUIButton> resumeButton;
+    boost::shared_ptr<GUIButton> optionsButton;
+    boost::shared_ptr<GUISwitch> originalPauseSwitch;
+    boost::shared_ptr<GUILabel> originalPauseLabel;
+    boost::shared_ptr<PreviewSceneView> heroPreview;
+    boost::shared_ptr<GUILabel> musicReadout;
+    boost::shared_ptr<GUILabel> soundReadout;
+    boost::shared_ptr<GUILabel> heroLevel;
+    boost::shared_ptr<GUILabel> heroLocation;
+    boost::shared_ptr<GUILabel> heroDetails;
+    std::array<Meter, 4> meters;
+    Rectangle statusCard{};
+    Rectangle actionCard{};
+#endif
+
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if defined(CAVER_ORIGINAL) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
 static_assert(sizeof(SettingsView) == 512,
               "SettingsView layout: ctor/dtor store maps, golden");
 #endif
 
-#else // !CAVER_ORIGINAL — Modern Remastered Settings & Pause Panel
-
-class SettingsView : public MenuViewPage {
-public:
-    SettingsView();
-    ~SettingsView() override;
-
-    void InitWithGameState(const boost::shared_ptr<GameState>& gameState);
-    void UpdateAudioControls();
-    void AnimateIn();
-
-    void ButtonPressed(void* sender, GUIEvent* event);
-    void SliderValueChanged(void* sender, GUIEvent* event);
-    void SliderTouchUp(void* sender, GUIEvent* event);
-
-    void Update(float deltaTime) override;
-    void LayoutSubviews() override;
-    void Dismiss() override;
-
-    ISettingsViewDelegate* delegate;
-    boost::shared_ptr<GameState> gameState;
-    boost::shared_ptr<GUIButton> quitButton;
-    boost::shared_ptr<GUIButton> configureButton;
-    boost::shared_ptr<GUILabel> savedLabel;
-    boost::shared_ptr<GUIButton> achievementsButton;
-    boost::shared_ptr<GUIButton> leaderboardsButton;
-    std::vector<boost::shared_ptr<GUIButton> > onlineButtons;
-    boost::shared_ptr<GUIButton> musicButton;
-    boost::shared_ptr<GUIButton> soundButton;
-    boost::shared_ptr<GUISlider> musicSlider;
-    boost::shared_ptr<GUISlider> soundSlider;
-    float clickTimer;
-    boost::intrusive_ptr<Texture> musicOnTexture;
-    boost::intrusive_ptr<Texture> musicOffTexture;
-    boost::intrusive_ptr<Texture> soundOnTexture;
-    boost::intrusive_ptr<Texture> soundOffTexture;
-
-    // Modern Remastered Controls
-    boost::shared_ptr<GUIButton> resumeButton;
-    boost::shared_ptr<GUIButton> optionsButton;
-
-    // 3D Hero Preview Stage
-    boost::shared_ptr<PreviewSceneView> heroPreview;
-
-    // Hero / Progression Card
-    boost::shared_ptr<GUILabel> heroTitleLabel;
-    boost::shared_ptr<GUILabel> heroLevelLabel;
-    boost::shared_ptr<GUILabel> heroCoinsLabel;
-    boost::shared_ptr<GUILabel> heroLocationLabel;
-    boost::shared_ptr<GUILabel> heroProgressLabel;
-
-    // Audio Percent Readouts & Hints
-    boost::shared_ptr<GUILabel> musicPercentLabel;
-    boost::shared_ptr<GUILabel> soundPercentLabel;
-    boost::shared_ptr<GUILabel> shortcutsLabel;
-
-private:
-    void RefreshHeroLabels();
-};
-
-#endif // CAVER_ORIGINAL
 
 } // namespace Caver
 

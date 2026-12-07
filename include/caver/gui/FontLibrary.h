@@ -44,6 +44,7 @@ public:
     boost::shared_ptr<Font> DynamicFont(float pixelHeight, int styleFlags = 0);
     boost::shared_ptr<Font> DynamicGoldFont(float pixelHeight);
     boost::shared_ptr<Font> DynamicOutlinedFont(float pixelHeight);
+    void PrewarmDefaultDynamicFonts();
 
 #if defined(CAVER_EXPT)
     struct FontsMap;

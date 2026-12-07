@@ -179,6 +179,11 @@ public:
     virtual void StoreViewControllerDismissed(StoreViewController* controller);                 // slot 22
     virtual void StoreViewControllerDidPurchaseProduct(StoreViewController* controller, const std::string& productIdentifier); // slot 23
 
+#if !defined(CAVER_ORIGINAL)
+    void OpenGameSettings();
+    void RefreshPauseOptions();
+#endif
+
     IGameMenuViewControllerDelegate* m_delegate;              // +128
     boost::shared_ptr<PlayerProfile> m_profile;               // +136
     boost::shared_ptr<TabbedMenuView> m_tabbedMenuView;       // +152

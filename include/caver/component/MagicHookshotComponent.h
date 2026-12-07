@@ -61,10 +61,10 @@ public:
     Vector2 m_grabOffset;                                                 // +344
     bool m_destroyed;                                                     // +352
     char _pad353[3];
-    float m_latchedDistance;                                              // +356
+    float m_currentDistance;                                              // +356
     float m_elapsed;                                                      // +360
-    float m_springVelocity;                                               // +364
-    float m_currentDistance;                                              // +368
+    float m_pullElapsed;                                                  // +364
+    float m_latchedDistance;                                              // +368
     float m_pullSpeed;                                                    // +372
 };
 

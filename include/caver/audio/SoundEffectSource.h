@@ -56,6 +56,7 @@ public:
 };
 
 class SoundEffectSource : public ReferenceCountedObject {
+    friend class AudioSystem;
 public:
     SoundEffectSource();
     virtual ~SoundEffectSource();

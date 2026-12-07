@@ -38,6 +38,12 @@
 
 namespace Caver {
 
+namespace BasisTexture {
+enum class BlockFormat;
+struct Blocks;
+}
+
+
 namespace Proto {
 class Texture;
 }
@@ -98,6 +104,11 @@ public:
     boost::intrusive_ptr<Texture> SharedPtr();
 
     static void SetLoadPNGFilesOnly(bool value);
+    static void SetDebugMode(bool enabled);
+    static bool IsDebugMode();
+    static void RecordDebugBind(Texture* texture);
+    static void ResetFrameDebugStats();
+    static std::string DebugOverlaySummary();
     static int Pow2FromDimension(int dimension);
 
     static bool s_loadPNGFilesOnly;
@@ -117,6 +128,9 @@ public:
 #if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN))
     bool CreateWithGLBData(const void* rgba, int width, int height,
                            int minFilter, int magFilter, int wrapS, int wrapT);
+    static BasisTexture::BlockFormat GLBBlockFormat();
+    bool CreateWithGLBBlocks(const BasisTexture::Blocks& blocks,
+                             int minFilter, int magFilter, int wrapS, int wrapT);
 #endif
     boost::intrusive_ptr<Texture> CreateSubtexture(const Rectangle& rect,
                                                    float scale);

@@ -59,12 +59,8 @@ public:
 
     // Property-backed accessors (GetBindings / ValueForBindedProperty /
     // SetValueForBindedProperty properties 4, 5, 8).
-    float groundDeceleration() const {
-        return *reinterpret_cast<const float*>(reinterpret_cast<const char*>(this) + 260);
-    }
-    void setGroundDeceleration(float deceleration) {
-        *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 260) = deceleration;
-    }
+    float groundDeceleration() const { return m_state.m_field148; }
+    void setGroundDeceleration(float deceleration) { m_state.m_field148 = deceleration; }
     float airDeceleration() const { return m_groundDeceleration; }
     void setAirDeceleration(float deceleration) { m_groundDeceleration = deceleration; }
     float elasticity() const { return m_state.m_field120; }

@@ -122,6 +122,7 @@ public:
     // widened to the scene bounds instead of the camera frustum slice.
     void SetEditorDrawAll(bool enabled) { m_editorDrawAll = enabled; }
     bool EditorDrawAll() const { return m_editorDrawAll; }
+    void SetEditorGameplayCameraDraw(bool enabled) { m_editorGameplayCameraDraw = enabled; }
 #endif
 
     void SetPaused(bool paused);
@@ -191,6 +192,9 @@ public:
     SceneType GetSceneType() const { return m_sceneType; }
     SceneType EffectiveSceneType() const;
     bool UsesJoltPhysics() const;
+#ifdef CAVER_DESKTOP
+    float GameplayAspect(float viewportAspect) const;
+#endif
     bool Is3DSession() const;
     void SetWorld3DEnabled(bool enabled);
     bool IsWorld3DActive() const;
@@ -213,7 +217,6 @@ private:
     friend class GameSceneController;
     friend class GameSceneView;
     static constexpr float MaxLegacyDesktopAspect() { return 16.0f / 9.0f; }
-    float GameplayAspect(float viewportAspect) const;
     void UpdateDesktopPresentation(const CameraController& gameplay, SceneObject* hero, float dt);
 #endif
     void WireWorld3DComponent(Component* component);
@@ -231,7 +234,7 @@ public:
     // path instantiating ~shared_ptr<GameState> in this TU.
     boost::shared_ptr<GameState> m_gameState;           // +16
     int m_pauseCount = 0;                               // +32
-    char _pad36[4] = {0, 0, 0, 0};                      // +36
+    float m_deltaTime = 0.0f;                           // +36
     ProgramState m_rootState;                           // +40
     boost::shared_ptr<Program> m_onLoad;                // +136 (set by LoadFromProtobufMessage)
     Rectangle m_bounds;                                 // +152 (assigned in the ctor body)
@@ -297,6 +300,7 @@ private:
     EditorMode m_editorMode;
     boost::intrusive_ptr<SceneObject> m_editorPreviewActor;
     bool m_editorDrawAll = false;
+    bool m_editorGameplayCameraDraw = false;
 #endif
 #ifdef CAVER_DESKTOP
 private:

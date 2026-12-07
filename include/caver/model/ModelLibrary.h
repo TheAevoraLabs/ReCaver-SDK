@@ -33,6 +33,9 @@ public:
     void Clear();
 
     boost::shared_ptr<const Model> ModelForName(const std::string& name);
+#ifndef CAVER_ORIGINAL
+    boost::shared_ptr<const Model> ModelForName(const std::string& name, bool preferCooked);
+#endif
 #if (defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_VULKAN)) && !defined(CAVER_ORIGINAL)
     void PreloadGLBModels(const std::vector<std::string>& names);
 #endif

@@ -21,9 +21,27 @@ class Scene;
 class SceneObject;
 class WorldTemplateRegistry;
 struct Matrix4;
+struct Rectangle;
 enum GameControlButton : int;
 
+namespace Proto { class Component; }
+
 namespace Editor {
+
+bool MeshLodPreviewEnabled();
+
+bool ResizeAuthoredShape(Proto::Component& component, const Rectangle& before, const Rectangle& after);
+
+class ScopedMeshLodPreview {
+public:
+    explicit ScopedMeshLodPreview(bool enabled);
+    ~ScopedMeshLodPreview();
+    ScopedMeshLodPreview(const ScopedMeshLodPreview&) = delete;
+    ScopedMeshLodPreview& operator=(const ScopedMeshLodPreview&) = delete;
+
+private:
+    bool previous_;
+};
 
 struct ObjectHandle {
     std::uint64_t generation = 0;
@@ -59,6 +77,16 @@ public:
     Scene* GetScene() const;
     const Camera* GetDisplayCamera() const;
     WorldTemplateRegistry* GetWorldTemplateRegistry() const;
+    bool GetSpawnCamera(Camera& camera, ObjectHandle* source = nullptr) const;
+    bool SetGameCameraPreview(bool enabled);
+    bool IsGameCameraPreview() const;
+    const SceneObject* PreviewHero() const;
+    bool SetPreviewHeroSpawned(bool spawned);
+    bool SetPreviewHeroControlled(bool controlled);
+    bool IsPreviewHeroControlled() const;
+    void ClearPreviewInput();
+    bool MovePreviewHero(const Vector3& position);
+    void SetPreviewMove(float x, float z);
     void SetViewportCamera(const boost::shared_ptr<Camera>& camera);
     std::size_t ObjectCount() const;
     ObjectHandle ObjectAt(std::size_t index) const;
@@ -66,6 +94,7 @@ public:
     std::string TemplateLibraryPath(ObjectHandle handle) const;
     bool GetObjectTransform(ObjectHandle handle, ObjectTransform* transform) const;
     bool SetObjectTransform(ObjectHandle handle, const ObjectTransform& transform);
+    bool SetSceneBounds(const Rectangle& bounds);
     bool SetObjectHidden(ObjectHandle handle, bool hidden);
     bool IsObjectHidden(ObjectHandle handle) const;
 
@@ -78,6 +107,7 @@ public:
     void SetGameControl(GameControlButton button, bool pressed);
     void Update(float seconds);
     void Draw(RenderingContext& context, const Matrix4& transform);
+    void SetMeshLodPreview(bool enabled);
 #if defined(CAVER_DESKTOP_EXPERIMENTAL) || defined(CAVER_MOBILE_EDITOR)
     void WithSceneAssets(const std::function<void()>& action);
     bool SetGroundMeshPreview(ObjectHandle handle, const void* bytes, std::size_t size);
@@ -85,7 +115,12 @@ public:
 #endif
 #ifdef CAVER_DESKTOP_EXPERIMENTAL
     bool ObjectHasGeometry(ObjectHandle handle) const;
+    bool IsGroundMeshObject(ObjectHandle handle) const;
+    bool CanEditObjectShape(ObjectHandle handle) const;
+    bool SupportsCollisionOverlay() const;
     bool IsTerrainPickTarget(ObjectHandle handle) const;
+    void DrawEditorGeometry(RenderingContext& context, const std::vector<int>* excluded,
+                            int only, bool ghosts);
     void DrawObjectIds(RenderingContext& context, const std::vector<int>* excluded = nullptr,
                        int only = -1);
 #endif
