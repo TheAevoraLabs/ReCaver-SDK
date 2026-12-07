@@ -1,0 +1,7 @@
+[mod]
+identifier = "com.aevora.combatch_combat_plus"
+name = "Combatch Combat+"
+version = "1.0.0"
+author = "Quantum Creeper / Aevora Labs"
+description = "Refactored Combatch+ native C++14 gameplay module: armor model resolver, combo rank tracker, kill-streak slow-mo cinematics, and NativeHook diagnostics."
+native_library = "libcombatch_combat_plus.so"

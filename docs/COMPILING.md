@@ -1,67 +1,41 @@
-# Compiling Native ReCaver Mods
+# Compiling Native Mods
 
-This guide covers compiling native C++ and Rust shared libraries for ReCaver.
+## 1. C11 Mod (`ProHook.h`)
 
----
-
-## 1. C++ Mod Compilation
-
-### Toolchain Requirements
-- Modern C++ compiler with C++14 support (GCC 7+, Clang 6+).
-- ReCaver SDK headers (`ReCaver-SDK/include`).
-
-### Linux Desktop (`x86_64`)
 ```bash
-g++ -O2 -fPIC -shared -std=c++14 \
-    -I/path/to/ReCaver-SDK/include \
-    src/mod_main.cpp \
-    -o libmymod.so
+cd examples/c/prohook_c_mod
+make
 ```
 
-### Android NDK (`arm64-v8a`)
-Using Android NDK Clang (e.g. NDK r25+):
+Or cross-compile for Android `arm64-v8a`:
+
 ```bash
-$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ \
-    -O2 -fPIC -shared -std=c++14 \
-    -I/path/to/ReCaver-SDK/include \
-    src/mod_main.cpp \
-    -o libmymod.so
+$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang \
+  -O2 -std=c11 -fPIC -shared -I../../../include \
+  src/prohook_mod.c -o libprohook_c_mod.so
 ```
 
----
+## 2. C++14 Mod (`Combatch Combat+`)
 
-## 2. Rust Mod Compilation
-
-Rust mods compile as `cdylib` crates.
-
-### `Cargo.toml`
-```toml
-[package]
-name = "my_rust_mod"
-version = "0.1.0"
-edition = "2021"
-
-[lib]
-crate-type = ["cdylib"]
-
-[dependencies]
-```
-
-### `src/lib.rs`
-```rust
-#[no_mangle]
-pub extern "C" fn recaver_mod_init() {
-    println!("[RustMod] Hello from Rust in ReCaver!");
-}
-
-#[no_mangle]
-pub extern "C" fn recaver_mod_shutdown() {
-    println!("[RustMod] Shutting down Rust module...");
-}
-```
-
-### Build Command
 ```bash
+cd examples/cpp/combatch_combat_plus
+make
+```
+
+Or with CMake:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+*(Note: Engine headers use `C++14` (`-std=gnu++14`) and `boost::intrusive_ptr` / `boost::shared_ptr`.)*
+
+## 3. Rust `cdylib` Mod (`hello_recaver`)
+
+```bash
+cd examples/rust/hello_recaver
 cargo build --release
 ```
-Copy `target/release/libmy_rust_mod.so` into your mod's `bin/linux-x86_64/` directory.
+
+On Android, link against `libswordigo.so` or resolve `ProHook*` symbols dynamically (or via `cdylib` link flags).

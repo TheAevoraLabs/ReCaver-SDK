@@ -1,90 +1,48 @@
-# ReCaver Event Relay Reference
+# Engine Events & Runtime Support (`ModEvents` & `ModSupport`)
 
-The ReCaver event system is defined in `<caver/mod/ModEvents.h>` under the namespace `Caver::Mod::Events`. It provides thread-safe, non-invasive callbacks throughout the game engine lifecycle.
-
----
-
-## 1. Frame Lifecycle Events
-
-### `OnPreUpdate`
-```cpp
-void OnPreUpdate(std::function<void(float dt)> callback);
-```
-Fired at the start of each engine frame in `CaverShell::Update` before player inputs, physics simulation, camera interpolation, and entity logic run.
-- `dt`: Time elapsed in seconds since the previous frame.
-
-### `OnPostUpdate`
-```cpp
-void OnPostUpdate(std::function<void(float dt)> callback);
-```
-Fired at the conclusion of each engine frame after all components, particles, scenes, and UI windows have updated. Useful for inspecting modified object transforms or dispatching post-frame logic.
+When targeting **ReCaver Native**, prefer `Caver::Mod::Events` (`<caver/mod/ModEvents.h>`) over raw function detours whenever a high-level event exists.
 
 ---
 
-## 2. Rendering Lifecycle Events
+## 1. Frame & Render Loop
 
-### `OnPreRender`
-```cpp
-void OnPreRender(std::function<void(RenderingContext* context)> callback);
-```
-Fired in `CaverShell::Render` before the main engine window renders.
-- `context`: Pointer to active `Caver::RenderingContext` providing draw buffers, matrix stacks, and shader programs.
-
-### `OnPostRender`
-```cpp
-void OnPostRender(std::function<void(RenderingContext* context)> callback);
-```
-Fired in `CaverShell::Render` after all game geometry, post-processing pipelines, and GUI overlays have been submitted to OpenGL. Ideal for custom debug HUD drawing or overlays.
+| Event | Signature | Notes |
+|---|---|---|
+| `OnPreUpdate` | `void(float deltaTime)` | Runs before scene/gameplay tick |
+| `OnPostUpdate` | `void(float deltaTime)` | Runs after scene/gameplay tick |
+| `OnPreRender` | `void(Caver::RenderingContext* ctx)` | Runs before scene draw |
+| `OnPostRender` | `void(Caver::RenderingContext* ctx)` | Runs after scene draw (HUD / overlay pass) |
+| `OnWorld3DModeChanged` | `void(bool enabled)` | Fired when 3D world mode toggles |
 
 ---
 
-## 3. Scene Lifecycle Events
+## 2. Scene, Entity & Combat Lifecycle
 
-### `OnSceneLoaded`
-```cpp
-void OnSceneLoaded(std::function<void(Scene* scene, const std::string& name)> callback);
-```
-Dispatched whenever a `.scene` level file finishes loading.
-- `scene`: Pointer to the active `Caver::Scene` instance.
-- `name`: File path or asset name of the loaded level (e.g. `levels/village.scene`).
-
-### `OnSceneUnload`
-```cpp
-void OnSceneUnload(std::function<void(Scene* scene)> callback);
-```
-Dispatched in `Scene::~Scene` immediately before the world graph, entity arrays, and spatial partitioning grids are released. Mod authors must invalidate any cached raw pointers to scene objects.
+| Event | Signature | Return / Behavior |
+|---|---|---|
+| `OnSceneLoaded` | `void(Caver::Scene* scene, const std::string& name)` | Fired when active scene changes |
+| `OnSceneUnload` | `void(Caver::Scene* scene)` | Fired before scene teardown |
+| `OnEntitySpawned` | `void(Caver::SceneObject* obj)` | Fired when an entity enters the scene |
+| `OnEntityTakeDamage` | `bool(Caver::SceneObject* target, float* damage)` | Return `false` to cancel damage; mutate `*damage` to scale |
+| `OnEntityTakeDamageWithSource` | `bool(Caver::SceneObject* attacker, Caver::SceneObject* target, float* damage)` | Same as above with attacker pointer |
+| `OnHeroSwing` | `void(Caver::SceneObject* hero, int comboIndex, int facing)` | Fired on hero melee swing |
+| `OnHeroCastSkill` | `void(Caver::SceneObject* hero, const std::string& skillName, int facing)` | Fired when hero casts a spell/skill |
 
 ---
 
-## 4. Entity Lifecycle & Combat Interceptors
+## 3. Asset, Armor & Lua Integration
 
-### `OnEntitySpawned`
-```cpp
-void OnEntitySpawned(std::function<void(SceneObject* object)> callback);
-```
-Dispatched whenever an entity is activated into the active scene via `Scene::ActivateObject`. Allows mods to attach custom components, adjust base attributes, or track monsters.
-
-### `OnEntityTakeDamage`
-```cpp
-void OnEntityTakeDamage(std::function<bool(SceneObject* target, float* damage)> callback);
-```
-Fired when any damage calculation occurs against a target entity.
-- `target`: The entity receiving damage.
-- `damage`: Mutable pointer to the incoming damage value.
-- **Return Value**:
-  - Return `true` to allow damage to apply.
-  - Return `false` to cancel the damage event entirely (e.g. invulnerability or dodging).
+| Event | Signature | Notes |
+|---|---|---|
+| `OnResolveAsset` | `std::string(const std::string& virtualPath)` | Return non-empty path to redirect asset loading |
+| `OnResolveArmorModel` | `std::string(const std::string& armorItemName)` | Return model name override for equipped armor |
+| `OnLuaStateInit` | `void(lua_State* L)` | Register custom C/C++ Lua globals/modules |
 
 ---
 
-## 5. Virtual Asset Filesystem Interceptor
+## 4. Runtime & Cinematic Helpers (`<caver/mod/ModSupport.h>`)
 
-### `OnResolveAsset`
-```cpp
-void OnResolveAsset(std::function<bool(const std::string& path, void** outBytes, size_t* outSize)> callback);
-```
-Fired in `ResourceFetch.cpp` whenever the engine requests an asset file (textures, models, audio files, scenes).
-- `path`: Virtual asset path requested by the engine.
-- `outBytes`: Destination pointer where the mod places dynamically loaded or generated file memory.
-- `outSize`: Size in bytes of the returned buffer.
-- **Return Value**: Return `true` if the mod supplied replacement asset bytes, or `false` to let the engine fall back to vanilla game assets.
+- `Caver::Mod::SetTimeScale(float scale)` / `GetTimeScale()` — slow-motion or fast-forward gameplay time scale
+- `Caver::Mod::SetCinematicCamera(bool active, float focusX, float focusY, float focusZ, float zoomScale, float shakeIntensity)` — focus zoom and camera shake
+- `Caver::Mod::isLauncher()` / `Caver::Mod::isRuby()` — detect host runtime mode
+- `Caver::Mod::ResolveVFSPath(...)` / `RedirectSavePath(...)` — virtual filesystem path helpers

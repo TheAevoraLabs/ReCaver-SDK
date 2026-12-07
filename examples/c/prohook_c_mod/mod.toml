@@ -1,0 +1,7 @@
+[mod]
+identifier = "com.aevora.prohook_c_mod"
+name = "ProHook C11 Example"
+version = "1.0.0"
+author = "Quantum Creeper / Aevora Labs"
+description = "Cross-platform C11 native mod demonstrating ProHook symbol resolution, detouring, and clean unload."
+native_library = "libprohook_c_mod.so"
