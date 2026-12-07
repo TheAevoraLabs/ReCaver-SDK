@@ -1,7 +1,7 @@
-CXX      ?= clang++
-CXXFLAGS ?= -O2 -std=gnu++14 -fPIC -Wall -Wextra -Wno-deprecated-declarations
+CXX       = clang++
+CXXFLAGS ?= -O2 -std=gnu++14 -stdlib=libc++ -fPIC -Wall -Wextra -Wno-deprecated-declarations
 INCLUDES  = -I../../../include
-LDFLAGS   = -shared
+LDFLAGS   = -stdlib=libc++ -shared
 
 TARGET = libcombatch_combat_plus.so
 SRCS   = src/CombatchCombat.cpp
