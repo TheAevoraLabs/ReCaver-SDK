@@ -46,6 +46,10 @@ public:
     void DrawRect(RenderingContext* context, const Rectangle& rect,
                   const Matrix4& transform) override;
     void LayoutSubviews() override;
+#if defined(__ANDROID__)
+    bool PointInside(const Vector2& point) const override;
+    void TouchBegan(const FWTouch& touch) override;
+#endif
 
 private:
     void EnsureResourcesInitialized();
@@ -66,6 +70,9 @@ private:
     boost::intrusive_ptr<Texture> m_whiteTexture;
     Sprite m_quadSprite;
     Sprite m_textSprite;
+#if defined(__ANDROID__)
+    Rectangle m_expandButtonRect;
+#endif
 };
 
 } // namespace Console

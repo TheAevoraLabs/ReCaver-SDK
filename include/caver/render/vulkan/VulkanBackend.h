@@ -85,6 +85,7 @@ void VulkanBackendWaitIdle(RenderingContext* context);
 // Destroys the swapchain, surface (Android-owned ANativeWindow only),
 // device and instance. Safe on a context with no backend.
 void VulkanBackendShutdown(RenderingContext* context);
+void VulkanBackendSuspendSurface(RenderingContext* context);
 
 // True while a backend exists for this context and finished init.
 bool VulkanBackendIsActive(RenderingContext* context);

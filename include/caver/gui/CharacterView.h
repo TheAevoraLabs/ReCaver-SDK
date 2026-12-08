@@ -126,7 +126,7 @@ public:
     void UpdateAvailablePoints();
     void SetLevelUpMode();
     void AddAnimations(bool dismiss);
-#if !defined(CAVER_ORIGINAL)
+#if !defined(CAVER_ORIGINAL) && defined(CAVER_DESKTOP)
     bool HandleDesktopNavAction(const std::string& action);
 #endif
 
