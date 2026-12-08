@@ -8,6 +8,7 @@
 #include "../core/Vector2.h"
 #include "../core/Vector3.h"
 #include "../render/GL3Loader.h"
+#include "ViewportLighting.h"
 
 #include <memory>
 #include <string>
@@ -54,7 +55,6 @@ struct ViewportShapeEdit {
 struct ViewportFrameChanges {
     int transformedObject = -1;
     bool simulationChanged = false;
-    bool lightingChanged = false;
     bool meshEditRequested = false;
     bool meshApplyRequested = false;
     bool meshPreviewChanged = false;
@@ -82,8 +82,8 @@ public:
     void SetPalette(const ViewportPalette& palette);
     void SetUiFontFile(std::string path);
     SceneObjectRole ObjectRole(int index) const;
-    void SetGameLighting(bool enabled);
-    bool GameLighting() const;
+    void SetLighting(ViewportLighting mode);
+    ViewportLighting Lighting() const;
     void SceneOpened();
     bool GetCameraBookmark(ViewportCameraBookmark& bookmark) const;
     bool RestoreCameraBookmark(const ViewportCameraBookmark& bookmark);

@@ -22,6 +22,7 @@ enum class GL3ModelPass { All, Solid, Blend };
 #include "../core/Rectangle.h"
 #include "RenderBackendPreference.h"
 #if defined(RUBY_CAVER) && RUBY_CAVER
+#include "../editor/ViewportLighting.h"
 #include "GL3Loader.h"
 #endif
 
@@ -49,7 +50,9 @@ bool GL3BackendInit(RenderingContext* context);
 bool GL3BackendInitEditor(RenderingContext* context, GL3ProcResolver resolver);
 // Release resources and unregister the backend while its GL context is current.
 void GL3BackendShutdown(RenderingContext* context);
-void GL3BackendSetEditorLighting(RenderingContext* context, bool gameLighting);
+void GL3BackendSetEditorLighting(RenderingContext* context, Editor::ViewportLighting mode,
+                                 float focusDistance = 1.f);
+bool GL3BackendEditorUsesStudioLighting(RenderingContext* context);
 bool GL3BackendEditorUsesGameLighting(RenderingContext* context);
 void GL3BackendSetEditorObjectId(RenderingContext* context, unsigned int id);
 #endif

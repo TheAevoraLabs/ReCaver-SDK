@@ -62,6 +62,7 @@ public:
         U_DARKNESSCOLOR,
         U_EDITORUNLIT,
         U_EDITOROBJECT,
+        U_EDITORFOCUSDISTANCE,
         U_SPECGAIN,
     };
 
@@ -198,6 +199,7 @@ protected:
             "u_darknessColor",
             "u_editorUnlit",
             "u_editorObject",
+            "u_editorFocusDistance",
             "u_specGain",
         };
         static const char* const _variant_defines[] = {
@@ -364,8 +366,10 @@ protected:
             "uniform float u_darknessIntensity;\n"
             "uniform vec4 u_darknessColor;\n"
             "#ifdef CAVER_EDITOR_PROFILE\n"
-            "uniform int u_editorUnlit;\n"
+            "uniform int u_editorUnlit; // 0: Vanilla, 1: Full Bright, 2: Studio\n"
             "uniform vec4 u_editorObject;\n"
+            "uniform float u_editorFocusDistance;\n"
+            "uniform int u_hasNormal;\n"
             "#endif\n"
             "\n"
             "in vec4 v_color;\n"
@@ -469,6 +473,36 @@ protected:
             "\n"
             "#elif defined(USE_VANILLA)\n"
             "\n"
+            "#ifdef CAVER_EDITOR_PROFILE\n"
+            "vec3 EditorStudioColor(vec3 albedo, vec3 normal) {\n"
+            "    // Camera-space key preserves form while orbiting. Missing normals use an\n"
+            "    // even fill, so billboard and incomplete mesh data do not invent a slope.\n"
+            "    const vec3 key = vec3(-0.384, 0.704, 0.597);\n"
+            "    float shape = u_hasNormal != 0 ? 0.5 + 0.5 * dot(normal, key) : 0.7;\n"
+            "    vec3 color = mix(albedo, sqrt(albedo), 0.24) * mix(0.60, 0.98, shape);\n"
+            "    float depth = max(-v_eyePos.z, 0.0) / max(u_editorFocusDistance, 1.0);\n"
+            "    color *= 1.0 - 0.10 * smoothstep(1.15, 2.6, depth);\n"
+            "\n"
+            "    vec3 accents = vec3(0.0);\n"
+            "    for (int i = 0; i < u_pointLightCount; ++i) {\n"
+            "        vec3 offset = u_pointLightPosRadius[i].xyz - v_eyePos;\n"
+            "        float radius = max(u_pointLightPosRadius[i].w, 1.0);\n"
+            "        float distanceSq = dot(offset, offset);\n"
+            "        if (distanceSq >= radius * radius)\n"
+            "            continue;\n"
+            "        float invDistance = inversesqrt(max(distanceSq, 1e-6));\n"
+            "        float facing = u_hasNormal != 0 ? max(dot(normal, offset * invDistance), 0.0) : 1.0;\n"
+            "        float edge = 1.0 - sqrt(distanceSq) / radius;\n"
+            "        accents += max(u_pointLightColor[i].rgb, vec3(0.0)) *\n"
+            "                   (edge * edge * (3.0 - 2.0 * edge)) * mix(0.32, 1.0, facing);\n"
+            "    }\n"
+            "    // Spend only the remaining highlight headroom; overlapping lights do\n"
+            "    // not bleach the material or change exposure elsewhere in the view.\n"
+            "    vec3 gain = accents / (vec3(1.0) + accents);\n"
+            "    return color + color * (1.0 - color) * gain * 1.15;\n"
+            "}\n"
+            "#endif\n"
+            "\n"
             "void main() {\n"
             "    // glEnable(GL_TEXTURE_2D) + GL_MODULATE: one bilinear tap.\n"
             "    vec4 tex = vec4(1.0);\n"
@@ -486,11 +520,24 @@ protected:
             "        fragColor = u_editorObject;\n"
             "        return;\n"
             "    }\n"
-            "    if (IsGltf() && u_editorUnlit != 0) {\n"
+            "    if (u_editorUnlit == 2 && u_lightingEnabled != 0 && (!IsGltf() || u_gltfEmission.a == 0.0)) {\n"
+            "        vec3 N = normalize(v_normal);\n"
+            "        if (IsGltf()) {\n"
+            "            if (u_gltfAlpha.w != 0.0 && !gl_FrontFacing) N = -N;\n"
+            "            vec3 color = EditorStudioColor(clamp(GltfAlbedo(tex.rgb), 0.0, 1.0), N);\n"
+            "            fragColor = GltfOutput(color + GltfEmission(), coverage);\n"
+            "        } else {\n"
+            "            vec4 tint = (u_useVertexColor != 0) ? v_color : vec4(1.0);\n"
+            "            vec3 albedo = tex.rgb * clamp(u_matDiffuse.rgb * tint.rgb, 0.0, 1.0);\n"
+            "            fragColor = vec4(EditorStudioColor(albedo, N), tex.a * u_matDiffuse.a * tint.a) * u_alpha;\n"
+            "        }\n"
+            "        return;\n"
+            "    }\n"
+            "    if (IsGltf() && u_editorUnlit == 1) {\n"
             "        fragColor = GltfOutput(GltfAlbedo(tex.rgb), coverage);\n"
             "        return;\n"
             "    }\n"
-            "    if (u_editorUnlit != 0 && u_lightingEnabled != 0) {\n"
+            "    if (u_editorUnlit == 1 && u_lightingEnabled != 0) {\n"
             "        vec3 vertexTint = (u_useVertexColor != 0) ? v_color.rgb : vec3(1.0);\n"
             "        vec3 albedo = tex.rgb * clamp(u_matDiffuse.rgb, 0.0, 1.0) * vertexTint;\n"
             "        float alpha = tex.a * u_matDiffuse.a * ((u_useVertexColor != 0) ? v_color.a : 1.0);\n"
@@ -1225,7 +1272,7 @@ protected:
             "#endif // !USE_VANILLA\n";
 
         _setup(_vertex_code, _fragment_code, "WorldShaderGL3",
-               50, _uniform_strings,
+               51, _uniform_strings,
                0, nullptr,
                7, _texunit_pairs,
                12, _spec_pairs,

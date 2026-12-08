@@ -13,7 +13,6 @@
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 
-#include "Component.h"
 #include "ComponentOutlet.h"
 #include "ModelComponent.h"
 #include "AnimationComponent.h"
@@ -22,7 +21,7 @@
 
 namespace Caver {
 
-class KeyframeAnimationComponent : public Component {
+class KeyframeAnimationComponent : public AnimationComponent {
 public:
     KeyframeAnimationComponent();
     virtual ~KeyframeAnimationComponent();

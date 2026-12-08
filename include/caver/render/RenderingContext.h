@@ -90,6 +90,7 @@ public:
 
     void SetColor(const Color& color);
     void SetAlpha(float alpha);
+    float Alpha() const { return m_alpha; }
     void SetMatrix(const Matrix4& matrix);
     void SetProjectionMatrix(const Matrix4& matrix);
     const Matrix4& ModelViewMatrix() const { return m_modelViewMatrix; }

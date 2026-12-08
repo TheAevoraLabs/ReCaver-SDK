@@ -152,14 +152,14 @@ public:
     void SaveToProtobufMessage(Proto::Texture* message) const;
 
     // TextureBindingInterface overrides.
+    void UpdateBindingDependencies() override;
     void GetBindings(std::vector<Binding>* bindings) override;
+    void GetEnumValuesForBindedProperty(
+        int property, std::vector<BindingValue>* values) override;
     BindingValue ValueForBindedProperty(int property) override;
     void SetValueForBindedProperty(int property,
                                    const BindingValue& value) override;
-    void GetEnumValuesForBindedProperty(
-        int property, std::vector<BindingValue>* values) override;
     void PerformBindedAction(int action) override;
-    void UpdateBindingDependencies() override;
 
     unsigned int GLTexture() const { return m_glTexture; }
     bool HasGpuImage() const;

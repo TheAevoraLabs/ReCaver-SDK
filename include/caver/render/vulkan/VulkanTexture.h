@@ -37,6 +37,8 @@ struct VulkanTextureEntry {
     VkImageView view;
     VkDescriptorSet set;
     VkSampler sampler = VK_NULL_HANDLE;
+    VkFormat format = VK_FORMAT_UNDEFINED;
+    uint32_t mipLevels = 0;
     int width;
     int height;
     bool initialized;
@@ -74,6 +76,8 @@ bool VulkanTextureUpload(VulkanTextureTable* table, Texture* texture,
                          const void* data, int width, int height,
                          int pixelFormat, const int* gltfSampler = nullptr,
                          const BasisTexture::Blocks* blocks = nullptr);
+bool VulkanTextureUpdateRGBA8(VulkanTextureTable* table, Texture* texture,
+                              const void* data, int width, int height);
 BasisTexture::BlockFormat VulkanTextureBlockFormat(VulkanTextureTable* table);
 
 // Descriptor set (set 0) for `texture`, or VK_NULL_HANDLE when the

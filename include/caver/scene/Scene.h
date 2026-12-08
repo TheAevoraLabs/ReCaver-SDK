@@ -221,8 +221,9 @@ private:
 #endif
     void WireWorld3DComponent(Component* component);
     void UnwireStaticMeshCollision(Component* component);
+    void DrawModels(RenderingContext* context, const Matrix4& transform, bool flag1, bool flag2);
     void DrawModels(RenderingContext* context, const Matrix4& transform, bool flag1, bool flag2,
-                    const Rectangle* passBounds = nullptr);
+                    const Rectangle* passBounds);
 
 public:
     char _pad8 = 0;                                     // +8

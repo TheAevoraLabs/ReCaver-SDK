@@ -4,15 +4,14 @@
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
 
-#include "Component.h"
+#include "AnimationComponent.h"
 #include "caver/animation/AnimBlendNode.h"
 
 namespace Caver {
 
-class AnimationComponent;
 class ComponentManager;
 
-class BlendAnimationComponent : public Component {
+class BlendAnimationComponent : public AnimationComponent {
 public:
     BlendAnimationComponent();
     virtual ~BlendAnimationComponent();

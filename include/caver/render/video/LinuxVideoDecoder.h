@@ -32,7 +32,6 @@ public:
     unsigned int GetTextureId() const override { return m_textureId; }
 
 private:
-    static bool LoadGStreamerSymbols();
 
     Texture* m_texture;
     std::string m_path;

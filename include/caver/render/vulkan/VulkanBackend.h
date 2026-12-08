@@ -212,6 +212,8 @@ bool VulkanBackendUploadTextureBlocks(RenderingContext* context, Texture* textur
 bool VulkanBackendUploadTexture(RenderingContext* context, Texture* texture,
                                 const void* data, int width, int height,
                                 int pixelFormat, const int* gltfSampler = nullptr);
+bool VulkanBackendUpdateRGBA8(RenderingContext* context, Texture* texture,
+                              const void* data, int width, int height);
 bool VulkanBackendHasTexture(RenderingContext* context, Texture* texture);
 void VulkanBackendForgetTexture(RenderingContext* context,
                                 Texture* texture);
