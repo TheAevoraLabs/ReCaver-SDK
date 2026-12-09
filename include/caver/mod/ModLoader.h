@@ -87,6 +87,7 @@ public:
 
     // Called once per frame by the engine. Initialises on first call.
     void Tick(float deltaTime, GameViewController* viewController);
+    void PumpTerminal(float deltaTime, GameViewController* viewController);
 
     // Dispatches OnShutdown and closes the Lua host.
     void Shutdown();
@@ -107,7 +108,7 @@ private:
     ModLoader& operator=(const ModLoader&);
 
     void CreateHost();
-    void DestroyHost();
+    bool DestroyHost();
     bool LoadMod(const std::string& directory, ModInfo* info);
     void DispatchFrame(float deltaTime);
     void DispatchSceneLoad(const std::string& levelName);

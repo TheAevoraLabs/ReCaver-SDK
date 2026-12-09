@@ -115,6 +115,9 @@ public:
     void AddHeroObjectToScene();
     void UpdateTarget();
     void Update(float dt);
+#if defined(CAVER_DESKTOP) && !defined(CAVER_ORIGINAL)
+    void UpdatePresentation(float dt);
+#endif
     void HandleFall();
     void ConsumeItem(const boost::shared_ptr<Item>& item);
     bool HandleGameEvent(const GameEvent& event);

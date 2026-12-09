@@ -63,6 +63,7 @@ public:
     static void* ResolveSymbol(const char* imageName, const char* symbolName);
     static const char* GetInfo();
     static void UnhookAll();
+    static bool TryUnhookAll();
 
     // High-Level Native Event Registration
     static void RegisterDamageInterceptor(std::function<void(NativeCombatContext* ctx)> interceptor);

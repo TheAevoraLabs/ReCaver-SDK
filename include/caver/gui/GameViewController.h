@@ -233,6 +233,7 @@ public:
     void SaveGameState(bool saveProfile);
     void ResetView();
     void BackgroundLoad();
+    void UpdateSimulation(float dt);
     void RegisterSceneLibrary(Scene* scene);
 #if defined(RUBY_CAVER) && RUBY_CAVER
     static void RegisterEditorCharacterLibrary(Scene& scene);

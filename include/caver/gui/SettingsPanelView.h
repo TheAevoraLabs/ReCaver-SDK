@@ -84,6 +84,9 @@ public:
 
     boost::shared_ptr<GUILabel> asyncSaveLabel;
     boost::shared_ptr<GUIVectorSwitch> asyncSaveSwitch;
+#if !defined(CAVER_ORIGINAL)
+    boost::shared_ptr<GUIModernButton> clearCacheButton;
+#endif
 
     // --- Render Tab ---
     // Phase 8 backend selector: cycles the persisted render backend

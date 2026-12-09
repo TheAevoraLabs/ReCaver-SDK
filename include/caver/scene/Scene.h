@@ -142,6 +142,7 @@ public:
     void Process(SceneProcessingContext* context);
     void FinishLoad();
     virtual void Update(float deltaTime);
+    void UpdateFixedTick(float deltaTime);
     virtual void Draw(RenderingContext* context, const Matrix4& transform);
     bool LineSegmentIntersectsGround(const LineSegment& segment, float minDepth,
                                      float maxDepth, Vector2* intersection);
@@ -204,12 +205,15 @@ public:
         const std::string& name, bool searchImported = true) const;
 
 private:
+    void UpdateWithTiming(float deltaTime, float effectiveDt);
     friend class SceneObject;
     friend class GroundMeshComponent;
     void LoadObjectsFromProtobufMessage(const Proto::Scene& message,
                                         std::vector<boost::intrusive_ptr<SceneObject>>* objects);
     void DrawGroundMeshes(RenderingContext* context, const Matrix4& transform, bool drawFlag);
     void DrawWorldMeshes(RenderingContext* context, const Matrix4& transform, bool drawFlag);
+    void DrawOverlays(RenderingContext* context, const Matrix4& transform,
+                      Camera* camera, bool worldBlackout);
     Camera* PresentationCamera(Camera& wideView) const;
     void RefreshPresentationVisibility(Camera& camera);
     bool CanDrawObject(const SceneObject* owner) const;

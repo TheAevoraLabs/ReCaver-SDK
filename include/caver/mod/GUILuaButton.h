@@ -35,6 +35,7 @@ public:
     const std::string& GetTag() const { return m_tag; }
 
     // Position & Sizing
+    void UseKiwiLayout() { m_kiwiLayout = true; }
     void SetPosition(float x, float y, ButtonCoordinateMode mode = ButtonCoordinateMode::Normalized);
     Vector2 GetPosition() const { return m_pos; }
     float GetPositionX() const { return m_pos.x; }
@@ -52,7 +53,7 @@ public:
     void SetScaling(float scale) { m_scale = scale; }
     float GetScaling() const { return m_scale; }
 
-    void SetAlpha(float alpha) { m_alpha = alpha; }
+    void SetAlpha(float alpha);
     float GetAlpha() const { return m_alpha; }
 
     void SetVisible(bool visible) { m_visible = visible; }
@@ -112,6 +113,7 @@ private:
     ButtonCoordinateMode m_coordMode;
     Vector2 m_size;
     bool m_sizeNormalized;
+    bool m_kiwiLayout = false;
     float m_radius;
     float m_scale;
     float m_currentScaleAnim; // Spring feedback: 1.0 normal, 0.92 pressed
@@ -140,6 +142,7 @@ private:
     // Text engine
     boost::shared_ptr<FontText> m_fontText;
     bool m_textDirty;
+    bool m_customSurface;
 
     // Optional textured icon/background
     std::string m_bgResource;

@@ -4,6 +4,9 @@
 #include <boost/shared_ptr.hpp>
 
 #include "GUIViewController.h"
+#if !defined(CAVER_ORIGINAL)
+#include "ConfigureOverlayView.h"
+#endif
 
 namespace Caver {
 
@@ -11,7 +14,11 @@ class SettingsPanelView;
 class GUIEvent;
 class PlayerProfile;
 
-class SettingsPanelViewController : public GUIViewController {
+class SettingsPanelViewController : public GUIViewController
+#if !defined(CAVER_ORIGINAL)
+    , private IGUIAlertViewDelegate
+#endif
+{
 public:
     SettingsPanelViewController();
     ~SettingsPanelViewController() override;
@@ -27,6 +34,12 @@ public:
 
     boost::shared_ptr<SettingsPanelView> m_settingsView;
     boost::shared_ptr<PlayerProfile> m_profile;
+#if !defined(CAVER_ORIGINAL)
+private:
+    bool AlertViewClickedButtonAtIndex(GUIAlertView* alert, int index) override;
+    void AlertViewWasDismissed(GUIAlertView* alert) override;
+    boost::shared_ptr<GUIAlertView> m_clearCacheAlert;
+#endif
 };
 
 } // namespace Caver
