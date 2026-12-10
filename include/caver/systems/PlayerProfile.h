@@ -145,6 +145,7 @@ public:
     bool Load();
     bool LoadFromPath(const std::string& path, bool loadGameState);
     bool LoadGameState();
+    bool SetCheatPassEnabled(bool enabled);
     void SaveToProtobufMessage(Proto::PlayerProfile* message);
     std::string Filename();
     void LoadFromProtobufMessage(const Proto::PlayerProfile& message, bool loadGameState);

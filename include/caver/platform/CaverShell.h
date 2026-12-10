@@ -62,6 +62,9 @@ private:
 
 // Creates the shell and feeds it the process arguments (argv[1..]).
 CaverShell* NewCaverShell(int argc, char** argv);
+#if !defined(CAVER_ORIGINAL)
+const char* DirectSceneProfileSeed(const std::string& sceneName);
+#endif
 
 } // namespace Caver
 

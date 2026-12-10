@@ -13,6 +13,7 @@
 #ifndef CAVER_MAP_H
 #define CAVER_MAP_H
 
+#include <cstddef>
 #include <string>
 #include <map>
 #include <vector>
@@ -44,9 +45,23 @@ public:
     boost::shared_ptr<MapPath> FindPath(const std::string& from, const std::string& to);
     void RecursivelySetNodePositions(MapNode* node);
 
+#if defined(RUBY_CAVER) && RUBY_CAVER
+    struct PlacementLink {
+        const MapNode* source = nullptr;
+        std::size_t portalIndex = 0;
+    };
+    void LoadEditorPreview(const Proto::Map& message, std::vector<PlacementLink>& placement);
+#endif
+
     std::vector<boost::shared_ptr<MapNode> > m_nodes;                     // +0
     std::map<std::string, boost::shared_ptr<MapNode> > m_nodeMap;         // +24
     std::map<std::string, boost::shared_ptr<MapZone> > m_zones;           // +48
+
+#if defined(RUBY_CAVER) && RUBY_CAVER
+private:
+    void LoadMap(const Proto::Map& message, std::vector<PlacementLink>* placement);
+    void PositionNodes(MapNode* node, std::vector<PlacementLink>* placement);
+#endif
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,

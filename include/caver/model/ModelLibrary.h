@@ -31,6 +31,9 @@ public:
 #endif
 
     void Clear();
+#if !defined(CAVER_ORIGINAL)
+    void ReleaseUnused();
+#endif
 
     boost::shared_ptr<const Model> ModelForName(const std::string& name);
 #ifndef CAVER_ORIGINAL

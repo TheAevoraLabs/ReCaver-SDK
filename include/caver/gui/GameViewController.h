@@ -245,6 +245,9 @@ public:
     void TransitionToViewController(const boost::shared_ptr<GUIViewController>& controller, float duration, float delay, bool animate);
     void GotoCredits();
     void GotoLevel(const std::string& levelName, const std::string& portalName);
+#if !defined(CAVER_ORIGINAL)
+    bool RequestSceneTransition(const std::string& levelName, const std::string& spawnPoint);
+#endif
     // Return types for the next four corrected to bool from the
     // golden bodies (they return the CharacterState::Add* result /
     // constant 1); the mangled names do not encode return types.

@@ -13,6 +13,7 @@
 
 #ifdef CAVER_MOBILE_EDITOR
 
+#include "../core/Vector2.h"
 #include "../core/Vector3.h"
 #include "EditorSession.h"
 #include <cstddef>
@@ -62,8 +63,8 @@ public:
     // The host configures the Vulkan output before submitting frames.
     RenderingContext* InitializeVulkan();
     bool RenderVulkan(float seconds);
-    bool NeedsContinuousRendering() const;
 #endif
+    bool NeedsContinuousRendering() const;
 
     // Release all GL/EGL resources.
     void Release();
@@ -96,6 +97,10 @@ public:
     // with the viewport's GLES context current (inside Render), never from a
     // host context that does not share objects with it.
     bool LoadScene(const std::string& path, const std::string& resourcesDir);
+    // Returns normalized top-left viewport coordinates for an authored point.
+    bool ProjectObjectPoint(int index, const Vector3& local, Vector2& screenPoint) const;
+    bool LoadDocument(const void* bytes, std::size_t size, const std::string& resourcesDir,
+                      bool modelPreview);
     bool SaveScene(const std::string& path) const;
     bool SceneBytes(std::string* bytes) const;
     bool ReloadSceneBytes(const void* bytes, std::size_t size, int requiredModelIndex = -1);

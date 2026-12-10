@@ -108,6 +108,9 @@ public:
     ~ProgramState();
 
     static ProgramState* FromLuaState(lua_State* state);
+#if !defined(CAVER_ORIGINAL)
+    static ProgramState* ExchangeFallback(ProgramState* state);
+#endif
 #if defined(RUBY_CAVER) && RUBY_CAVER
     static ProgramState* ExchangeEditorFallback(ProgramState* state);
     std::size_t ChildProgramCount() const { return m_childStates.size(); }

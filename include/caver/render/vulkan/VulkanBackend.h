@@ -409,6 +409,8 @@ void VulkanBackendBeginThumbnail(RenderingContext* context, int width = 256,
                                  int height = 256);
 void VulkanBackendEndThumbnail(RenderingContext* context);
 bool VulkanBackendThumbnailActive(RenderingContext* context);
+void VulkanBackendSetEditorLighting(RenderingContext* context, int mode, float focusDistance);
+int VulkanBackendEditorLighting(RenderingContext* context);
 void VulkanBackendSetPreviewMode(RenderingContext* context, bool enabled);
 void VulkanBackendGetSwapchainSize(RenderingContext* context, int* outW,
                                    int* outH);
