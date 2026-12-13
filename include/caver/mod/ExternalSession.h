@@ -34,6 +34,8 @@ struct ExternalSessionV1 {
     // Optional on external profiles only. True means the room provider
     // owns this portal intent; wait for its approved transition.
     bool (*handlePortal)(void*, SceneObject* portal);
+    // Suppress solo fall damage/fade only where the room owns fall recovery.
+    bool (*ownsFallRecovery)(void*, Scene*);
 };
 
 CAVER_MOD_API bool InstallExternalSession(const ExternalSessionV1*);
@@ -55,6 +57,7 @@ bool AllowExternalGameInput();
 bool HandleExternalCoin(SceneObject* collector, SceneObject* coin);
 bool SuppressExternalLocalMonster(Scene*);
 bool HandleExternalPortal(SceneObject*);
+bool ExternalOwnsFallRecovery(Scene*);
 }
 }
 #endif

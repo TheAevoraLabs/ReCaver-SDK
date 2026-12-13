@@ -6,10 +6,13 @@
 #include <limits>
 #include <vector>
 
+namespace Caver { class CollisionShapeComponent; }
+
 namespace Caver { namespace RoomCombat {
 struct Targets {
     const Scene* scene = nullptr;
     std::vector<SceneObject*> bodies;
+    const CollisionShapeComponent* encounterTrigger = nullptr;
 };
 inline const Targets*& Current() {
     // The worker, its scene and the bodies all run on the simulation thread.
@@ -27,6 +30,24 @@ public:
 inline const Targets* For(const Scene* scene) {
     const auto* current = Current();
     return current && current->scene == scene ? current : nullptr;
+}
+inline bool IsBody(const SceneObject* body) {
+    const auto* targets = body ? For(body->m_scene) : nullptr;
+    if (!targets) return false;
+    for (const auto* player : targets->bodies)
+        if (player == body) return true;
+    return false;
+}
+// A room hurtbox remains non-solid; one audited encounter sensor may treat
+// its native collision enter as a hero contact without affecting physics.
+inline bool AllowsEncounterContact(const CollisionShapeComponent* trigger,
+                                   const SceneObject* owner, const SceneObject* body) {
+    if (!owner || !body || body->m_scene != owner->m_scene) return false;
+    const auto* targets = For(owner->m_scene);
+    if (!targets || targets->encounterTrigger != trigger) return false;
+    for (const auto* player : targets->bodies)
+        if (player == body) return true;
+    return false;
 }
 inline SceneObject* Nearest(const SceneObject& origin, const Targets& targets,
                             float radius = std::numeric_limits<float>::infinity()) {
