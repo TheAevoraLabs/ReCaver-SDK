@@ -27,6 +27,9 @@ public:
     void ViewDidAppear() override;
     void Update(float deltaTime) override;
     void Close();
+    bool openedFromTitleScreen = false;
+    int initialTab = 0;
+    bool rendererChangeFailed = false;
 
     void ButtonPressed(void* sender, GUIEvent* event);
     void SliderValueChanged(void* sender, GUIEvent* event);

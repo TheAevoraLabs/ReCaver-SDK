@@ -79,6 +79,11 @@ bool RenderBackendPreferenceSave(const std::string& directory,
 // the no-op lives here for every other build.
 void RenderBackendRequestActivitySwitch(bool useVulkan);
 
+#ifdef CAVER_DESKTOP
+void QueueDesktopRendererChange(RenderBackendPreference backend);
+bool TakeDesktopRendererChange(RenderBackendPreference* backend);
+#endif
+
 // Graphics quality presets for the GL3 / Vulkan remastered pipeline.
 // Persisted in graphics_preset.txt next to options.gopt (never touches
 // golden GameOptions layout).

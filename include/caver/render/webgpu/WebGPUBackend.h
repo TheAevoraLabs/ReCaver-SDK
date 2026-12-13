@@ -28,7 +28,11 @@ namespace Render { enum class LightingEnvironment; }
 
 struct Sky3DConfig;
 struct GltfMaterial;
+#if defined(__EMSCRIPTEN__) // Caver browser port
+enum class GL3ModelPass;
+#else // Caver browser port
 enum GL3ModelPass;
+#endif // Caver browser port
 
 class RenderingContext;
 class Texture;

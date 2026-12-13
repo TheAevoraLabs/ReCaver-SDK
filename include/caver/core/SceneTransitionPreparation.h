@@ -21,6 +21,7 @@ struct SceneTransitionPreparation {
     static void ReportError(const char* details);
     static void PublishEvents(std::vector<boost::shared_ptr<GameEvent>> events);
 
+    std::string scenePath;
     std::string error;
     std::vector<boost::shared_ptr<GameEvent>> events;
 };

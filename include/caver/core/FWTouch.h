@@ -12,6 +12,8 @@ namespace Caver {
 class GUIView;
 
 struct FWTouch {
+    FWTouch() = default;
+
     // The golden binary has an out-of-line copy constructor and assignment
     // operator for this struct (_ZN5Caver7FWTouchC2ERKS0_ @0x53315C, 36 B;
     // _ZN5Caver7FWTouchaSERKS0_ @0x533180), both plain field copies — so

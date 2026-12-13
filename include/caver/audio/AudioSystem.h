@@ -53,6 +53,8 @@ class SoundEffectSource;
 
 class AudioSystem {
 public:
+    static void DisableDeviceCreation();
+
     AudioSystem();
     ~AudioSystem();
 

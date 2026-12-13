@@ -7,6 +7,10 @@
 // binary are laid out; the rest is marked UNRECOVERED.
 #ifndef CAVER_GUIEVENTTYPES_H
 #define CAVER_GUIEVENTTYPES_H
+#if defined(__EMSCRIPTEN__) // Caver browser port
+
+#include "../core/Vector2.h"
+#endif // Caver browser port
 
 namespace Caver {
 
@@ -29,16 +33,35 @@ enum GUIButtonType {
 // forwarding to the next responder).
 // UNRECOVERED: the fields at +0..+11 and any fields past +16.
 struct GUIMouseEvent {
+#if defined(__EMSCRIPTEN__) // Caver browser port
+    double buttonsAsDouble;  // +0
+    unsigned int timestamp; // +8
+    union { unsigned int type; int field12; }; // +12
+    Vector2 position; // +16
+    Vector2 delta;    // +24
+    float wheelDelta; // +32
+#else // Caver browser port
     char _pad0[12];  // +0  UNRECOVERED contents
     int field12;     // +12 (values 2/3 proven)
     char _pad1[4];   // +16
+#endif // Caver browser port
 };
 
+#if !defined(__EMSCRIPTEN__) // Caver browser port
 // Event struct: only consumed by HandleKeyboardEvent handlers, which
 // read no field of it in the base implementations.
 // UNRECOVERED: full layout.
+#endif // Caver browser port
 struct GUIKeyboardEvent {
+#if defined(__EMSCRIPTEN__) // Caver browser port
+    double timestamp;       // +0
+    unsigned int modifiers; // +8
+    unsigned int type;      // +12
+    unsigned int keyCode;   // +16
+    unsigned int _pad;      // +20
+#else // Caver browser port
     char _pad0[16];  // UNRECOVERED contents
+#endif // Caver browser port
 };
 
 } // namespace Caver

@@ -10,7 +10,7 @@
 
 #include "GUIView.h"
 #include "GUIButton.h"
-#include "GUIFrameView.h"
+#include "GUIForm.h"
 #include "GUILabel.h"
 #include "GUIModernButton.h"
 #include "GUIVectorSlider.h"
@@ -26,10 +26,10 @@ public:
     void LayoutSubviews() override;
     void DrawRect(RenderingContext* context, const Rectangle& rect,
                   const Matrix4& transform) override;
-    void AnimateIn();
-    void AnimateOut();
     bool CanBecomeFirstResponder() override { return true; }
 
+    bool allowRendererChange = false;
+    bool rendererChangeFailed = false;
     void SelectTab(int index);
     int CurrentTab() const { return m_currentTab; }
 
@@ -38,7 +38,6 @@ public:
     void UpdateRenderControls();
 
     // Dialog Shell
-    boost::shared_ptr<GUIFrameView> backgroundFrame;
     boost::shared_ptr<GUILabel> titleLabel;
     boost::shared_ptr<GUIButton> closeButton;
 
@@ -48,19 +47,31 @@ public:
     boost::shared_ptr<GUIModernButton> renderTabBtn;
     boost::shared_ptr<GUIModernButton> controlsTabBtn;
 
+    boost::shared_ptr<GUIModernButton> aboutTabBtn;
+    boost::shared_ptr<GUIModernButton> extensionsTabBtn;
+    boost::shared_ptr<GUIModernButton> nextExtensionBtn;
+    boost::shared_ptr<GUIModernButton> extensionValueBtn;
+    boost::shared_ptr<GUIFormPage> extensionsPage;
+    boost::shared_ptr<GUILabel> extensionLabel;
+    std::string extensionId;
+    void RefreshExtensionSetting(bool next = false);
+    boost::shared_ptr<GUIFormPage> aboutPage;
+    boost::shared_ptr<GUILabel> aboutBuild;
+    boost::shared_ptr<GUILabel> aboutRenderer;
+
     // Tab Containers
-    boost::shared_ptr<GUIView> audioPage;
-    boost::shared_ptr<GUIView> displayPage;
-    boost::shared_ptr<GUIView> renderPage;
-    boost::shared_ptr<GUIView> controlsPage;
+    boost::shared_ptr<GUIFormPage> audioPage;
+    boost::shared_ptr<GUIFormPage> displayPage;
+    boost::shared_ptr<GUIFormPage> renderPage;
+    boost::shared_ptr<GUIFormPage> controlsPage;
 
     // --- Audio Tab ---
-    boost::shared_ptr<GUIButton> musicButton;
+    boost::shared_ptr<GUIVectorSwitch> musicEnabledSwitch;
+    boost::shared_ptr<GUIVectorSwitch> soundEnabledSwitch;
     boost::shared_ptr<GUILabel> musicLabel;
     boost::shared_ptr<GUIVectorSlider> musicSlider;
     boost::shared_ptr<GUILabel> musicValueLabel;
 
-    boost::shared_ptr<GUIButton> soundButton;
     boost::shared_ptr<GUILabel> soundLabel;
     boost::shared_ptr<GUIVectorSlider> soundSlider;
     boost::shared_ptr<GUILabel> soundValueLabel;
@@ -99,7 +110,6 @@ public:
     boost::shared_ptr<GUILabel> presetLabel;
     boost::shared_ptr<GUIModernButton> presetBtn;
 
-    boost::shared_ptr<GUILabel> rendererTitleLabel;
     boost::shared_ptr<GUILabel> rendererNameLabel;
 
     boost::shared_ptr<GUILabel> msaaLabel;
@@ -130,44 +140,11 @@ public:
     boost::shared_ptr<GUILabel> originalPauseLabel;
     boost::shared_ptr<GUIVectorSwitch> originalPauseSwitch;
 #endif
-    boost::shared_ptr<GUILabel> controlsHelpLabel;
-
-    boost::intrusive_ptr<Texture> musicOnTexture;
-    boost::intrusive_ptr<Texture> musicOffTexture;
-    boost::intrusive_ptr<Texture> soundOnTexture;
-    boost::intrusive_ptr<Texture> soundOffTexture;
-
-    void UpdateTabStyles();
-
-public:
-    struct PanelMetrics {
-        float panelW;
-        float panelH;
-        float panelX;
-        float panelY;
-        float headerW;
-        float headerH;
-        float headerX;
-        float headerY;
-        float tabStripW;
-        float tabStripH;
-        float tabStripX;
-        float tabStripY;
-        float contentX;
-        float contentY;
-        float contentW;
-        float contentH;
-        float rowW;
-        float rowX;
-    };
-
-    PanelMetrics CalculateMetrics() const;
-
-    float m_panelOffsetY;
-    float m_panelScale;
-    float m_scrimAlpha;
 
 private:
+    GUIFormTheme m_theme;
+    std::vector<boost::shared_ptr<GUIFormPage>> m_pages;
+    std::vector<boost::shared_ptr<GUIModernButton>> m_tabs;
     int m_currentTab;
 };
 

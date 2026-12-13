@@ -100,6 +100,7 @@ public:
     bool IsInitialized() const { return m_initialized; }
     EngineContext& Context() { return m_context; }
     void EnsureInitialized();
+    void SkipAutoLoad() { m_initialized = true; }
 
 private:
     ModLoader();

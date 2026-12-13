@@ -46,10 +46,13 @@ class PostProcessPipeline;
 // caller must fall back to the ES1 backend in that case. Safe to call
 // more than once for the same context (second call is a no-op true).
 bool GL3BackendInit(RenderingContext* context);
-#if defined(RUBY_CAVER) && RUBY_CAVER
-bool GL3BackendInitEditor(RenderingContext* context, GL3ProcResolver resolver);
+// Initializes the GUI shaders and streaming geometry for a UI-only surface.
+bool GL3BackendInitForGUI(RenderingContext* context);
 // Release resources and unregister the backend while its GL context is current.
 void GL3BackendShutdown(RenderingContext* context);
+
+#if defined(RUBY_CAVER) && RUBY_CAVER
+bool GL3BackendInitEditor(RenderingContext* context, GL3ProcResolver resolver);
 void GL3BackendSetEditorLighting(RenderingContext* context, Editor::ViewportLighting mode,
                                  float focusDistance = 1.f);
 bool GL3BackendEditorUsesStudioLighting(RenderingContext* context);

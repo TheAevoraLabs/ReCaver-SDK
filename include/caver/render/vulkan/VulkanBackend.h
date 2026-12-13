@@ -73,6 +73,8 @@ int VulkanProVanillaMSAASamples();
 // Safe to call more than once for the same context (second call is a
 // no-op true when already initialized).
 bool VulkanBackendInit(RenderingContext* context, void* nativeWindowHandle);
+// Creates a UI surface without scene HDR, shadows or scene MSAA.
+bool VulkanBackendInitForGUI(RenderingContext* context, void* nativeWindowHandle);
 
 // Render to a sampled image using a host-owned Vulkan device and queue.
 bool VulkanBackendInitHosted(RenderingContext* context, VkInstance instance,
@@ -448,6 +450,8 @@ bool VulkanQualityModeLocked();
 bool VulkanQualityModeNeedsRestart();
 // True when a new render session is needed to rebuild the render passes.
 bool VulkanCycleQualityMode();
+bool VulkanCycleQualityMode(bool allowProfileChange);
+bool VulkanSetQualityMode(VulkanQualityMode mode);
 
 VulkanShaderProfile VulkanGetShaderProfile();
 void VulkanSetShaderProfile(VulkanShaderProfile profile);

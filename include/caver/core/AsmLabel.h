@@ -16,6 +16,31 @@
 // would leave a declared-but-undefined function. Nor for the volatile
 // asm barrier in TransformControllerComponent.cpp, which is a real
 // compiler barrier, not a label.
+#if defined(__EMSCRIPTEN__) // Caver browser port
+#ifndef CAVER_ASMLABEL_H
+#define CAVER_ASMLABEL_H
+
+#if defined(_MSC_VER) || (defined(RUBY_CAVER) && RUBY_CAVER)
+#define CAVER_ASM_LABEL(x)
+#else
+#define CAVER_ASM_LABEL(x) __asm__(x)
+#endif
+
+// Only mismatch pairs verified against the current Wasm libc++ symbols.
+#if defined(__EMSCRIPTEN__)
+#define CAVER_WEB_ASM_LABEL(native_name, wasm_name) __asm__(wasm_name)
+#else
+#define CAVER_WEB_ASM_LABEL(native_name, wasm_name) CAVER_ASM_LABEL(native_name)
+#endif
+
+#ifdef __EMSCRIPTEN__
+#define CAVER_WASM_NATURAL_LABEL(native_name)
+#else
+#define CAVER_WASM_NATURAL_LABEL(native_name) CAVER_ASM_LABEL(native_name)
+#endif
+
+#endif
+#else // Caver browser port
 #ifndef CAVER_ASMLABEL_H
 #define CAVER_ASMLABEL_H
 
@@ -26,3 +51,4 @@
 #endif
 
 #endif
+#endif // Caver browser port

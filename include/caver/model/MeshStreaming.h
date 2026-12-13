@@ -50,6 +50,17 @@ public:
     bool Submit(const Owner& owner, float priority, std::size_t estimatedBytes, Decode decode) {
         if (!owner || !decode || !std::isfinite(priority))
             return false;
+#if defined(__EMSCRIPTEN__) // Caver browser port
+#if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+        if (owner->thread != std::this_thread::get_id())
+            return false;
+        // Keep decode deferred and budgeted. The owner pumps this closure on
+        // the main thread when browser pthreads are unavailable.
+        return SubmitOwner(owner, priority, [this, decode = std::move(decode)] {
+            auto publication = decode();
+            if (publication) publication();
+        }, estimatedBytes);
+#else
         {
             std::lock_guard<std::mutex> lock(workerMutex_);
             for (auto it = pending_.begin(); it != pending_.end();) {
@@ -65,6 +76,24 @@ public:
         }
         workAvailable_.notify_one();
         return true;
+#endif
+#else // Caver browser port
+        {
+            std::lock_guard<std::mutex> lock(workerMutex_);
+            for (auto it = pending_.begin(); it != pending_.end();) {
+                if (it->owner.expired())
+                    it = pending_.erase(it);
+                else
+                    ++it;
+            }
+            auto reservation = Reserve(estimatedBytes);
+            if (!reservation || stopping_ || workers_.empty())
+                return false;
+            pending_.push_back({priority, owner, std::move(decode), std::move(reservation)});
+        }
+        workAvailable_.notify_one();
+        return true;
+#endif // Caver browser port
     }
 
     // Existing mesh providers can stage GPU-bound work directly, without
@@ -164,6 +193,8 @@ private:
     };
 
     MeshStreaming() {
+#if defined(__EMSCRIPTEN__) // Caver browser port
+#if !defined(__EMSCRIPTEN__) || defined(__EMSCRIPTEN_PTHREADS__)
         workers_.reserve(2);
         for (int i = 0; i < 2; ++i) {
             try {
@@ -172,6 +203,17 @@ private:
                 break;
             }
         }
+#endif
+#else // Caver browser port
+        workers_.reserve(2);
+        for (int i = 0; i < 2; ++i) {
+            try {
+                workers_.emplace_back([this] { RunWorker(); });
+            } catch (const std::system_error&) {
+                break;
+            }
+        }
+#endif // Caver browser port
     }
 
     ~MeshStreaming() {
