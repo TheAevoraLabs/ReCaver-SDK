@@ -59,6 +59,11 @@ public:
     virtual bool HandleMessage(int message, void* data);
     virtual std::string className() const;
 
+    // Replay a room-authoritative cut on a replica. The authored object
+    // remains in the scene; no local item drop or progression is generated.
+    // effects=false is for a cut already present in a join/reconnect snapshot.
+    bool ApplyExternalCut(bool effects);
+
     ComponentOutlet<KeyframeAnimationComponent> m_wobbleAnimation; // +104
     ComponentOutlet<SoundEffectComponent> m_wobbleSound;          // +128
     ComponentOutlet<SoundEffectComponent> m_cutSound;             // +152

@@ -49,6 +49,8 @@ public:
     virtual std::string className() const;
 
     void Break();
+    void ApplyExternalBreak(bool playEffects);
+    void PlayBreakVisuals();
     void FlashModel(const Color& color, float duration);
 
     bool m_broken;                          // +104 (ctor false; checked in Break)
