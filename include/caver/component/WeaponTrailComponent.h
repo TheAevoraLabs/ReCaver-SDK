@@ -1,6 +1,7 @@
 #ifndef CAVER_WEAPONTRAILCOMPONENT_H
 #define CAVER_WEAPONTRAILCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../animation/WeaponTrail.h"
 #include "../core/FloatColor.h"
@@ -50,7 +51,7 @@ static_assert(sizeof(WeaponTrailComponent) == 0xC8, "sizeof WeaponTrailComponent
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(WeaponTrailComponent) == 0xC8, "sizeof WeaponTrailComponent must be 0xC8");
+static_assert(sizeof(WeaponTrailComponent) == CAVER_LAYOUT_VALUE(0xC8, 140), "sizeof WeaponTrailComponent must be 0xC8");
 #endif
 
 } // namespace Caver

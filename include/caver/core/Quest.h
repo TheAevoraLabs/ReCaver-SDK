@@ -22,6 +22,7 @@
 #ifndef CAVER_QUEST_H
 #define CAVER_QUEST_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 namespace Caver {
@@ -50,7 +51,7 @@ static_assert(sizeof(Quest) == 104, "Quest must stay 104 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(Quest) == 104, "Quest must stay 104 bytes");
+static_assert(sizeof(Quest) == CAVER_LAYOUT_VALUE(104, 56), "Quest must stay 104 bytes");
 #endif
 
 } // namespace Caver

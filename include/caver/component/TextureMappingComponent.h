@@ -1,6 +1,7 @@
 #ifndef CAVER_TEXTUREMAPPINGCOMPONENT_H
 #define CAVER_TEXTUREMAPPINGCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../core/Vector2.h"
 #include "../core/SizedString.h"
@@ -58,10 +59,10 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(TextureMappingComponent) == 152, "TextureMappingComponent size must be 152 bytes");
-static_assert(offsetof(TextureMappingComponent, m_texture) == 128, "m_texture offset must be 128");
-static_assert(offsetof(TextureMappingComponent, m_scale) == 136, "m_scale offset must be 136");
-static_assert(offsetof(TextureMappingComponent, m_offset) == 140, "m_offset offset must be 140");
+static_assert(sizeof(TextureMappingComponent) == CAVER_LAYOUT_VALUE(152, 88), "TextureMappingComponent size must be 152 bytes");
+static_assert(offsetof(TextureMappingComponent, m_texture) == CAVER_LAYOUT_VALUE(128, 68), "m_texture offset must be 128");
+static_assert(offsetof(TextureMappingComponent, m_scale) == CAVER_LAYOUT_VALUE(136, 72), "m_scale offset must be 136");
+static_assert(offsetof(TextureMappingComponent, m_offset) == CAVER_LAYOUT_VALUE(140, 76), "m_offset offset must be 140");
 #endif
 
 } // namespace Caver

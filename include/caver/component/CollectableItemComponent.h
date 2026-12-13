@@ -8,6 +8,7 @@
 #ifndef CAVER_COLLECTABLEITEMCOMPONENT_H
 #define CAVER_COLLECTABLEITEMCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -75,7 +76,7 @@ static_assert(sizeof(CollectableItemComponent) == 0xE0, "CollectableItemComponen
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(CollectableItemComponent) == 0xE0, "CollectableItemComponent sizeof must be 224 bytes");
+static_assert(sizeof(CollectableItemComponent) == CAVER_LAYOUT_VALUE(0xE0, 124), "CollectableItemComponent sizeof must be 224 bytes");
 #endif
 
 } // namespace Caver

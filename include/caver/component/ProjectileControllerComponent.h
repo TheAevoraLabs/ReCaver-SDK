@@ -1,6 +1,7 @@
 #ifndef CAVER_PROJECTILECONTROLLERCOMPONENT_H
 #define CAVER_PROJECTILECONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../physics/PhysicsObjectState.h"
 #include <boost/intrusive_ptr.hpp>
@@ -51,7 +52,7 @@ static_assert(sizeof(ProjectileControllerComponent) == 0x78,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ProjectileControllerComponent) == 0x78,
+static_assert(sizeof(ProjectileControllerComponent) == CAVER_LAYOUT_VALUE(0x78, 68),
               "ProjectileControllerComponent size must be 120 bytes");
 #endif
 

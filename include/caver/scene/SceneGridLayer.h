@@ -37,6 +37,7 @@
 #ifndef CAVER_SCENEGRIDLAYER_H
 #define CAVER_SCENEGRIDLAYER_H
 
+#include "caver/core/NativeLayout.h"
 #include <vector>
 
 #include "../core/Rectangle.h"
@@ -155,7 +156,7 @@ public:
     FontText m_text;                 // +104
 };
 
-static_assert(sizeof(SceneGridLayer) == 0x158, "sizeof must be 0x158");
+static_assert(sizeof(SceneGridLayer) == CAVER_LAYOUT_VALUE(0x158, 276), "sizeof must be 0x158");
 
 } // namespace Caver
 

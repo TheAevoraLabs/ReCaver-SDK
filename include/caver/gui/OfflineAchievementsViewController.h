@@ -54,6 +54,7 @@
 #ifndef CAVER_OFFLINEACHIEVEMENTSVIEWCONTROLLER_H
 #define CAVER_OFFLINEACHIEVEMENTSVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <boost/shared_ptr.hpp>
@@ -89,7 +90,7 @@ public:
     boost::shared_ptr<OfflineAchievementsView> m_offlineAchievementsView; // +88 name UNRECOVERED
 };
 
-static_assert(sizeof(OfflineAchievementsViewController) == 104,
+static_assert(sizeof(OfflineAchievementsViewController) == CAVER_LAYOUT_VALUE(104, 52),
               "OfflineAchievementsViewController layout: presenting "
               "sites' operator new(0x68)");
 

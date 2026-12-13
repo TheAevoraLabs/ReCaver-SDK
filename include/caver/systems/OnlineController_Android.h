@@ -29,6 +29,7 @@
 #ifndef CAVER_ONLINECONTROLLER_ANDROID_H
 #define CAVER_ONLINECONTROLLER_ANDROID_H
 
+#include "caver/core/NativeLayout.h"
 #include <list>
 #include <string>
 
@@ -99,7 +100,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(OnlineController_Android) == 0x38,
+static_assert(sizeof(OnlineController_Android) == CAVER_LAYOUT_VALUE(0x38, 32),
               "OnlineController_Android size must be 0x38");
 #endif
 

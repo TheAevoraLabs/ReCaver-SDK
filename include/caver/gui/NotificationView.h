@@ -45,6 +45,7 @@
 #ifndef CAVER_NOTIFICATIONVIEW_H
 #define CAVER_NOTIFICATIONVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 #include <string>
@@ -93,7 +94,7 @@ static_assert(sizeof(NotificationView) == 456,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(NotificationView) == 456,
+static_assert(sizeof(NotificationView) == CAVER_LAYOUT_I386(456, 368, 356),
               "NotificationView layout: operator new(0x1C8) at call sites");
 #endif
 

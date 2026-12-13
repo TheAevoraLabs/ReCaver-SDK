@@ -35,6 +35,7 @@
 #ifndef CAVER_ELEVATORCONTROLLERCOMPONENT_H
 #define CAVER_ELEVATORCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -122,7 +123,7 @@ static_assert(sizeof(ElevatorControllerComponent) == 0xC8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ElevatorControllerComponent) == 0xC8,
+static_assert(sizeof(ElevatorControllerComponent) == CAVER_LAYOUT_VALUE(0xC8, 140),
               "ElevatorControllerComponent sizeof must be 200 bytes");
 #endif
 

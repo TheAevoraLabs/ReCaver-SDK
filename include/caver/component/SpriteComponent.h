@@ -1,6 +1,7 @@
 #ifndef CAVER_SPRITECOMPONENT_H
 #define CAVER_SPRITECOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../core/Rectangle.h"
 #include "../core/SizedString.h"
@@ -66,10 +67,10 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(SpriteComponent) == 168, "SpriteComponent size must be 168 bytes");
-static_assert(offsetof(SpriteComponent, m_sprite) == 128, "m_sprite offset must be 128");
-static_assert(offsetof(SpriteComponent, m_localAABB) == 144, "m_localAABB offset must be 144");
-static_assert(offsetof(SpriteComponent, m_flag160) == 160, "m_flag160 offset must be 160");
+static_assert(sizeof(SpriteComponent) == CAVER_LAYOUT_VALUE(168, 100), "SpriteComponent size must be 168 bytes");
+static_assert(offsetof(SpriteComponent, m_sprite) == CAVER_LAYOUT_VALUE(128, 68), "m_sprite offset must be 128");
+static_assert(offsetof(SpriteComponent, m_localAABB) == CAVER_LAYOUT_VALUE(144, 76), "m_localAABB offset must be 144");
+static_assert(offsetof(SpriteComponent, m_flag160) == CAVER_LAYOUT_VALUE(160, 92), "m_flag160 offset must be 160");
 #endif
 
 } // namespace Caver

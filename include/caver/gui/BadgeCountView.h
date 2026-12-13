@@ -33,6 +33,7 @@
 #ifndef CAVER_BADGECOUNTVIEW_H
 #define CAVER_BADGECOUNTVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIView.h"
@@ -65,7 +66,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && !defined(CAVER_EXPT)
-static_assert(sizeof(BadgeCountView) == 288,
+static_assert(sizeof(BadgeCountView) == CAVER_LAYOUT_VALUE(288, 228),
               "BadgeCountView layout: operator new(0x120) in "
               "MainMenuView::MainMenuView, golden D2 teardown");
 #endif

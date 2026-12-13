@@ -1,6 +1,7 @@
 #ifndef CAVER_GENERICMONSTERCONTROLLERCOMPONENT_H
 #define CAVER_GENERICMONSTERCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "MonsterControllerComponent.h"
 #include "KeyframeAnimationComponent.h"
 #include "AttackComponent.h"
@@ -61,7 +62,7 @@ static_assert(sizeof(GenericMonsterControllerComponent) == 0x118,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GenericMonsterControllerComponent) == 0x118,
+static_assert(sizeof(GenericMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x118, 164),
               "GenericMonsterControllerComponent sizeof must be exactly 280 bytes");
 #endif
 

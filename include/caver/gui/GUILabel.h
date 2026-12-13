@@ -42,6 +42,7 @@
 #ifndef CAVER_GUILABEL_H
 #define CAVER_GUILABEL_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <string>
 
@@ -104,16 +105,16 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GUILabel) == 368, "GUILabel size must be 368 bytes");
-static_assert(offsetof(GUILabel, font) == 256, "font offset must be 256");
-static_assert(offsetof(GUILabel, text) == 272, "text offset must be 272");
-static_assert(offsetof(GUILabel, textColor) == 296, "textColor offset must be 296");
-static_assert(offsetof(GUILabel, gradient) == 304, "gradient offset must be 304");
-static_assert(offsetof(GUILabel, fontText) == 320, "fontText offset must be 320");
-static_assert(offsetof(GUILabel, horizontalTextAlignment) == 336, "horizontalTextAlignment offset must be 336");
-static_assert(offsetof(GUILabel, verticalTextAlignment) == 340, "verticalTextAlignment offset must be 340");
-static_assert(offsetof(GUILabel, field348) == 348, "field348 offset must be 348");
-static_assert(offsetof(GUILabel, field360) == 360, "field360 offset must be 360");
+static_assert(sizeof(GUILabel) == CAVER_LAYOUT_VALUE(368, 288), "GUILabel size must be 368 bytes");
+static_assert(offsetof(GUILabel, font) == CAVER_LAYOUT_VALUE(256, 212), "font offset must be 256");
+static_assert(offsetof(GUILabel, text) == CAVER_LAYOUT_VALUE(272, 220), "text offset must be 272");
+static_assert(offsetof(GUILabel, textColor) == CAVER_LAYOUT_VALUE(296, 232), "textColor offset must be 296");
+static_assert(offsetof(GUILabel, gradient) == CAVER_LAYOUT_VALUE(304, 240), "gradient offset must be 304");
+static_assert(offsetof(GUILabel, fontText) == CAVER_LAYOUT_VALUE(320, 248), "fontText offset must be 320");
+static_assert(offsetof(GUILabel, horizontalTextAlignment) == CAVER_LAYOUT_VALUE(336, 256), "horizontalTextAlignment offset must be 336");
+static_assert(offsetof(GUILabel, verticalTextAlignment) == CAVER_LAYOUT_VALUE(340, 260), "verticalTextAlignment offset must be 340");
+static_assert(offsetof(GUILabel, field348) == CAVER_LAYOUT_VALUE(348, 268), "field348 offset must be 348");
+static_assert(offsetof(GUILabel, field360) == CAVER_LAYOUT_VALUE(360, 280), "field360 offset must be 360");
 #endif
 
 } // namespace Caver

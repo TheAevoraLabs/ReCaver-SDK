@@ -1,6 +1,7 @@
 #ifndef CAVER_PARTICLECOMPONENT_H
 #define CAVER_PARTICLECOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../core/SizedString.h"
 #include "../render/Texture.h"
@@ -55,13 +56,13 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ParticleComponent) == 0x98,
+static_assert(sizeof(ParticleComponent) == CAVER_LAYOUT_VALUE(0x98, 88),
               "ParticleComponent size must be 152 bytes");
-static_assert(offsetof(ParticleComponent, m_texture) == 128, "m_texture offset must be 128");
-static_assert(offsetof(ParticleComponent, m_size) == 136, "m_size offset must be 136");
-static_assert(offsetof(ParticleComponent, m_width) == 140, "m_width offset must be 140");
-static_assert(offsetof(ParticleComponent, m_height) == 144, "m_height offset must be 144");
-static_assert(offsetof(ParticleComponent, m_field148) == 148, "m_field148 offset must be 148");
+static_assert(offsetof(ParticleComponent, m_texture) == CAVER_LAYOUT_VALUE(128, 68), "m_texture offset must be 128");
+static_assert(offsetof(ParticleComponent, m_size) == CAVER_LAYOUT_VALUE(136, 72), "m_size offset must be 136");
+static_assert(offsetof(ParticleComponent, m_width) == CAVER_LAYOUT_VALUE(140, 76), "m_width offset must be 140");
+static_assert(offsetof(ParticleComponent, m_height) == CAVER_LAYOUT_VALUE(144, 80), "m_height offset must be 144");
+static_assert(offsetof(ParticleComponent, m_field148) == CAVER_LAYOUT_VALUE(148, 84), "m_field148 offset must be 148");
 #endif
 
 } // namespace Caver

@@ -1,6 +1,7 @@
 #ifndef CAVER_MODELTRANSFORMCONTROLLERCOMPONENT_H
 #define CAVER_MODELTRANSFORMCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "ModelComponent.h"
@@ -53,7 +54,7 @@ static_assert(sizeof(ModelTransformControllerComponent) == 0xA8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ModelTransformControllerComponent) == 0xA8,
+static_assert(sizeof(ModelTransformControllerComponent) == CAVER_LAYOUT_VALUE(0xA8, 108),
               "ModelTransformControllerComponent size must be 168 bytes");
 #endif
 

@@ -21,6 +21,7 @@
 #ifndef CAVER_DRAGGABLEMENUITEM_H
 #define CAVER_DRAGGABLEMENUITEM_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "../core/Rectangle.h"
@@ -49,7 +50,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(DraggableMenuItem) == 0x190,
+static_assert(sizeof(DraggableMenuItem) == CAVER_LAYOUT_VALUE(0x190, 336),
               "DraggableMenuItem sizeof must be 400 bytes");
 #endif
 

@@ -1,6 +1,7 @@
 #ifndef CAVER_MAGICBOMBCOMPONENT_H
 #define CAVER_MAGICBOMBCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "SpellComponent.h"
 #include "ModelComponent.h"
 #include "../core/FloatColor.h"
@@ -57,7 +58,7 @@ static_assert(sizeof(MagicBombComponent) == 0xF8, "sizeof must be 248 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MagicBombComponent) == 0xF8, "sizeof must be 248 bytes");
+static_assert(sizeof(MagicBombComponent) == CAVER_LAYOUT_VALUE(0xF8, 160), "sizeof must be 248 bytes");
 #endif
 
 } // namespace Caver

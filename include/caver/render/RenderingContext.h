@@ -163,6 +163,7 @@ public:
 
     const Rectangle& Viewport() const { return m_viewport; }
     RenderingAPI API() const { return m_api; }
+    bool StencilShadowsEnabled() const { return static_cast<unsigned char>(m_unknown72) != 0; }
     float ViewScale() const { return m_unknown64; }
     void SetViewScale(float scale) { m_unknown64 = scale; }
     float Unknown68() const { return m_unknown68; }

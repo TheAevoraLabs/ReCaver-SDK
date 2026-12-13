@@ -82,6 +82,7 @@
 #ifndef CAVER_MAINMENUVIEWCONTROLLER_H
 #define CAVER_MAINMENUVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <boost/shared_ptr.hpp>
@@ -217,7 +218,7 @@ static_assert(sizeof(MainMenuViewController) == 328,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MainMenuViewController) == 328,
+static_assert(sizeof(MainMenuViewController) == CAVER_LAYOUT_VALUE(328, 188),
               "MainMenuViewController layout: ctor/dtor-proven, ends at +328");
 #endif
 

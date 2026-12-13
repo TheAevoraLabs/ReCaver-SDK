@@ -20,6 +20,7 @@
 #ifndef CAVER_SCENEGRID_H
 #define CAVER_SCENEGRID_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "../core/Rectangle.h"
@@ -93,7 +94,7 @@ private:
     FastVector<void*> m_objects;                            // +48
 };
 
-static_assert(sizeof(SceneGrid) == 0x40, "sizeof must be 0x40");
+static_assert(sizeof(SceneGrid) == CAVER_LAYOUT_VALUE(0x40, 52), "sizeof must be 0x40");
 
 } // namespace Caver
 

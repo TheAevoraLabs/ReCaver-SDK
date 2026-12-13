@@ -1,6 +1,7 @@
 #ifndef CAVER_SIMPLEGLOWCOMPONENT_H
 #define CAVER_SIMPLEGLOWCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "GlowComponent.h"
 #include "../core/Vector2.h"
 #include "../core/Vector3.h"
@@ -68,7 +69,7 @@ static_assert(sizeof(SimpleGlowComponent) == 0xD8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(SimpleGlowComponent) == 0xD8,
+static_assert(sizeof(SimpleGlowComponent) == CAVER_LAYOUT_VALUE(0xD8, 156),
               "SimpleGlowComponent size must be 216 bytes");
 #endif
 

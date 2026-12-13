@@ -14,6 +14,7 @@
 #ifndef CAVER_MESHMATERIAL_H
 #define CAVER_MESHMATERIAL_H
 
+#include "caver/core/NativeLayout.h"
 #include "../core/FloatColor.h"
 #include "../core/SizedString.h"
 #include "../render/Texture.h"
@@ -55,9 +56,9 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MeshMaterial) == 88, "sizeof(MeshMaterial) must be 88");
-static_assert(offsetof(MeshMaterial, m_texture) == 56, "m_texture offset must be 56");
-static_assert(offsetof(MeshMaterial, m_string64) == 64, "m_string64 offset must be 64");
+static_assert(sizeof(MeshMaterial) == CAVER_LAYOUT_VALUE(88, 68), "sizeof(MeshMaterial) must be 88");
+static_assert(offsetof(MeshMaterial, m_texture) == CAVER_LAYOUT_VALUE(56, 52), "m_texture offset must be 56");
+static_assert(offsetof(MeshMaterial, m_string64) == CAVER_LAYOUT_VALUE(64, 56), "m_string64 offset must be 64");
 #endif
 
 } // namespace Caver

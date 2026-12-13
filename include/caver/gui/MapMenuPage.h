@@ -55,6 +55,7 @@
 #ifndef CAVER_MAPMENUPAGE_H
 #define CAVER_MAPMENUPAGE_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <string>
 
@@ -133,7 +134,7 @@ static_assert(sizeof(MapMenuPage) == 544,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MapMenuPage) == 544,
+static_assert(sizeof(MapMenuPage) == CAVER_LAYOUT_VALUE(544, 416),
               "MapMenuPage layout: MenuViewPage (280) + delegate (8) + "
               "members to +537, padded to 544");
 #endif

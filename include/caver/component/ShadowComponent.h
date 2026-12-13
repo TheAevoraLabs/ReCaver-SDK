@@ -1,6 +1,7 @@
 #ifndef CAVER_SHADOWCOMPONENT_H
 #define CAVER_SHADOWCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../core/Rectangle.h"
 #include "../core/Vector2.h"
@@ -78,7 +79,7 @@ static_assert(sizeof(ShadowComponent) == 216, "ShadowComponent size must be 216 
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ShadowComponent) == 216, "ShadowComponent size must be 216 bytes");
+static_assert(sizeof(ShadowComponent) == CAVER_LAYOUT_VALUE(216, 160), "ShadowComponent size must be 216 bytes");
 #endif
 
 } // namespace Caver

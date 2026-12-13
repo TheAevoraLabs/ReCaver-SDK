@@ -1,6 +1,7 @@
 #ifndef CAVER_TEXTBUBBLECOMPONENT_H
 #define CAVER_TEXTBUBBLECOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "OverlayComponent.h"
 #include "../gui/GUITextBubble.h"
 #include <boost/shared_ptr.hpp>
@@ -63,7 +64,7 @@ static_assert(sizeof(TextBubbleComponent) == 128, "TextBubbleComponent size must
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(TextBubbleComponent) == 128, "TextBubbleComponent size must be 128 bytes");
+static_assert(sizeof(TextBubbleComponent) == CAVER_LAYOUT_VALUE(128, 72), "TextBubbleComponent size must be 128 bytes");
 #endif
 
 } // namespace Caver

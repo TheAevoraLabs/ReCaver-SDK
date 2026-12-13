@@ -1,6 +1,7 @@
 #ifndef CAVER_MAGICHOOKSHOTCOMPONENT_H
 #define CAVER_MAGICHOOKSHOTCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "SpellComponent.h"
 #include "ComponentOutlet.h"
 #include "DamageComponent.h"
@@ -77,7 +78,7 @@ static_assert(sizeof(MagicHookshotComponent) == 0x178,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MagicHookshotComponent) == 0x178,
+static_assert(sizeof(MagicHookshotComponent) == CAVER_LAYOUT_VALUE(0x178, 236),
               "MagicHookshotComponent sizeof must be 376 bytes");
 #endif
 

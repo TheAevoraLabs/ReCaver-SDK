@@ -7,7 +7,7 @@
 // binary are laid out; the rest is marked UNRECOVERED.
 #ifndef CAVER_GUIEVENTTYPES_H
 #define CAVER_GUIEVENTTYPES_H
-#if defined(__EMSCRIPTEN__) // Caver browser port
+#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32)
 
 #include "../core/Vector2.h"
 #endif // Caver browser port
@@ -33,7 +33,7 @@ enum GUIButtonType {
 // forwarding to the next responder).
 // UNRECOVERED: the fields at +0..+11 and any fields past +16.
 struct GUIMouseEvent {
-#if defined(__EMSCRIPTEN__) // Caver browser port
+#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32)
     double buttonsAsDouble;  // +0
     unsigned int timestamp; // +8
     union { unsigned int type; int field12; }; // +12
@@ -47,13 +47,13 @@ struct GUIMouseEvent {
 #endif // Caver browser port
 };
 
-#if !defined(__EMSCRIPTEN__) // Caver browser port
+#if !defined(__EMSCRIPTEN__) && !defined(CAVER_PORTABLE_ILP32)
 // Event struct: only consumed by HandleKeyboardEvent handlers, which
 // read no field of it in the base implementations.
 // UNRECOVERED: full layout.
 #endif // Caver browser port
 struct GUIKeyboardEvent {
-#if defined(__EMSCRIPTEN__) // Caver browser port
+#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32)
     double timestamp;       // +0
     unsigned int modifiers; // +8
     unsigned int type;      // +12

@@ -59,6 +59,7 @@
 #ifndef CAVER_LEVELUPVIEWCONTROLLER_H
 #define CAVER_LEVELUPVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIViewController.h"
@@ -120,7 +121,7 @@ public:
     boost::shared_ptr<CharacterView> m_characterView; // +104 name UNRECOVERED
 };
 
-static_assert(sizeof(LevelUpViewController) == 120,
+static_assert(sizeof(LevelUpViewController) == CAVER_LAYOUT_VALUE(120, 60),
               "LevelUpViewController layout: operator new(0x78) in "
               "GameViewController::Update, golden");
 

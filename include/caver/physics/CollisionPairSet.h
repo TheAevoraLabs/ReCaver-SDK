@@ -20,6 +20,7 @@
 #ifndef CAVER_COLLISIONPAIRSET_H
 #define CAVER_COLLISIONPAIRSET_H
 
+#include "caver/core/NativeLayout.h"
 #include <map>
 #include <utility>
 
@@ -73,7 +74,7 @@ private:
 // so this assert is libc++-only (the Windows and GCC builds are self-consistent
 // under their respective STLs and do not claim golden byte-layout parity).
 #if defined(_LIBCPP_VERSION)
-static_assert(sizeof(CollisionPairSet) == 24,
+static_assert(sizeof(CollisionPairSet) == CAVER_LAYOUT_VALUE(24, 12),
               "CollisionPairSet must stay 24 bytes (Scene +272 slot)");
 #endif
 

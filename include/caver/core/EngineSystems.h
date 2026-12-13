@@ -21,6 +21,23 @@
 #include "../../platform/FWKeyboard.h"
 #include "../../platform/FWMouse.h"
 
+#if defined(CAVER_PORTABLE_ILP32)
+// The shell needs the actual object layouts on native 32-bit targets.
+#include "../audio/AudioSystem.h"
+#include "../audio/MusicPlayer.h"
+#include "../audio/SoundLibrary.h"
+#include "../render/TextureLibrary.h"
+#include "../gui/FontLibrary.h"
+#include "../model/ModelLibrary.h"
+#include "../systems/AchievementsManager.h"
+#include "../systems/ProfileManager.h"
+
+namespace Caver {
+bool LoadProtobufMessageFromFile(google::protobuf::MessageLite* message, const std::string& path);
+bool SaveProtobufMessageToFile(const google::protobuf::MessageLite& message, const std::string& path);
+} // namespace Caver
+
+#else
 #if (defined(RUBY_CAVER) && RUBY_CAVER) || defined(CAVER_EXPT)
 #include "../render/TextureLibrary.h"
 #include "../gui/FontLibrary.h"
@@ -165,5 +182,7 @@ public:
 };
 
 } // namespace Caver
+
+#endif // CAVER_PORTABLE_ILP32
 
 #endif

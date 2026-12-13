@@ -1,6 +1,7 @@
 #ifndef CAVER_LEAPINGMONSTERCONTROLLERCOMPONENT_H
 #define CAVER_LEAPINGMONSTERCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <vector>
 #include <string>
 #include <limits>
@@ -60,7 +61,7 @@ static_assert(sizeof(LeapingMonsterControllerComponent) == 0x110,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(LeapingMonsterControllerComponent) == 0x110,
+static_assert(sizeof(LeapingMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x110, 160),
               "LeapingMonsterControllerComponent sizeof must be exactly 272 bytes");
 #endif
 

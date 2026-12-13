@@ -6,6 +6,7 @@
 #ifndef CAVER_PROGRAM_H
 #define CAVER_PROGRAM_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <boost/shared_ptr.hpp>
@@ -42,7 +43,7 @@ public:
 };
 
 #if !defined(_MSC_VER)
-static_assert(sizeof(Program) == 0x38, "sizeof(Program) must be 0x38 (56 bytes)");
+static_assert(sizeof(Program) == CAVER_LAYOUT_VALUE(0x38, 28), "sizeof(Program) must be 0x38 (56 bytes)");
 #endif
 
 } // namespace Caver

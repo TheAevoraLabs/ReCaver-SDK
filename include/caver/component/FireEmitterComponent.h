@@ -5,6 +5,7 @@
 #ifndef CAVER_FIREEMITTERCOMPONENT_H
 #define CAVER_FIREEMITTERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "LightComponent.h"
@@ -62,7 +63,7 @@ static_assert(sizeof(FireEmitterComponent) == 0xE8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(FireEmitterComponent) == 0xE8,
+static_assert(sizeof(FireEmitterComponent) == CAVER_LAYOUT_VALUE(0xE8, 160),
               "sizeof(FireEmitterComponent) must be 0xE8");
 #endif
 

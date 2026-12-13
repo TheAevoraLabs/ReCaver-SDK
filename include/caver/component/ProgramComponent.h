@@ -16,6 +16,7 @@
 #ifndef CAVER_PROGRAMCOMPONENT_H
 #define CAVER_PROGRAMCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -110,7 +111,7 @@ static_assert(sizeof(ProgramComponent) == 200,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ProgramComponent) == 200,
+static_assert(sizeof(ProgramComponent) == CAVER_LAYOUT_VALUE(200, 116),
               "ProgramComponent size must be 0xC8 as allocated in Create/Clone");
 #endif
 

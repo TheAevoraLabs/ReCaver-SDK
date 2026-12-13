@@ -371,6 +371,9 @@ class Component : public ::google::protobuf::MessageLite {
   inline ::std::string* mutable_label();
   
   GOOGLE_PROTOBUF_EXTENSION_ACCESSORS(Component)
+  // ReCaver: extension bridge for legacy numeric extension IDs.
+  const ::google::protobuf::internal::ExtensionSet& EngineExtensions() const { return _extensions_; }
+  ::google::protobuf::internal::ExtensionSet& EngineExtensions() { return _extensions_; }
   // @@protoc_insertion_point(class_scope:Caver.Proto.Component)
  private:
   ::google::protobuf::internal::ExtensionSet _extensions_;

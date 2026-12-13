@@ -1,6 +1,7 @@
 #ifndef CAVER_BLENDANIMATIONCOMPONENT_H
 #define CAVER_BLENDANIMATIONCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
 
@@ -58,7 +59,7 @@ static_assert(sizeof(BlendAnimationComponent) == 0x98, "BlendAnimationComponent 
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(BlendAnimationComponent) == 0x98, "BlendAnimationComponent sizeof must be 152 bytes");
+static_assert(sizeof(BlendAnimationComponent) == CAVER_LAYOUT_VALUE(0x98, 92), "BlendAnimationComponent sizeof must be 152 bytes");
 #endif
 
 } // namespace Caver

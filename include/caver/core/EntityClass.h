@@ -1,6 +1,7 @@
 #ifndef CAVER_ENTITYCLASS_H
 #define CAVER_ENTITYCLASS_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 namespace Caver {
@@ -29,7 +30,7 @@ static_assert(sizeof(EntityClass) == 0x40, "EntityClass sizeof must be 0x40");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(EntityClass) == 0x40, "EntityClass sizeof must be 0x40");
+static_assert(sizeof(EntityClass) == CAVER_LAYOUT_VALUE(0x40, 40), "EntityClass sizeof must be 0x40");
 #endif
 
 } // namespace Caver

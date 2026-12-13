@@ -32,6 +32,7 @@
 #ifndef CAVER_MAPNODE_H
 #define CAVER_MAPNODE_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -118,8 +119,8 @@ static_assert(sizeof(MapNode) == 0xA8, "MapNode sizeof must be 168 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MapNode::Portal) == 40, "MapNode::Portal sizeof must be 40 bytes");
-static_assert(sizeof(MapNode) == 0xA8, "MapNode sizeof must be 168 bytes");
+static_assert(sizeof(MapNode::Portal) == CAVER_LAYOUT_VALUE(40, 28), "MapNode::Portal sizeof must be 40 bytes");
+static_assert(sizeof(MapNode) == CAVER_LAYOUT_I386(0xA8, 120, 112), "MapNode sizeof must be 168 bytes");
 #endif
 
 } // namespace Caver

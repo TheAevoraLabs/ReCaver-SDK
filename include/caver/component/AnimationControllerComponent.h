@@ -8,6 +8,7 @@
 #ifndef CAVER_ANIMATIONCONTROLLERCOMPONENT_H
 #define CAVER_ANIMATIONCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
@@ -75,7 +76,7 @@ static_assert(sizeof(AnimationControllerComponent) == 0xB0, "AnimationController
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(AnimationControllerComponent) == 0xB0, "AnimationControllerComponent sizeof must be 176 bytes");
+static_assert(sizeof(AnimationControllerComponent) == CAVER_LAYOUT_VALUE(0xB0, 92), "AnimationControllerComponent sizeof must be 176 bytes");
 #endif
 
 } // namespace Caver

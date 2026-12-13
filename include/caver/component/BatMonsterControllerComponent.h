@@ -5,6 +5,7 @@
 #ifndef CAVER_BATMONSTERCONTROLLERCOMPONENT_H
 #define CAVER_BATMONSTERCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "MonsterControllerComponent.h"
 #include "KeyframeAnimationComponent.h"
 #include "SoundEffectComponent.h"
@@ -51,7 +52,7 @@ static_assert(sizeof(BatMonsterControllerComponent) == 0x100, "BatMonsterControl
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(BatMonsterControllerComponent) == 0x100, "BatMonsterControllerComponent must be exactly 256 bytes");
+static_assert(sizeof(BatMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x100, 148), "BatMonsterControllerComponent must be exactly 256 bytes");
 #endif
 
 } // namespace Caver

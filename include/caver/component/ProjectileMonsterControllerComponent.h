@@ -19,6 +19,7 @@
 #ifndef CAVER_PROJECTILEMONSTERCONTROLLERCOMPONENT_H
 #define CAVER_PROJECTILEMONSTERCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -67,7 +68,7 @@ static_assert(sizeof(ProjectileMonsterControllerComponent) == 0xC8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ProjectileMonsterControllerComponent) == 0xC8,
+static_assert(sizeof(ProjectileMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0xC8, 116),
               "ProjectileMonsterControllerComponent sizeof must be exactly 200 bytes (0xC8)");
 #endif
 

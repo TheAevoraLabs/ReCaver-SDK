@@ -35,6 +35,7 @@
 #ifndef CAVER_PROFILEMANAGERLOADINGVIEW_H
 #define CAVER_PROFILEMANAGERLOADINGVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIView.h"
@@ -67,7 +68,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ProfileManagerLoadingView) == 304,
+static_assert(sizeof(ProfileManagerLoadingView) == CAVER_LAYOUT_VALUE(304, 240),
               "ProfileManagerLoadingView layout: LoadView new(0x130)");
 #endif
 

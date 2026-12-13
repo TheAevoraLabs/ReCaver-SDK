@@ -15,6 +15,7 @@
 #ifndef CAVER_FONTLIBRARY_H
 #define CAVER_FONTLIBRARY_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <map>
@@ -59,7 +60,7 @@ public:
 };
 
 #if defined(CAVER_EXPT) || !defined(_MSC_VER)
-static_assert(offsetof(FontLibrary, m_field24) == 24, "m_field24 must be at offset 24");
+static_assert(offsetof(FontLibrary, m_field24) == CAVER_LAYOUT_VALUE(24, 12), "m_field24 must be at offset 24");
 #endif
 
 } // namespace Caver

@@ -8,6 +8,7 @@
 #ifndef CAVER_CHARCONTROLLERCOMPONENT_H
 #define CAVER_CHARCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "AnimationComponent.h"
@@ -218,7 +219,7 @@ static_assert(sizeof(CharControllerComponent) == 0x300, "CharControllerComponent
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(CharControllerComponent) == 0x300, "CharControllerComponent sizeof must be 0x300");
+static_assert(sizeof(CharControllerComponent) == CAVER_LAYOUT_VALUE(0x300, 492), "CharControllerComponent sizeof must be 0x300");
 #endif
 
 } // namespace Caver

@@ -34,6 +34,7 @@
 #ifndef CAVER_MESH_H
 #define CAVER_MESH_H
 
+#include "caver/core/NativeLayout.h"
 #include "MeshData.h"
 #include "MeshMaterial.h"
 #include <boost/scoped_array.hpp>
@@ -132,6 +133,8 @@ public:
     Mesh();
     ~Mesh();
 
+    int NumVertices() const { return m_numVertices; }
+    const MeshMaterial& Material() const { return m_material; }
     void AllocVertexBuffer(int size);
     void AllocIndexBuffer(int size);
     void AllocateBuffers(int numIndices);
@@ -216,15 +219,15 @@ private:
 #ifdef CAVER_ORIGINAL
         static_assert(sizeof(Mesh) == 368, "sizeof(Mesh) must be 368");
 #else
-        static_assert(offsetof(Mesh, m_gltfMaterial) == 368, "glTF metadata must follow the legacy layout");
-        static_assert(sizeof(Mesh) == 384, "sizeof(Mesh) must be 384");
+        static_assert(offsetof(Mesh, m_gltfMaterial) == CAVER_LAYOUT_VALUE(368, 276), "glTF metadata must follow the legacy layout");
+        static_assert(sizeof(Mesh) == CAVER_LAYOUT_VALUE(384, 284), "sizeof(Mesh) must be 384");
 #endif
-        static_assert(offsetof(Mesh, m_material) == 160, "m_material offset must be 160");
-        static_assert(offsetof(Mesh, m_field248) == 248, "m_field248 offset must be 248");
-        static_assert(offsetof(Mesh, m_field264) == 264, "m_field264 offset must be 264");
-        static_assert(offsetof(Mesh, m_numDataArray) == 336, "m_numDataArray offset must be 336");
-        static_assert(offsetof(Mesh, m_field340) == 340, "m_field340 offset must be 340");
-        static_assert(offsetof(Mesh, m_staticGLBCollision) == 364,
+        static_assert(offsetof(Mesh, m_material) == CAVER_LAYOUT_VALUE(160, 132), "m_material offset must be 160");
+        static_assert(offsetof(Mesh, m_field248) == CAVER_LAYOUT_VALUE(248, 200), "m_field248 offset must be 248");
+        static_assert(offsetof(Mesh, m_field264) == CAVER_LAYOUT_VALUE(264, 208), "m_field264 offset must be 264");
+        static_assert(offsetof(Mesh, m_numDataArray) == CAVER_LAYOUT_VALUE(336, 244), "m_numDataArray offset must be 336");
+        static_assert(offsetof(Mesh, m_field340) == CAVER_LAYOUT_VALUE(340, 248), "m_field340 offset must be 340");
+        static_assert(offsetof(Mesh, m_staticGLBCollision) == CAVER_LAYOUT_VALUE(364, 272),
                       "m_staticGLBCollision offset must be 364");
     }
 #endif

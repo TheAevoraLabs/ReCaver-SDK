@@ -38,6 +38,7 @@
 #ifndef CAVER_PROTO_PLAYERPROFILE_STUB_H
 #define CAVER_PROTO_PLAYERPROFILE_STUB_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <google/protobuf/message_lite.h>
@@ -252,13 +253,13 @@ public:
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 #endif
-static_assert(__builtin_offsetof(PlayerProfile, cheat_enabled_) == 152,
+static_assert(__builtin_offsetof(PlayerProfile, cheat_enabled_) == CAVER_LAYOUT_VALUE(152, 112),
               "cheat_enabled_ must sit at message +152");
-static_assert(__builtin_offsetof(PlayerProfile, identifier_) == 160,
+static_assert(__builtin_offsetof(PlayerProfile, identifier_) == CAVER_LAYOUT_VALUE(160, 120),
               "identifier_ must sit at message +160");
-static_assert(__builtin_offsetof(PlayerProfile, _has_bits_) == 168,
+static_assert(__builtin_offsetof(PlayerProfile, _has_bits_) == CAVER_LAYOUT_VALUE(168, 124),
               "_has_bits_ must sit at message +168");
-static_assert(sizeof(PlayerProfile) == 176,
+static_assert(sizeof(PlayerProfile) == CAVER_LAYOUT_I386(176, 136, 132),
               "Proto::PlayerProfile must stay 176 bytes");
 #if defined(__clang__)
 #pragma clang diagnostic pop

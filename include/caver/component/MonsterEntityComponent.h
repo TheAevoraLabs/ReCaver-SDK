@@ -31,6 +31,7 @@
 #ifndef CAVER_MONSTERENTITYCOMPONENT_H
 #define CAVER_MONSTERENTITYCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -102,7 +103,7 @@ static_assert(sizeof(MonsterEntityComponent) == 0x1B8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MonsterEntityComponent) == 0x1B8,
+static_assert(sizeof(MonsterEntityComponent) == CAVER_LAYOUT_VALUE(0x1B8, 312),
               "MonsterEntityComponent sizeof must be 440 bytes");
 #endif
 

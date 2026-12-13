@@ -21,6 +21,7 @@
 #ifndef CAVER_ACHIEVEMENT_H
 #define CAVER_ACHIEVEMENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 namespace Caver {
@@ -49,7 +50,7 @@ static_assert(sizeof(Achievement) == 0x70, "Achievement size must be 0x70");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(Achievement) == 0x70, "Achievement size must be 0x70");
+static_assert(sizeof(Achievement) == CAVER_LAYOUT_VALUE(0x70, 56), "Achievement size must be 0x70");
 #endif
 
 } // namespace Caver

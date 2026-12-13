@@ -1,6 +1,7 @@
 #ifndef CAVER_PARTICLEOBJECTCOMPONENT_H
 #define CAVER_PARTICLEOBJECTCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "ParticleEmitterComponent.h"
@@ -48,7 +49,7 @@ static_assert(sizeof(ParticleObjectComponent) == 0x118,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ParticleObjectComponent) == 0x118,
+static_assert(sizeof(ParticleObjectComponent) == CAVER_LAYOUT_VALUE(0x118, 212),
               "ParticleObjectComponent size must be 280 bytes");
 #endif
 

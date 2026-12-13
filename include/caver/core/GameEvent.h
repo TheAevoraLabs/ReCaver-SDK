@@ -1,6 +1,7 @@
 #ifndef CAVER_GAMEEVENT_H
 #define CAVER_GAMEEVENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <map>
 #include <string>
 #include <boost/shared_ptr.hpp>
@@ -35,7 +36,7 @@ static_assert(sizeof(GameEvent) == 0x38, "GameEvent size must be 0x38");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GameEvent) == 0x38, "GameEvent size must be 0x38");
+static_assert(sizeof(GameEvent) == CAVER_LAYOUT_VALUE(0x38, 32), "GameEvent size must be 0x38");
 #endif
 
 } // namespace Caver

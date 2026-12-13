@@ -1,6 +1,7 @@
 #ifndef CAVER_VERTEXARRAYOBJECT_H
 #define CAVER_VERTEXARRAYOBJECT_H
 
+#include "caver/core/NativeLayout.h"
 #include "RenderingContext.h"
 #include "../model/MeshData.h"
 
@@ -60,7 +61,7 @@ public:
     unsigned int m_vao[2];           // +64
 };
 
-static_assert(sizeof(VertexArrayObject) == 72, "VertexArrayObject size must be 72");
+static_assert(sizeof(VertexArrayObject) == CAVER_LAYOUT_VALUE(72, 60), "VertexArrayObject size must be 72");
 
 } // namespace Caver
 

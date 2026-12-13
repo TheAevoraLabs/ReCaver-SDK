@@ -26,6 +26,7 @@
 #ifndef CAVER_GUIROUNDEDRECT_H
 #define CAVER_GUIROUNDEDRECT_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/intrusive_ptr.hpp>
 #include <string>
 
@@ -61,7 +62,7 @@ public:
     Sprite sprite;                          // +80
 };
 
-static_assert(sizeof(GUIRoundedRect) == 168, "GUIRoundedRect must be 168 bytes");
+static_assert(sizeof(GUIRoundedRect) == CAVER_LAYOUT_VALUE(168, 140), "GUIRoundedRect must be 168 bytes");
 
 } // namespace Caver
 

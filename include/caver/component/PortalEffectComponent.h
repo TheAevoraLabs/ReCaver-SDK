@@ -1,6 +1,7 @@
 #ifndef CAVER_PORTALEFFECTCOMPONENT_H
 #define CAVER_PORTALEFFECTCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "GlowComponent.h"
 #include "GroundPolygonComponent.h"
 #include "ComponentOutlet.h"
@@ -81,7 +82,7 @@ static_assert(sizeof(PortalEffectComponent) == 0xF8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(PortalEffectComponent) == 0xF8,
+static_assert(sizeof(PortalEffectComponent) == CAVER_LAYOUT_VALUE(0xF8, 164),
               "PortalEffectComponent size must be 248 bytes");
 #endif
 

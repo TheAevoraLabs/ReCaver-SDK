@@ -1,6 +1,7 @@
 #ifndef CAVER_FIREBREATHCOMPONENT_H
 #define CAVER_FIREBREATHCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "../scene/SceneObject.h"
 #include "ParticleEmitterComponent.h"
 #include "SoundEffectComponent.h"
@@ -56,7 +57,7 @@ static_assert(sizeof(FireBreathComponent) == 0x110, "sizeof must be 272 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(FireBreathComponent) == 0x110, "sizeof must be 272 bytes");
+static_assert(sizeof(FireBreathComponent) == CAVER_LAYOUT_VALUE(0x110, 168), "sizeof must be 272 bytes");
 #endif
 
 } // namespace Caver

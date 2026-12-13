@@ -1,6 +1,7 @@
 #ifndef CAVER_OVERLAYBUTTON_H
 #define CAVER_OVERLAYBUTTON_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/shared_ptr.hpp>
 
@@ -62,7 +63,7 @@ static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch");
+static_assert(sizeof(OverlayMenuButton) == CAVER_LAYOUT_I386(568, 440, 432), "OverlayMenuButton size mismatch");
 #endif
 
 } // namespace Caver

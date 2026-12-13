@@ -1,6 +1,7 @@
 #ifndef CAVER_ENTITYACTIONCOMPONENT_H
 #define CAVER_ENTITYACTIONCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../scripting/Program.h"
 #include <boost/shared_ptr.hpp>
@@ -52,7 +53,7 @@ static_assert(sizeof(EntityActionComponent) == 0xB8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(EntityActionComponent) == 0xB8,
+static_assert(sizeof(EntityActionComponent) == CAVER_LAYOUT_VALUE(0xB8, 96),
               "EntityActionComponent size must be 184 bytes");
 #endif
 

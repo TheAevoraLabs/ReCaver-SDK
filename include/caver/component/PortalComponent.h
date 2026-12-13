@@ -15,6 +15,7 @@
 #ifndef CAVER_PORTALCOMPONENT_H
 #define CAVER_PORTALCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/intrusive_ptr.hpp>
 
@@ -84,11 +85,11 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(PortalComponent) == 192, "PortalComponent size must be 192 bytes");
-static_assert(offsetof(PortalComponent, m_destinationSceneName) == 128, "m_destinationSceneName offset must be 128");
-static_assert(offsetof(PortalComponent, m_spawnPointName) == 152, "m_spawnPointName offset must be 152");
-static_assert(offsetof(PortalComponent, m_tapToEnter) == 176, "m_tapToEnter offset must be 176");
-static_assert(offsetof(PortalComponent, m_portalEffectObject) == 184, "m_portalEffectObject offset must be 184");
+static_assert(sizeof(PortalComponent) == CAVER_LAYOUT_VALUE(192, 104), "PortalComponent size must be 192 bytes");
+static_assert(offsetof(PortalComponent, m_destinationSceneName) == CAVER_LAYOUT_VALUE(128, 68), "m_destinationSceneName offset must be 128");
+static_assert(offsetof(PortalComponent, m_spawnPointName) == CAVER_LAYOUT_VALUE(152, 80), "m_spawnPointName offset must be 152");
+static_assert(offsetof(PortalComponent, m_tapToEnter) == CAVER_LAYOUT_VALUE(176, 92), "m_tapToEnter offset must be 176");
+static_assert(offsetof(PortalComponent, m_portalEffectObject) == CAVER_LAYOUT_VALUE(184, 100), "m_portalEffectObject offset must be 184");
 #endif
 
 } // namespace Caver

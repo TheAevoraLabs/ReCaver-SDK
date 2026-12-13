@@ -105,6 +105,7 @@
 #ifndef CAVER_GAMEVIEWCONTROLLER_H
 #define CAVER_GAMEVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
@@ -259,7 +260,10 @@ public:
     bool AddItemToCharacter(const boost::shared_ptr<Item>& item);
     bool AddSkillToCharacter(const boost::shared_ptr<Skill>& skill);
 
-    void* m_unrecovered128 = 0;                                   // +128
+    struct alignas(void*) PendingPlayerTransition {
+        int state = 0;       // Legacy GameViewController + 0x80.
+        float timer = 0.0f;  // Legacy GameViewController + 0x84.
+    } m_playerTransition;
     boost::shared_ptr<PlayerProfile> m_profile;                   // +136
     boost::shared_ptr<void> m_unrecovered152;                     // +152
     boost::shared_ptr<GameState> m_gameState;                     // +168
@@ -287,7 +291,7 @@ static_assert(sizeof(GameViewController) == 352,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GameViewController) == 352,
+static_assert(sizeof(GameViewController) == CAVER_LAYOUT_VALUE(352, 180),
               "GameViewController layout: last member ends at +352 (ctor/dtor-proven)");
 #endif
 

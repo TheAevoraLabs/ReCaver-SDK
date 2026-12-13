@@ -33,6 +33,7 @@
 #ifndef CAVER_INVENTORYITEMPANEL_H
 #define CAVER_INVENTORYITEMPANEL_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/intrusive_ptr.hpp>
 
@@ -150,7 +151,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(InventoryItemPanel) == 384,
+static_assert(sizeof(InventoryItemPanel) == CAVER_LAYOUT_VALUE(384, 276),
               "InventoryItemPanel sizeof must be 384 bytes");
 #endif
 
@@ -191,7 +192,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(InventoryTrinketSlot) == 0x170,
+static_assert(sizeof(InventoryTrinketSlot) == CAVER_LAYOUT_I386(0x170, 280, 276),
               "InventoryTrinketSlot sizeof must be 368 bytes");
 #endif
 

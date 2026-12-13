@@ -45,6 +45,7 @@
 #ifndef CAVER_DRAGGABLEOVERLAYITEM_H
 #define CAVER_DRAGGABLEOVERLAYITEM_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include "../core/Color.h"
@@ -115,7 +116,7 @@ static_assert(sizeof(DraggableOverlayItem) == 656,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(DraggableOverlayItem) == 656,
+static_assert(sizeof(DraggableOverlayItem) == CAVER_LAYOUT_I386(656, 544, 540),
               "DraggableOverlayItem must be 656 bytes (0x290)");
 #endif
 

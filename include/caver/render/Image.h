@@ -23,6 +23,7 @@
 #ifndef CAVER_IMAGE_H
 #define CAVER_IMAGE_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include "../core/FloatColor.h"
@@ -101,7 +102,7 @@ public:
     void* m_data;              // +24
 };
 
-static_assert(sizeof(Image) == 0x20, "sizeof must be 0x20");
+static_assert(sizeof(Image) == CAVER_LAYOUT_VALUE(0x20, 28), "sizeof must be 0x20");
 
 } // namespace Caver
 

@@ -1,6 +1,7 @@
 #ifndef CAVER_EXPERIENCEBAR_H
 #define CAVER_EXPERIENCEBAR_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/shared_ptr.hpp>
 
@@ -53,7 +54,7 @@ public:
 };
 
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ExperienceBar) == 1056, "ExperienceBar layout mismatch");
+static_assert(sizeof(ExperienceBar) == CAVER_LAYOUT_VALUE(1056, 832), "ExperienceBar layout mismatch");
 #endif
 
 } // namespace Caver

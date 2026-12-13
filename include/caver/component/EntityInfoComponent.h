@@ -3,6 +3,7 @@
 #ifndef CAVER_ENTITYINFOCOMPONENT_H
 #define CAVER_ENTITYINFOCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -76,7 +77,7 @@ static_assert(sizeof(EntityInfoComponent) == 0xA0,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(EntityInfoComponent) == 0xA0,
+static_assert(sizeof(EntityInfoComponent) == CAVER_LAYOUT_VALUE(0xA0, 92),
               "EntityInfoComponent sizeof must be 160 bytes");
 #endif
 

@@ -1,6 +1,7 @@
 #ifndef CAVER_GROUNDPOLYGONCOMPONENT_H
 #define CAVER_GROUNDPOLYGONCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../physics/CollisionShape.h"
 #include "../scripting/Program.h"
@@ -60,7 +61,7 @@ static_assert(sizeof(GroundPolygonComponent) == 0xF0,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GroundPolygonComponent) == 0xF0,
+static_assert(sizeof(GroundPolygonComponent) == CAVER_LAYOUT_VALUE(0xF0, 144),
               "GroundPolygonComponent size must be 240 bytes");
 #endif
 

@@ -74,6 +74,7 @@
 #ifndef CAVER_MAINMENUVIEW_H
 #define CAVER_MAINMENUVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 #include <string>
@@ -179,7 +180,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MainMenuView) == 680,
+static_assert(sizeof(MainMenuView) == CAVER_LAYOUT_VALUE(680, 436),
               "MainMenuView layout: D2/operator-new proven, ends at +680");
 #endif
 

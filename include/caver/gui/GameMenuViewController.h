@@ -101,6 +101,7 @@
 #ifndef CAVER_GAMEMENUVIEWCONTROLLER_H
 #define CAVER_GAMEMENUVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/shared_ptr.hpp>
 
@@ -192,7 +193,7 @@ public:
     char _pad200[8];                                          // +200 UNRECOVERED
 };
 
-static_assert(sizeof(GameMenuViewController) == 208,
+static_assert(sizeof(GameMenuViewController) == CAVER_LAYOUT_VALUE(208, 108),
               "GameMenuViewController layout: ShowMenu operator new(0xD0)");
 
 } // namespace Caver

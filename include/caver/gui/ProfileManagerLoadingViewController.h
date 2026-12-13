@@ -55,6 +55,7 @@
 #ifndef CAVER_PROFILEMANAGERLOADINGVIEWCONTROLLER_H
 #define CAVER_PROFILEMANAGERLOADINGVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIViewController.h"
@@ -82,7 +83,7 @@ public:
         m_loadingView;      // +80 (name UNRECOVERED)
 };
 
-static_assert(sizeof(ProfileManagerLoadingViewController) == 96,
+static_assert(sizeof(ProfileManagerLoadingViewController) == CAVER_LAYOUT_VALUE(96, 52),
               "ProfileManagerLoadingViewController layout: ctor/dtor-proven, ends at +96");
 
 } // namespace Caver

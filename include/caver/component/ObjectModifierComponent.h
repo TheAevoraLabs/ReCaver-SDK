@@ -1,6 +1,7 @@
 #ifndef CAVER_OBJECTMODIFIERCOMPONENT_H
 #define CAVER_OBJECTMODIFIERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ModelComponent.h"
 #include <boost/intrusive_ptr.hpp>
@@ -55,7 +56,7 @@ static_assert(sizeof(ObjectModifierComponent) == 0x80,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ObjectModifierComponent) == 0x80,
+static_assert(sizeof(ObjectModifierComponent) == CAVER_LAYOUT_VALUE(0x80, 76),
               "ObjectModifierComponent size must be 128 bytes");
 #endif
 

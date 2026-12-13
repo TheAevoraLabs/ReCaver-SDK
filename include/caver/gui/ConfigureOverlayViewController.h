@@ -65,6 +65,7 @@
 #ifndef CAVER_CONFIGUREOVERLAYVIEWCONTROLLER_H
 #define CAVER_CONFIGUREOVERLAYVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "ConfigureOverlayView.h" // IConfigureOverlayViewDelegate
@@ -94,7 +95,7 @@ public:
     boost::shared_ptr<ConfigureOverlayView> m_configureView;  // +96  name UNRECOVERED
 };
 
-static_assert(sizeof(ConfigureOverlayViewController) == 112,
+static_assert(sizeof(ConfigureOverlayViewController) == CAVER_LAYOUT_VALUE(112, 56),
               "ConfigureOverlayViewController layout: presenting "
               "site's operator new(0x70)");
 

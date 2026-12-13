@@ -73,6 +73,7 @@
 #ifndef CAVER_ATTRIBUTEPOINTSVIEW_H
 #define CAVER_ATTRIBUTEPOINTSVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <boost/intrusive_ptr.hpp>
@@ -153,7 +154,7 @@ static_assert(sizeof(AttributePointsView) == 1480,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(AttributePointsView) == 1480,
+static_assert(sizeof(AttributePointsView) == CAVER_LAYOUT_VALUE(1480, 1100),
               "AttributePointsView layout: operator new(0x5C8) in "
               "CharacterView::InitWithGameState, golden");
 #endif

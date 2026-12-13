@@ -39,6 +39,7 @@
 #ifndef CAVER_GAMESCENECONTROLLER_H
 #define CAVER_GAMESCENECONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/intrusive_ptr.hpp>
 #include <string>
@@ -179,7 +180,7 @@ public:
     int m_field388;                                  // +388
 };
 
-static_assert(sizeof(GameSceneController) == 392, "GameSceneController layout");
+static_assert(sizeof(GameSceneController) == CAVER_LAYOUT_VALUE(392, 276), "GameSceneController layout");
 
 } // namespace Caver
 

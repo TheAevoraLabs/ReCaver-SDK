@@ -28,6 +28,7 @@
 #ifndef CAVER_TARGETFRAME_H
 #define CAVER_TARGETFRAME_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 
 #include <boost/shared_ptr.hpp>
@@ -78,7 +79,7 @@ static_assert(sizeof(TargetFrame) == 816, "TargetFrame size mismatch");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(TargetFrame) == 816, "TargetFrame size mismatch");
+static_assert(sizeof(TargetFrame) == CAVER_LAYOUT_VALUE(816, 636), "TargetFrame size mismatch");
 #endif
 
 } // namespace Caver

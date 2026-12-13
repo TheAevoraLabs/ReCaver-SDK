@@ -36,6 +36,7 @@
 #ifndef CAVER_NEWMENUVIEW_H
 #define CAVER_NEWMENUVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <vector>
 
@@ -82,7 +83,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(NewMenuView) == 288,
+static_assert(sizeof(NewMenuView) == CAVER_LAYOUT_VALUE(288, 228),
               "NewMenuView layout: ctor/dtor store maps, golden");
 #endif
 

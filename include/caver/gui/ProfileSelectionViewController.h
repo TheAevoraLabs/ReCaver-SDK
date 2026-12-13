@@ -58,6 +58,7 @@
 #ifndef CAVER_PROFILESELECTIONVIEWCONTROLLER_H
 #define CAVER_PROFILESELECTIONVIEWCONTROLLER_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 // The GUIViewController base declaration is the real one in
@@ -114,7 +115,7 @@ public:
         m_profileSelectionView;                           // +88 (name UNRECOVERED)
 };
 
-static_assert(sizeof(ProfileSelectionViewController) == 104,
+static_assert(sizeof(ProfileSelectionViewController) == CAVER_LAYOUT_VALUE(104, 52),
               "ProfileSelectionViewController layout: ctor/dtor-proven, ends at +104");
 
 } // namespace Caver

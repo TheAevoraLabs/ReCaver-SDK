@@ -72,6 +72,7 @@ public:
     bool CreateDevice();
     bool Setup();
 
+    MusicPlayer* GetMusicPlayer() const { return m_musicPlayer.get(); }
     void SetMusicEnabled(bool enabled);
     void SetSoundEnabled(bool enabled);
     void SetMusicVolume(float volume);

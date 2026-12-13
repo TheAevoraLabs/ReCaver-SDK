@@ -18,6 +18,7 @@
 #ifndef CAVER_POINTLIGHTGROUP_H
 #define CAVER_POINTLIGHTGROUP_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "../scene/FastVector.h"
@@ -94,7 +95,7 @@ private:
 };
 
 static_assert(sizeof(PointLight) == 60, "PointLight sizeof must be 60 bytes");
-static_assert(sizeof(PointLightManager) == 32,
+static_assert(sizeof(PointLightManager) == CAVER_LAYOUT_VALUE(32, 24),
               "PointLightManager sizeof must be 32 bytes");
 
 } // namespace Caver

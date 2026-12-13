@@ -13,6 +13,7 @@
 #ifndef CAVER_MAP_H
 #define CAVER_MAP_H
 
+#include "caver/core/NativeLayout.h"
 #include <cstddef>
 #include <string>
 #include <map>
@@ -72,7 +73,7 @@ static_assert(sizeof(Map) == 72, "Map sizeof must be 72 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(Map) == 72, "Map sizeof must be 72 bytes");
+static_assert(sizeof(Map) == CAVER_LAYOUT_VALUE(72, 36), "Map sizeof must be 72 bytes");
 #endif
 
 } // namespace Caver

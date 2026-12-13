@@ -1,6 +1,7 @@
 #ifndef CAVER_COINBAR_H
 #define CAVER_COINBAR_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIAnimation.h"
@@ -47,7 +48,7 @@ private:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && !defined(CAVER_EXPT)
-static_assert(sizeof(CoinBar) == 400, "CoinBar must be 400 bytes in-tree (golden 392 + 4 GUIView drift + 4 alignment pad)");
+static_assert(sizeof(CoinBar) == CAVER_LAYOUT_VALUE(400, 308), "CoinBar must be 400 bytes in-tree (golden 392 + 4 GUIView drift + 4 alignment pad)");
 #endif
 
 } // namespace Caver

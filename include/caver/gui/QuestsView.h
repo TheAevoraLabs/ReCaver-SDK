@@ -51,6 +51,7 @@
 #ifndef CAVER_QUESTSVIEW_H
 #define CAVER_QUESTSVIEW_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 #include <map>
 #include <string>
@@ -102,7 +103,7 @@ static_assert(sizeof(QuestsView) == 384,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(QuestsView) == 384,
+static_assert(sizeof(QuestsView) == CAVER_LAYOUT_VALUE(384, 276),
               "QuestsView layout: ctor/dtor store maps, golden");
 #endif
 

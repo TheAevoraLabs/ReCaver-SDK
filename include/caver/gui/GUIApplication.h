@@ -18,6 +18,7 @@
 #ifndef CAVER_GUIAPPLICATION_H
 #define CAVER_GUIAPPLICATION_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
 #include <cstddef>
@@ -69,7 +70,7 @@ static_assert(offsetof(GUIApplication, m_lastTouchTimestamp) == 48,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(offsetof(GUIApplication, m_lastTouchTimestamp) == 48,
+static_assert(offsetof(GUIApplication, m_lastTouchTimestamp) == CAVER_LAYOUT_VALUE(48, 24),
               "GUIApplication timestamp must sit at +48");
 #endif
 

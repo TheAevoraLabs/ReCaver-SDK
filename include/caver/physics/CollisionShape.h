@@ -41,6 +41,7 @@
 #ifndef CAVER_COLLISIONSHAPE_H
 #define CAVER_COLLISIONSHAPE_H
 
+#include "caver/core/NativeLayout.h"
 #include "../core/Vector2.h"
 #include "../core/Rectangle.h"
 #include <boost/shared_ptr.hpp>
@@ -134,7 +135,7 @@ struct Shape {
     static Shape ShapeWithPolygon(const Polygon& polygon);
 };
 
-static_assert(sizeof(Shape) == 24, "Shape must stay 24 bytes (type + shared_ptr)");
+static_assert(sizeof(Shape) == CAVER_LAYOUT_VALUE(24, 12), "Shape must stay 24 bytes (type + shared_ptr)");
 
 // Contact report filled by CollisionShape::CollidesWithShape when
 // the info pointer is non-null and the shapes collide (37 bytes

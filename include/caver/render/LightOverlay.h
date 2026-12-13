@@ -35,6 +35,7 @@
 #ifndef CAVER_LIGHTOVERLAY_H
 #define CAVER_LIGHTOVERLAY_H
 
+#include "caver/core/NativeLayout.h"
 #include "../core/FloatColor.h"
 #include "../core/Rectangle.h"
 #include "PointLightGroup.h"
@@ -103,7 +104,7 @@ private:
     unsigned char _pad180[4];         // +180
 };
 
-static_assert(sizeof(LightOverlay) == 184, "LightOverlay size must be 184");
+static_assert(sizeof(LightOverlay) == CAVER_LAYOUT_VALUE(184, 156), "LightOverlay size must be 184");
 
 } // namespace Caver
 

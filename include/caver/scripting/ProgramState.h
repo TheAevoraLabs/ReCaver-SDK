@@ -80,15 +80,23 @@ static int ProgramSetKeepActive(lua_State* state);
 // only lets the release inline exactly as in the golden.
 inline void intrusive_ptr_add_ref(SceneObject* object)
 {
+#if defined(CAVER_PORTABLE_ILP32)
+    intrusive_ptr_add_ref(static_cast<ReferenceCountedObject*>(object));
+#else
     ++*(int*)((char*)object + 8);
+#endif
 }
 
 inline void intrusive_ptr_release(SceneObject* object)
 {
+#if defined(CAVER_PORTABLE_ILP32)
+    intrusive_ptr_release(static_cast<ReferenceCountedObject*>(object));
+#else
     if (--*(int*)((char*)object + 8) == 0) {
         void** vtable = *(void***)object;
         ((void (*)(SceneObject*) noexcept)(vtable[1]))(object);
     }
+#endif
 }
 
 // One entry of a Lua registration table (the engine's own spelling of
@@ -119,6 +127,8 @@ public:
 #endif
     lua_State* GetLuaState() const { return m_luaState; }
     bool IsFinished() const { return m_finished; }
+    void SetBlockChildrenUpdate(bool blocked) { m_blockChildrenUpdate = blocked; }
+    void SetUpdateWhileParentBlocked(bool enabled) { m_updateWhileParentBlocked = enabled; }
 
     void RegisterProgramLibrary();
     void RegisterLibrary(const std::string& name, const LibFunction* functions);
@@ -182,12 +192,16 @@ private:
     // and a swap, which does not reproduce that sequence.
     void AssignParentObject(SceneObject* object)
     {
+#if defined(CAVER_PORTABLE_ILP32)
+        m_parentObject.reset(object);
+#else
         if (object)
             intrusive_ptr_add_ref(object);
         SceneObject* old = m_parentObject.get();
         *(SceneObject**)&m_parentObject = object;
         if (old)
             intrusive_ptr_release(old);
+#endif
     }
 
     lua_State* m_luaState;                                      // +0

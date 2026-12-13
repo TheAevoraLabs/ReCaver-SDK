@@ -3,6 +3,7 @@
 #ifndef CAVER_PHYSICSPLATFORMCOMPONENT_H
 #define CAVER_PHYSICSPLATFORMCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <vector>
 #include <string>
 
@@ -63,7 +64,7 @@ static_assert(sizeof(PhysicsPlatformComponent) == 0xA0, "PhysicsPlatformComponen
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(PhysicsPlatformComponent) == 0xA0, "PhysicsPlatformComponent sizeof must be 160 bytes");
+static_assert(sizeof(PhysicsPlatformComponent) == CAVER_LAYOUT_VALUE(0xA0, 112), "PhysicsPlatformComponent sizeof must be 160 bytes");
 #endif
 
 } // namespace Caver

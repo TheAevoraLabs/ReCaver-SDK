@@ -8,6 +8,7 @@
 #ifndef CAVER_BREAKABLEOBJECTCOMPONENT_H
 #define CAVER_BREAKABLEOBJECTCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -71,7 +72,7 @@ static_assert(sizeof(BreakableObjectComponent) == 0xB8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(BreakableObjectComponent) == 0xB8,
+static_assert(sizeof(BreakableObjectComponent) == CAVER_LAYOUT_VALUE(0xB8, 108),
               "BreakableObjectComponent sizeof must be 184 bytes");
 #endif
 

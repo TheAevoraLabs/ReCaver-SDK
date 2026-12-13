@@ -1,6 +1,7 @@
 #ifndef CAVER_MENUITEMSLOT_H
 #define CAVER_MENUITEMSLOT_H
 
+#include "caver/core/NativeLayout.h"
 #include <boost/shared_ptr.hpp>
 
 #include "GUIView.h"
@@ -53,7 +54,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MenuItemSlot) == 656, "MenuItemSlot sizeof must be 656");
+static_assert(sizeof(MenuItemSlot) == CAVER_LAYOUT_VALUE(656, 576), "MenuItemSlot sizeof must be 656");
 #endif
 
 } // namespace Caver

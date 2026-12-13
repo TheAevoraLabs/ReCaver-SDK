@@ -46,6 +46,7 @@
 #ifndef CAVER_COLLISIONSHAPECOMPONENT_H
 #define CAVER_COLLISIONSHAPECOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "../core/Color.h"
 #include "../core/Vector2.h"
@@ -143,16 +144,16 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(CollisionShapeComponent) == 0x1F8,
+static_assert(sizeof(CollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x1F8, 348),
               "CollisionShapeComponent size must be 504 bytes");
-static_assert(offsetof(CollisionShapeComponent, m_onCollide) == 136, "m_onCollide offset must be 136");
-static_assert(offsetof(CollisionShapeComponent, m_collisionShape) == 304, "m_collisionShape offset must be 304");
-static_assert(offsetof(CollisionShapeComponent, m_worldAABB) == 400, "m_worldAABB offset must be 400");
-static_assert(offsetof(CollisionShapeComponent, m_enabled) == 416, "m_enabled offset must be 416");
-static_assert(offsetof(CollisionShapeComponent, m_isGround) == 418, "m_isGround offset must be 418");
-static_assert(offsetof(CollisionShapeComponent, m_collides) == 419, "m_collides offset must be 419");
-static_assert(offsetof(CollisionShapeComponent, m_gridEntry) == 440, "m_gridEntry offset must be 440");
-static_assert(offsetof(CollisionShapeComponent, m_field488) == 488, "m_field488 offset must be 488");
+static_assert(offsetof(CollisionShapeComponent, m_onCollide) == CAVER_LAYOUT_VALUE(136, 76), "m_onCollide offset must be 136");
+static_assert(offsetof(CollisionShapeComponent, m_collisionShape) == CAVER_LAYOUT_VALUE(304, 160), "m_collisionShape offset must be 304");
+static_assert(offsetof(CollisionShapeComponent, m_worldAABB) == CAVER_LAYOUT_VALUE(400, 244), "m_worldAABB offset must be 400");
+static_assert(offsetof(CollisionShapeComponent, m_enabled) == CAVER_LAYOUT_VALUE(416, 260), "m_enabled offset must be 416");
+static_assert(offsetof(CollisionShapeComponent, m_isGround) == CAVER_LAYOUT_VALUE(418, 262), "m_isGround offset must be 418");
+static_assert(offsetof(CollisionShapeComponent, m_collides) == CAVER_LAYOUT_VALUE(419, 263), "m_collides offset must be 419");
+static_assert(offsetof(CollisionShapeComponent, m_gridEntry) == CAVER_LAYOUT_VALUE(440, 284), "m_gridEntry offset must be 440");
+static_assert(offsetof(CollisionShapeComponent, m_field488) == CAVER_LAYOUT_VALUE(488, 332), "m_field488 offset must be 488");
 #endif
 
 } // namespace Caver

@@ -90,6 +90,7 @@
 #ifndef CAVER_MONSTERDEATHCONTROLLERCOMPONENT_H
 #define CAVER_MONSTERDEATHCONTROLLERCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
@@ -239,7 +240,7 @@ static_assert(sizeof(MonsterDeathControllerComponent) == 0xC0,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(MonsterDeathControllerComponent) == 0xC0,
+static_assert(sizeof(MonsterDeathControllerComponent) == CAVER_LAYOUT_VALUE(0xC0, 128),
               "MonsterDeathControllerComponent sizeof must be 192 bytes");
 #endif
 

@@ -1,6 +1,7 @@
 #ifndef CAVER_TEXTURELIBRARY_H
 #define CAVER_TEXTURELIBRARY_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <map>
 #include <vector>
@@ -74,9 +75,9 @@ private:
 };
 
 #if defined(CAVER_EXPT) || !defined(_MSC_VER)
-static_assert(offsetof(TextureLibrary, _field32) == 32, "_field32 must be at offset 32");
-static_assert(offsetof(TextureLibrary, _field33) == 33, "_field33 must be at offset 33");
-static_assert(offsetof(TextureLibrary, _field40) == 40, "_field40 must be at offset 40");
+static_assert(offsetof(TextureLibrary, _field32) == CAVER_LAYOUT_VALUE(32, 16), "_field32 must be at offset 32");
+static_assert(offsetof(TextureLibrary, _field33) == CAVER_LAYOUT_VALUE(33, 17), "_field33 must be at offset 33");
+static_assert(offsetof(TextureLibrary, _field40) == CAVER_LAYOUT_VALUE(40, 24), "_field40 must be at offset 40");
 #endif
 
 } // namespace Caver

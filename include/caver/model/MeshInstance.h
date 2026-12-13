@@ -36,6 +36,7 @@ class Mesh;
 class RenderingContext;
 
 class MeshInstance {
+    friend class MeshBuilder;
 public:
     MeshInstance();
 
@@ -72,6 +73,7 @@ public:
     static void ResetDrawCounters();
 
     Mesh* GetMesh() const { return m_mesh.get(); }
+    const MeshData& PositionDataForBounds() const;
 
 private:
 #ifndef CAVER_ORIGINAL

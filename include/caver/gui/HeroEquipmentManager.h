@@ -24,6 +24,7 @@
 #ifndef CAVER_HEROEQUIPMENTMANAGER_H
 #define CAVER_HEROEQUIPMENTMANAGER_H
 
+#include "caver/core/NativeLayout.h"
 #include <string>
 #include <vector>
 
@@ -107,7 +108,7 @@ public:
     std::vector<boost::intrusive_ptr<SceneObject>> m_armorWisps; // +48
 };
 
-static_assert(sizeof(HeroEquipmentManager) == 72,
+static_assert(sizeof(HeroEquipmentManager) == CAVER_LAYOUT_VALUE(72, 36),
               "sizeof must be 72");
 
 } // namespace Caver

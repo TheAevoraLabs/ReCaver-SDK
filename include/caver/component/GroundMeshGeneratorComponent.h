@@ -1,6 +1,7 @@
 #ifndef CAVER_GROUNDMESHGENERATORCOMPONENT_H
 #define CAVER_GROUNDMESHGENERATORCOMPONENT_H
 
+#include "caver/core/NativeLayout.h"
 #include "Component.h"
 #include "ComponentOutlet.h"
 #include "GroundPolygonComponent.h"
@@ -69,7 +70,7 @@ static_assert(sizeof(GroundMeshGeneratorComponent) == 0xE8,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(GroundMeshGeneratorComponent) == 0xE8,
+static_assert(sizeof(GroundMeshGeneratorComponent) == CAVER_LAYOUT_VALUE(0xE8, 136),
               "GroundMeshGeneratorComponent size must be 232 bytes");
 #endif
 

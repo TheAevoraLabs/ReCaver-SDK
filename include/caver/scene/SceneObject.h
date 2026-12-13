@@ -12,6 +12,7 @@
 #ifndef CAVER_SCENEOBJECT_H
 #define CAVER_SCENEOBJECT_H
 
+#include "caver/core/NativeLayout.h"
 #include <cstddef>
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
@@ -84,10 +85,10 @@ struct SceneGridEntry {
     ~SceneGridEntry();
 };
 
-static_assert(sizeof(SceneGridEntry) == 0x30, "sizeof must be 0x30");
-static_assert(offsetof(SceneGridEntry, m_bounds) == 0x14,
+static_assert(sizeof(SceneGridEntry) == CAVER_LAYOUT_VALUE(0x30, 36), "sizeof must be 0x30");
+static_assert(offsetof(SceneGridEntry, m_bounds) == CAVER_LAYOUT_VALUE(0x14, 12),
               "m_bounds must be at 0x14");
-static_assert(offsetof(SceneGridEntry, m_cellRect) == 0x24,
+static_assert(offsetof(SceneGridEntry, m_cellRect) == CAVER_LAYOUT_VALUE(0x24, 28),
               "m_cellRect must be at 0x24");
 
 class SceneObject : public ReferenceCountedObject, public IBindable {

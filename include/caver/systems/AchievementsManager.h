@@ -49,6 +49,7 @@
 #ifndef CAVER_ACHIEVEMENTS_MANAGER_H
 #define CAVER_ACHIEVEMENTS_MANAGER_H
 
+#include "caver/core/NativeLayout.h"
 #include <deque>
 #include <map>
 #include <set>
@@ -132,7 +133,7 @@ static_assert(sizeof(AchievementsManager) == 0x128,
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(AchievementsManager) == 0x128,
+static_assert(sizeof(AchievementsManager) == CAVER_LAYOUT_I386(0x128, 160, 152),
               "AchievementsManager size must be 0x128");
 #endif
 

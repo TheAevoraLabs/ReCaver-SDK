@@ -57,6 +57,7 @@
 #ifndef CAVER_SPRITE_H
 #define CAVER_SPRITE_H
 
+#include "caver/core/NativeLayout.h"
 #include "../core/Color.h"
 #include "../core/Rectangle.h"
 #include "../core/Vector2.h"
@@ -171,7 +172,7 @@ private:
     // +32, vertex buffer +56, colour flag +80).
 };
 
-static_assert(sizeof(Sprite) == 88, "Sprite must be 88 bytes");
+static_assert(sizeof(Sprite) == CAVER_LAYOUT_VALUE(88, 64), "Sprite must be 88 bytes");
 
 } // namespace Caver
 
