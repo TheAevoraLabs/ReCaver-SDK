@@ -12,6 +12,7 @@ namespace Caver {
 class MainMenuViewController;
 class PlayerProfile;
 class SceneObject;
+class Scene;
 
 namespace Mod {
 
@@ -27,8 +28,9 @@ struct ExternalSessionV1 {
     bool (*allowLocalBreak)(void*, SceneObject* object);
     bool (*allowGameInput)(void*);
     bool (*handleCoin)(void*, SceneObject* collector, SceneObject* coin);
-
-
+    // Optional. The native host simulates these; local authored monsters
+    // become inert identity placeholders rather than executing death Lua.
+    bool (*suppressLocalMonster)(void*, Scene*);
 };
 
 CAVER_MOD_API bool InstallExternalSession(const ExternalSessionV1*);
@@ -48,6 +50,7 @@ bool HandleExternalSpell(SceneObject*, const char* templateName);
 bool AllowExternalLocalBreak(SceneObject*);
 bool AllowExternalGameInput();
 bool HandleExternalCoin(SceneObject* collector, SceneObject* coin);
+bool SuppressExternalLocalMonster(Scene*);
 }
 }
 #endif
