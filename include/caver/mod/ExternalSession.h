@@ -31,6 +31,9 @@ struct ExternalSessionV1 {
     // Optional. The native host simulates these; local authored monsters
     // become inert identity placeholders rather than executing death Lua.
     bool (*suppressLocalMonster)(void*, Scene*);
+    // Optional on external profiles only. True means the room provider
+    // owns this portal intent; wait for its approved transition.
+    bool (*handlePortal)(void*, SceneObject* portal);
 };
 
 CAVER_MOD_API bool InstallExternalSession(const ExternalSessionV1*);
@@ -51,6 +54,7 @@ bool AllowExternalLocalBreak(SceneObject*);
 bool AllowExternalGameInput();
 bool HandleExternalCoin(SceneObject* collector, SceneObject* coin);
 bool SuppressExternalLocalMonster(Scene*);
+bool HandleExternalPortal(SceneObject*);
 }
 }
 #endif
