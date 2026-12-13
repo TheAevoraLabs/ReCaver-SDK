@@ -53,6 +53,7 @@ public:
     ~CommandConsoleOverlay() override;
 
     static CommandConsoleOverlay* ActiveOverlay();
+    GameViewController* ResolveViewController() const;
 
     void Open(bool startWithSlash);
     void Close();
@@ -122,7 +123,6 @@ private:
     void SyncInputStateAfterEdit(bool resetHistoryIndex);
     int InputIndexAtPos(const Vector2& guiPos) const;
     int LogIndexAtPos(const Vector2& guiPos) const;
-    GameViewController* ResolveViewController() const;
     static Color ColorForTokenKind(int tokenKind);
 
     // Direct 2-batch rendering & text layout helpers

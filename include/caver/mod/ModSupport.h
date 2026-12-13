@@ -55,6 +55,11 @@ void* GetAndroidJavaVM();
 void SetAndroidCacheDirPath(const std::string& dir);
 const std::string& GetAndroidCacheDirPath();
 
+void SetCurrentModDirectory(const std::string& dir);
+const std::string& GetCurrentModDirectory();
+void* GetAndroidActivity();
+void* LoadAndroidDexClass(const char* dexPath, const char* className);
+
 void SetTimeScale(float scale);
 float GetTimeScale();
 void SetCinematicCamera(bool active, float focusX, float focusY, float focusZ,
