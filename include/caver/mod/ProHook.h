@@ -72,6 +72,17 @@ PROHOOK_API void ProHookEnable(PHHook hook);
 PROHOOK_API void ProHookDisable(PHHook hook);
 PROHOOK_API bool ProHookPatch(void* addr, const uint8_t* bytes, uint32_t size);
 
+// Named native gameplay-loader hook, no instruction patch or address offset.
+// The scene controller is a GameViewController*. Call only on the game thread.
+// Return true once the owner has queued the scene request; no local load runs.
+typedef bool (*PHSceneTravelHandler)(void* owner, void* controller,
+                                    const char* scene, const char* marker);
+PROHOOK_API bool ProHookInstallSceneTravel(void* owner, PHSceneTravelHandler handler);
+PROHOOK_API void ProHookRemoveSceneTravel(void* owner);
+// Owner continuation for a destination approved by the external session.
+PROHOOK_API bool ProHookCommitSceneTravel(void* owner, void* controller,
+                                        const char* scene, const char* marker);
+
 #ifdef __cplusplus
 }
 #endif
