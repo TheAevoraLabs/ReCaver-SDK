@@ -9,6 +9,8 @@
 
 namespace Caver {
 
+struct Rectangle;
+
 namespace Proto {
 class GUIMargins;
 } // namespace Proto
@@ -19,6 +21,8 @@ struct GUIMargins {
     float field2;   // +8
     float field3;   // +12
     float field4;   // +16
+
+    Rectangle RectangleByInsetting(Rectangle rect);
 
     void LoadFromProtobufMessage(const Proto::GUIMargins& message);
     void SaveToProtobufMessage(Proto::GUIMargins* message) const;
