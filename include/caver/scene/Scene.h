@@ -100,7 +100,10 @@ enum class SceneType {
     Scene2D = 3
 };
 
+class ContactShadowSystem;
+
 class Scene {
+    friend class ContactShadowSystem;
 public:
     Scene();
     virtual ~Scene();

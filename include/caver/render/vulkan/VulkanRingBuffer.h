@@ -48,6 +48,14 @@ public:
     // 256-byte aligned. Returns false (offset untouched) when the
     // slot is full; the caller must drop the draw and log once.
     bool Allocate(size_t size, size_t* outOffset);
+#if UINTPTR_MAX == 0xffffffffu
+    bool Allocate(size_t size, VkDeviceSize* outOffset) {
+        size_t off = 0;
+        if (!Allocate(size, &off)) return false;
+        *outOffset = static_cast<VkDeviceSize>(off);
+        return true;
+    }
+#endif
 
     // Copies `size` bytes into the ring at `offset` (from Allocate).
     // The memory is host-coherent, so no flush is needed.

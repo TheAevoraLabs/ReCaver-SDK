@@ -93,7 +93,7 @@ struct VulkanLightingUBO {
     int previewMode;
     int editorUnlit;
     float editorFocusDistance;
-    int pad1;
+    int contactShadowProcedural;
     int pad2;
 };
 

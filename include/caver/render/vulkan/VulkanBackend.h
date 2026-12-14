@@ -296,6 +296,7 @@ void VulkanBackendSetVAODescriptors(RenderingContext* context,
 // RenderingContext::DrawArrays/DrawElements, exactly like GL3.
 void VulkanBackendBeginImmediateDraw(RenderingContext* context);
 void VulkanBackendBeginImmediateDrawMulti(RenderingContext* context);
+void VulkanBackendSetContactShadowProcedural(RenderingContext* context, bool enabled);
 bool VulkanBackendImmediateDrawActive(RenderingContext* context);
 bool VulkanBackendImmediateDrawMulti(RenderingContext* context);
 void VulkanBackendRecordImmediateAttrib(RenderingContext* context,

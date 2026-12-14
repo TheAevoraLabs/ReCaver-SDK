@@ -127,6 +127,9 @@ public:
     boost::shared_ptr<GUILabel> shadowsLabel;
     boost::shared_ptr<GUIVectorSwitch> shadowsSwitch;
 
+    boost::shared_ptr<GUILabel> contactShadowsLabel;
+    boost::shared_ptr<GUIModernButton> contactShadowsBtn;
+
     boost::shared_ptr<GUILabel> texDebugLabel;
     boost::shared_ptr<GUIVectorSwitch> texDebugSwitch;
 

@@ -82,7 +82,8 @@ public:
         USE_SURFACE_RELIEF = (uint64_t(1) << 8),
         USE_SWORDIGO_GRADE = (uint64_t(1) << 9),
         USE_DEPTH_ONLY = (uint64_t(1) << 10),
-        CAVER_EDITOR_PROFILE = (uint64_t(1) << 11),
+        USE_CONTACT_SHADOW = (uint64_t(1) << 11),
+        CAVER_EDITOR_PROFILE = (uint64_t(1) << 12),
     };
 
     static constexpr uint64_t kDefaultSpecializations = uint64_t(242ULL);
@@ -226,6 +227,7 @@ protected:
             { "USE_SURFACE_RELIEF", false },
             { "USE_SWORDIGO_GRADE", false },
             { "USE_DEPTH_ONLY", false },
+            { "USE_CONTACT_SHADOW", false },
             { "CAVER_EDITOR_PROFILE", false },
         };
         static const char _vertex_code[] =
@@ -504,8 +506,28 @@ protected:
             "#endif\n"
             "\n"
             "void main() {\n"
+            "#ifdef USE_CONTACT_SHADOW\n"
+            "    vec2 csP = v_texcoord * 2.0 - 1.0;\n"
+            "    float csR2 = dot(csP, csP);\n"
+            "    float csA = clamp(1.0 - csR2 * (0.504871 + csR2 * (0.748956 - 0.253827 * csR2)), 0.0, 1.0) * step(csR2, 1.0);\n"
+            "    if (csA <= 0.002) discard;\n"
+            "    vec3 csTint = vec3(35.0, 31.0, 32.0) / 255.0;\n"
+            "    vec4 csPrimary = (u_useVertexColor != 0) ? v_color : u_color;\n"
+            "    fragColor = vec4(csPrimary.rgb * csTint * (csA * csA), csA * csPrimary.a * u_alpha);\n"
+            "    return;\n"
+            "#endif\n"
             "    // glEnable(GL_TEXTURE_2D) + GL_MODULATE: one bilinear tap.\n"
             "    vec4 tex = vec4(1.0);\n"
+            "#ifdef USE_CONTACT_SHADOW\n"
+            "    vec2 csP = v_texcoord * 2.0 - 1.0;\n"
+            "    float csR2 = dot(csP, csP);\n"
+            "    float csA = clamp(1.0 - csR2 * (0.504871 + csR2 * (0.748956 - 0.253827 * csR2)), 0.0, 1.0) * step(csR2, 1.0);\n"
+            "    if (csA <= 0.002) discard;\n"
+            "    vec3 csTint = vec3(35.0, 31.0, 32.0) / 255.0;\n"
+            "    vec4 csPrimary = (u_useVertexColor != 0) ? v_color : u_color;\n"
+            "    fragColor = vec4(csPrimary.rgb * csTint * (csA * csA), csA * csPrimary.a * u_alpha);\n"
+            "    return;\n"
+            "#endif\n"
             "    if (u_texturingEnabled != 0) {\n"
             "        tex = texture(u_texture, v_texcoord);\n"
             "        // glAlphaFunc(GL_GREATER, 0.05)\n"
@@ -1115,6 +1137,16 @@ protected:
             "\n"
             "void main() {\n"
             "    vec4 tex = vec4(1.0);\n"
+            "#ifdef USE_CONTACT_SHADOW\n"
+            "    vec2 csP = v_texcoord * 2.0 - 1.0;\n"
+            "    float csR2 = dot(csP, csP);\n"
+            "    float csA = clamp(1.0 - csR2 * (0.504871 + csR2 * (0.748956 - 0.253827 * csR2)), 0.0, 1.0) * step(csR2, 1.0);\n"
+            "    if (csA <= 0.002) discard;\n"
+            "    vec3 csTint = vec3(35.0, 31.0, 32.0) / 255.0;\n"
+            "    vec4 csPrimary = (u_useVertexColor != 0) ? v_color : u_color;\n"
+            "    fragColor = vec4(csPrimary.rgb * csTint * (csA * csA), csA * csPrimary.a * u_alpha);\n"
+            "    return;\n"
+            "#endif\n"
             "    if (u_texturingEnabled != 0) {\n"
             "        if (IsGltf() || u_lightingEnabled == 0 || u_previewMode != 0)\n"
             "            tex = texture(u_texture, v_texcoord);\n"
@@ -1275,7 +1307,7 @@ protected:
                51, _uniform_strings,
                0, nullptr,
                7, _texunit_pairs,
-               12, _spec_pairs,
+               13, _spec_pairs,
                1, _variant_defines);
     }
 };

@@ -17,6 +17,10 @@ static_assert(sizeof(void*) == 4 && sizeof(long) == 4,
 #endif
 static_assert(sizeof(void*) == 4 && sizeof(long) == 4, "Native i386 requires ILP32");
 #define CAVER_LAYOUT_VALUE(recovered, armhf) (armhf)
+#elif defined(__ANDROID__) && defined(__arm__)
+static_assert(sizeof(void*) == 4 && sizeof(long) == 4,
+              "Android armeabi-v7a requires the ILP32 data model");
+#define CAVER_LAYOUT_VALUE(recovered, armhf) (armhf)
 #else
 #define CAVER_LAYOUT_VALUE(recovered, armhf) (recovered)
 #endif

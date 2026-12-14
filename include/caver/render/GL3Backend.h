@@ -183,6 +183,7 @@ void GL3BackendBeginImmediateDraw(RenderingContext* context);
 // calls GL3BackendFinishImmediateDraw after its last draw (used by
 // MagicExplosion's two star draws, which share one pointer setup).
 void GL3BackendBeginImmediateDrawMulti(RenderingContext* context);
+void GL3BackendSetContactShadowProcedural(RenderingContext* context, bool enabled);
 bool GL3BackendImmediateDrawActive(RenderingContext* context);
 bool GL3BackendImmediateDrawMulti(RenderingContext* context);
 void GL3BackendRecordImmediateAttrib(RenderingContext* context,
