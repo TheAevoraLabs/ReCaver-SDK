@@ -152,12 +152,14 @@ public:
     float m_rotationCos;                                // +212
 };
 
-// Blast (type 1) and Spark (type 2) declare no constructor or
-// destructor of their own in the golden binary and add no members
-// (sizeof 216): CreateFromType / LoadFromProtobufMessage
-// value-initialise them (zeroed storage, base ctor, vtable store).
+// Blast and Spark add no members. ARMv7 exports the default constructors
+// that invoke the ParticleEmitter base and install the derived vtable.
 class BlastParticleEmitter : public ParticleEmitter {
 public:
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    BlastParticleEmitter() = default;
     virtual Type type() { return TypeBlast; }
 
     virtual unsigned int NumParameters() { return 4; }
@@ -185,6 +187,10 @@ public:
 
 class SparkParticleEmitter : public ParticleEmitter {
 public:
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    SparkParticleEmitter() = default;
     virtual Type type() { return TypeSpark; }
 
     virtual unsigned int NumParameters() { return 4; }
