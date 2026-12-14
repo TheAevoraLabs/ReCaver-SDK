@@ -1,11 +1,14 @@
-// Partial recovery — Caver::FastVector<T>, a minimal growable array
+// Caver::FastVector<T>, a minimal growable array
 // used for group membership and scene object lists. Layout recovered
 // from SceneObject::IsInHiddenGroup / HasGroup / RemoveGroup in
 // libswordigo.so (1.4.13): element count (int) at +0, element array
-// pointer at +8. The +4 field (capacity) is inferred, not yet proven.
+// pointer at +8. ARM32 Resize and PushBack confirm capacity at +4.
 #ifndef CAVER_FASTVECTOR_H
 #define CAVER_FASTVECTOR_H
 
+#include <functional>
+#include <limits>
+#include <stdexcept>
 #include <string>
 
 namespace Caver {
@@ -81,6 +84,54 @@ public:
         ++m_count;
     }
 
+    // ARM32 0x373730 (Vector2) and 0x373162 (PointLight): minimum ten,
+    // then double only when the occupied range reaches capacity.
+    void PushBack(const T& item) {
+        if (m_count >= m_capacity) {
+            if (m_capacity > std::numeric_limits<int>::max() / 2)
+                throw std::length_error("FastVector capacity overflow");
+            const int capacity = m_capacity <= 5 ? 10 : 2 * m_capacity;
+            // Retain a copy only when the argument would dangle across Resize.
+            // The original does not support an aliased input on growth.
+            const std::less<const T*> less;
+            if (m_items && !less(&item, m_items) &&
+                less(&item, m_items + m_capacity)) {
+                const T value(item);
+                Resize(capacity);
+                m_items[m_count] = value;
+                ++m_count;
+                return;
+            }
+            Resize(capacity);
+        }
+        m_items[m_count] = item;
+        ++m_count;
+    }
+
+    // ARM32 0x2B763A, 0x2CE944 and 0x2CE950: exact minimum, no shrinking.
+    void EnsureMinimumCapacity(int required) {
+        if (m_capacity < required)
+            Resize(required);
+    }
+
+    // ARM32 0x37ADAC: only occupied slots participate.
+    bool HasObject(const T& item) {
+        for (int i = 0; i < m_count; ++i) {
+            if (m_items[i] == item)
+                return true;
+        }
+        return false;
+    }
+
+    // ARM32 0x37C892: stable compaction, leave allocated slots alive.
+    void RemoveObjectAtIndex(int index) {
+        if (index < 0 || index >= m_count)
+            return;
+        for (int i = index; i + 1 < m_count; ++i)
+            m_items[i] = m_items[i + 1];
+        --m_count;
+    }
+
     void Resize(int newCapacity) {
         if (m_count > newCapacity)
             m_count = newCapacity;
@@ -108,6 +159,9 @@ public:
     int m_capacity; // +4
     T* m_items;     // +8
 };
+
+static_assert(sizeof(FastVector<void*>) == sizeof(void*) + 2 * sizeof(int),
+              "FastVector layout must remain two counters and one pointer");
 
 } // namespace Caver
 
