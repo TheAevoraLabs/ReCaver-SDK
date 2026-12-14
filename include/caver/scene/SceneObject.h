@@ -117,6 +117,19 @@ public:
     bool HandleMessage(int message, void* data);   // golden returns whether a component handled it
     Component* ComponentWithIdentifier(int identifier) const;
     Component* ComponentWithInterface(long interfaceId) const;
+    template<class T>
+    T* ComponentWithInterface(bool createIfMissing) {
+        T* component = static_cast<T*>(ComponentWithInterface(T::Interface()));
+        if (!component && createIfMissing) {
+            component = new T;
+            AddComponent(component);
+        }
+        return component;
+    }
+    template<class T>
+    static T* ComponentWithInterface(SceneObject* object, bool createIfMissing) {
+        return object ? object->ComponentWithInterface<T>(createIfMissing) : nullptr;
+    }
     bool HasVisualComponent() const;
     bool isHidden() const;
     bool IsInHiddenGroup() const;
@@ -168,6 +181,9 @@ public:
     void Templatize(const std::string& name);
     void UpdateFromTemplate();
     void setPosition(const Vector2& position);
+    void setPosition3(const Vector3& position);
+    Rectangle CalculateWorldAABB();
+    void UpdateWorldAABB();
     void SetInstanceScaling(float scaling);
     void UnlinkFromTemplate();
 
