@@ -39,6 +39,7 @@ public:
     virtual void PerformBindedAction(int action);                           // empty
     virtual void Prepare();
     void RegisterLibrary();
+    bool hasOrigin() const;
     virtual bool ImplementsInterface(long interfaceId);
     virtual void RegisterInterfaces(ComponentManager* manager);
     virtual bool RequiresUpdate() const;                                    // true

@@ -15,6 +15,7 @@
 namespace Caver {
 
 struct BoneInstanceData;
+class SkeletonInstance;
 struct Matrix4;
 class SwingableWeaponControllerComponent;
 
@@ -54,6 +55,7 @@ public:
     virtual std::string className() const;                                  // slot 32 — "SwingableWeaponController"
 
     // Non-virtual, recovered:
+    SkeletonInstance* skeletonInstance();
     BoneInstanceData* BoneForName(const std::string& name);
     void CreateWeapon();
     void SetWeaponComponent(const boost::intrusive_ptr<SwingableWeaponComponent>& weapon);

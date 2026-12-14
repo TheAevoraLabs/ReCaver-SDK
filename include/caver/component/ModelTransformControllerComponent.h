@@ -34,6 +34,7 @@ public:
     virtual void PerformBindedAction(int action);
     virtual void Prepare();
     void RegisterLibrary();
+    void SetRotationAxis(const Vector3& axis);
     virtual bool RequiresUpdate() const;
     virtual bool UpdateWhenPaused() const;
     virtual void Update(float deltaTime);
