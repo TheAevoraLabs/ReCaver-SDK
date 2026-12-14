@@ -13,6 +13,8 @@ class ComponentManager;
 
 class ModelTransformControllerComponent : public Component {
 public:
+    ModelComponent* model();
+
     static std::string ClassName();
     ModelTransformControllerComponent();
     virtual ~ModelTransformControllerComponent();

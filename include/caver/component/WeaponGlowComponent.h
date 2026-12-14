@@ -54,6 +54,8 @@ private:
 
 class WeaponGlowComponent : public GlowComponent {
 public:
+    ParticleEmitterComponent* particleEmitter();
+
     static std::string ClassName();
     WeaponGlowComponent();
     virtual ~WeaponGlowComponent();

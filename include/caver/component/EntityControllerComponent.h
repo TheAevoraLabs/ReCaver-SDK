@@ -71,6 +71,11 @@ namespace Caver {
 
 class EntityControllerComponent : public Component {
 public:
+    AnimationControllerComponent* animationController();
+    KeyframeAnimationComponent* defaultMoveAnimation();
+    EntityComponent* entity();
+    ShapeComponent* roamArea();
+
     static std::string ClassName();
     EntityControllerComponent();
     virtual ~EntityControllerComponent();

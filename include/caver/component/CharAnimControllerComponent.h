@@ -45,6 +45,13 @@ class AnimKeysNode;
 // ---------------------------------------------------------------------------
 class CharAnimControllerComponent : public AnimationControllerComponent {
 public:
+    KeyframeAnimationComponent* castAnimation();
+    KeyframeAnimationComponent* fallAnimation();
+    KeyframeAnimationComponent* jumpAnimation();
+    KeyframeAnimationComponent* walkAnimation();
+    KeyframeAnimationComponent* standAnimation();
+    KeyframeAnimationComponent* airJumpAnimation();
+
     static std::string ClassName();
     CharAnimControllerComponent();
     virtual ~CharAnimControllerComponent();

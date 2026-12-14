@@ -16,6 +16,9 @@ class RenderingContext;
 
 class PortalEffectComponent : public GlowComponent {
 public:
+    TextureMappingComponent* textureMapping();
+    GroundPolygonComponent* polygon();
+
     static std::string ClassName();
     // Golden Vertex layout (CreateVertices 0x39C7FC, UpdateVertices
     // 0x39D1F4, Draw 0x39D2C0), stride 32. NOTE: an earlier revision

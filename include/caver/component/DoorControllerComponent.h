@@ -20,6 +20,11 @@ namespace Caver {
 
 class DoorControllerComponent : public Component {
 public:
+    SoundEffectComponent* closeSound();
+    AnimationControllerComponent* animationController();
+    KeyframeAnimationComponent* animation();
+    SoundEffectComponent* openSound();
+
     static std::string ClassName();
     DoorControllerComponent();
     virtual ~DoorControllerComponent();

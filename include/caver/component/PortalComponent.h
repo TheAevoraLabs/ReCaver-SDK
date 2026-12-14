@@ -30,6 +30,8 @@ class SceneObject;
 
 class PortalComponent : public Component {
 public:
+    CollisionShapeComponent* triggerShape();
+
     static std::string ClassName();
     PortalComponent();
     virtual ~PortalComponent();

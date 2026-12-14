@@ -123,6 +123,8 @@ class Model;
 // IUpdateable secondary:  @0x6218E8
 class MonsterDeathControllerComponent : public Component {
 public:
+    ParticleEmitterComponent* particleEmitter();
+
     static std::string ClassName();
     MonsterDeathControllerComponent();
     virtual ~MonsterDeathControllerComponent();

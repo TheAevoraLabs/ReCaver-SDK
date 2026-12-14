@@ -11,6 +11,9 @@ namespace Caver {
 
 class MagicSpellCastComponent : public Component {
 public:
+    SoundEffectComponent* soundEffect();
+    ParticleEmitterComponent* particleEmitter();
+
     static std::string ClassName();
     MagicSpellCastComponent();
     virtual ~MagicSpellCastComponent();

@@ -30,6 +30,15 @@ class SceneObject;
 
 class CharControllerComponent : public Component {
 public:
+    SoundEffectComponent* airJumpSound();
+    SoundEffectComponent* jumpLandSound();
+    SwingableWeaponControllerComponent* leftWeaponController();
+    SwingableWeaponControllerComponent* rightWeaponController();
+    CharAnimControllerComponent* liftAnimationController();
+    CharAnimControllerComponent* defaultAnimationController();
+    EntityComponent* entity();
+    SoundEffectComponent* jumpSound();
+
     static std::string ClassName();
     CharControllerComponent();
     virtual ~CharControllerComponent();
