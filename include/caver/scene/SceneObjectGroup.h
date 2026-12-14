@@ -66,6 +66,7 @@ public:
 
     bool IsHidden() const { return m_hidden; }
     void SetHidden(bool hidden) { m_hidden = hidden; }
+    void setHidden(bool hidden);
     bool Bool90() const { return m_bool90; }
     void SetBool90(bool val) { m_bool90 = val; }
 
