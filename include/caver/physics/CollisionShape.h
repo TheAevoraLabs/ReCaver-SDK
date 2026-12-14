@@ -49,6 +49,12 @@
 
 namespace Caver {
 
+// Vanilla ordering predicate: -1 selects the candidate, 0 keeps incumbent.
+int CollisionVectorCompare(const Vector2& candidate, float candidateDepth,
+                           const Vector2& incumbent, float incumbentDepth,
+                           const Vector2& reference);
+
+
 // Geometry payloads of a Shape. Polygon's vector and flags are shared
 // with GroundPolygonComponent's embedded contour.
 struct Circle {
