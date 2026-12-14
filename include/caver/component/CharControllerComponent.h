@@ -70,6 +70,13 @@ public:
     void RegisterLibrary();
     void SetInitialAnimationControllerState();
     CharAnimControllerComponent* animationController();
+    bool isSwinging();
+    AnimationComponent* liftAnimation();
+    AnimationComponent* dropAnimation();
+    AnimationComponent* throwAnimation();
+    AnimationComponent* pushAnimation();
+    AnimationComponent* hurtAnimation();
+    AnimationComponent* dieAnimation();
     void UpdateCharacter(float deltaTime, bool drivenBy3D);
 
     // Non-virtual, worker B (declared here; defined in

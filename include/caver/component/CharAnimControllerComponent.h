@@ -52,6 +52,14 @@ public:
     KeyframeAnimationComponent* standAnimation();
     KeyframeAnimationComponent* airJumpAnimation();
 
+    AnimKeysNode* standAnimNode();
+    AnimKeysNode* walkAnimNode();
+    AnimKeysNode* jumpAnimNode();
+    AnimKeysNode* fallAnimNode();
+    AnimKeysNode* airJumpAnimNode();
+    float SwingTimeLeft();
+    bool IsSwinging();
+
     static std::string ClassName();
     CharAnimControllerComponent();
     virtual ~CharAnimControllerComponent();
@@ -113,7 +121,7 @@ public:
     boost::intrusive_ptr<AnimBlendNode> m_rootBlend;                      // +336 (move<->jumpFall, 0.1)
     bool m_inAction;                                                      // +344
     boost::intrusive_ptr<AnimKeysNode> m_actionNode;                      // +352
-    boost::intrusive_ptr<AnimKeysNode> m_field360;                        // +360 — name UNRECOVERED (mirrors m_actionNode in Swing/StopAction)
+    boost::intrusive_ptr<AnimKeysNode> m_field360;                        // +360 — active swing node, separate from cast/action
     boost::intrusive_ptr<AnimBlendNode> m_blendNode;                      // +368 (BlendFrom/BlendTo storage)
     float m_blendTimer;                                                   // +376
 };
