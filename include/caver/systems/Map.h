@@ -27,6 +27,9 @@ namespace Caver {
 
 class MapPath {
 public:
+    std::string NodeAtIndex(int index);
+    void InsertNode(int index, const std::string& name);
+    void EraseNode(int index);
     std::vector<std::string> m_names;  // +0
 };
 

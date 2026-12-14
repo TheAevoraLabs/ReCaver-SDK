@@ -23,7 +23,10 @@ class Program;
 class Program {
 public:
     Program() = default;
-    Program(const Program& o) = default;
+    Program(const Program& o);
+    explicit Program(const std::string& source);
+    std::string string() const;
+    bool isEmpty() const;
     Program& operator=(const Program& o) = default;
     bool LoadIntoState(lua_State* state) const;
     bool InitWithString(const std::string& string, std::string* outString);

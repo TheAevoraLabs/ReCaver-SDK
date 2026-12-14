@@ -34,6 +34,9 @@ public:
     // keeps the golden symbol intact.
     bool ConvertTexture(Texture* texture, class Image* image);
 
+    void setWidth(int width);
+    void setHeight(int height);
+
     bool m_field0;          // +0
     int m_width;            // +4
     int m_height;           // +8

@@ -60,6 +60,10 @@ public:
         {
         }
 
+        Portal(const Portal& other);
+        int ReverseDirection() const;
+        float DirectionAngle() const;
+
         std::string m_name;   // +0
         int m_field24;        // +24 (direction: 1..8)
         int m_field28;        // +28 (pass direction)
