@@ -67,6 +67,7 @@ public:
     void FinishShowingText();
     void Update(float deltaTime);
     void Draw(RenderingContext* context);
+    Rectangle Bounds();
     void UpdateLayoutIfNeeded();
     void UpdateLayout();
 

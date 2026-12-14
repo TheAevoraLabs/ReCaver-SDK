@@ -116,6 +116,7 @@ public:
 
     void AddTab(const std::string& name);
     void SetSelectedTab(const std::string& name);
+    std::string SelectedTabName() const;
     void SetContentView(const boost::shared_ptr<MenuViewPage>& view);
     void SetStripeAccessoryView(const boost::shared_ptr<GUIView>& view);
     void UpdateContentLayout();
