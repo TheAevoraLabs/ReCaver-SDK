@@ -122,6 +122,7 @@ public:
     // Non-virtual; defined out-of-line in the golden binary
     // (0x4E8DB8). Returns the scaled end size it stores.
     float ConvertLocalParticleToWorld(Particle* particle);
+    Vector3 LocalDirectionConvertedToWorld(const Vector3& direction);
 
     // The parameter access pattern used by every derived Update: the
     // lazily allocated parameter array when present, the class

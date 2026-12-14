@@ -25,6 +25,7 @@ struct VaryingColor {
     float alphaVariance;        // +28
 
     void SetBaseColor(const FloatColor& color);
+    FloatColor BaseColor() const;
     FloatColor RandomColor() const;
 };
 
