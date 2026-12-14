@@ -35,16 +35,29 @@ namespace Caver {
 
 class Achievement;
 
-// Target/action pair used for the Google-services sign-in handler.
-// PLACEHOLDER layout: only the signature is needed by this slice (the
-// base-class handler is an empty stub). The member shape follows the
-// OnlineController_Android::AddGoogleServicesSignInHandler body
-// (0x540A10), which copies a weak_ptr (refcount bump at counted+12)
-// followed by a boost::function out of the incoming value; the full
-// recovery of this template belongs to the slice that owns it.
+// Non-owning listener and its callback. The original tests the
+// target pointer obtained after locking, not only its owner count.
 template <typename Signature>
 class TargetAction {
 public:
+    TargetAction() = default;
+    TargetAction(const boost::shared_ptr<void>& owner,
+                 boost::function<Signature> callback)
+        : target(owner), action(callback) {}
+    TargetAction(const TargetAction& other)
+        : target(other.target), action(other.action) {}
+    TargetAction(TargetAction&&) = default;
+    TargetAction& operator=(const TargetAction& other) {
+        if (this != &other) {
+            target = other.target;
+            action = other.action;
+        }
+        return *this;
+    }
+    TargetAction& operator=(TargetAction&&) = default;
+
+    bool isValid() const { return static_cast<bool>(target.lock()); }
+
     boost::weak_ptr<void> target;
     boost::function<Signature> action;
 };
