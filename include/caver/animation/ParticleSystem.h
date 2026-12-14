@@ -101,6 +101,7 @@ public:
 
     void InitWithMaxParticles(int maxParticles);
     void setModulatingColor(const FloatColor& color);
+    void setGravity(const Vector3& gravity);
     int AddParticleType(const boost::intrusive_ptr<Texture>& texture,
                         const Rectangle& rect);
     Particle* AddParticle(const Particle& particle);

@@ -131,10 +131,9 @@ public:
     // helper's shape.)
     void SetParameterValue(unsigned int index, float value);
 
-    float ValueForParameter(unsigned int index) {
-        return m_parameters ? m_parameters[index]
-                            : DefaultValueForParameter(index);
-    }
+    float ValueForParameter(unsigned int index);
+    void setRotation(float rotation);
+    int RandomParticleType();
 
     boost::shared_ptr<ParticleSystem> m_particleSystem; // +8
     bool m_enabled;                                     // +24
