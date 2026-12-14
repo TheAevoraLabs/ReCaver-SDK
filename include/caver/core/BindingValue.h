@@ -54,18 +54,18 @@ enum BindingValueType {
 
 class BindingValue {
 public:
-    // No out-of-line constructor or copy constructor exists in the arm64
-    // binary: default/copy construction is inlined at every call site
-    // (see e.g. the field-by-field copy in __push_back_slow_path
-    // @0x3276A8). Only the destructor is out-of-line.
+    // ARM64 inlines these paths; ARMv7 also emits reusable entry points.
     BindingValue() : m_type(BindingValueTypeNone) {}
-    BindingValue(BindingValueType type, const boost::shared_ptr<void>& value)
-        : m_type(type), m_value(value) {}
+    BindingValue(BindingValueType type, const boost::shared_ptr<void>& value);
+    BindingValue(const BindingValue& other);
+    BindingValue(BindingValue&& other);
+    BindingValue& operator=(const BindingValue&) = default;
     ~BindingValue();                                // @0x326790
 
     // Static factories (mangled names carry no 'this'; call sites pass
     // the value in the first argument register and the result in x8).
     static BindingValue ValueWithString(const std::string& value);   // @0x326608
+    static BindingValue ValueWithInt(int value, const std::string& description);
     static BindingValue ValueWithInt(int value);                     // @0x32C138
     static BindingValue ValueWithUInt(int value);                    // @0x513274 — see the UInt enum note on the stored bits
     static BindingValue ValueWithBool(bool value);                   // @0x32A71C
@@ -77,10 +77,9 @@ public:
     static BindingValue ValueWithRectangle(const Rectangle& value);  // @0x512EC8
     static BindingValue ParseFromString(const std::string& string, BindingValueType type); // @0x513024
 
-    // Out-of-line accessors. There are NO out-of-line Int/UInt/Bool/
-    // Float/String accessors: call sites read the value directly through
-    // the +8 pointer (e.g. CollectableItemComponent::
-    // SetValueForBindedProperty @0x360CAC does **((_DWORD**)value + 1)).
+    void SetDescription(const std::string& description);
+    std::string StringValue() const;
+    // ARM64 numeric call sites generally read the typed payload directly.
     Program ProgramValue() const;                   // @0x512A24 — copies the 56-byte Program out of the +8 pointer
     FloatColor FloatColorValue() const;             // @0x512BE8 — copies 16 bytes out of the +8 pointer
     Vector2 Vector2Value() const;                   // @0x512D4C — copies 8 bytes out of the +8 pointer
