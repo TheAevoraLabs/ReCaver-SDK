@@ -100,6 +100,7 @@ public:
     ParticleSystem();
 
     void InitWithMaxParticles(int maxParticles);
+    void setModulatingColor(const FloatColor& color);
     int AddParticleType(const boost::intrusive_ptr<Texture>& texture,
                         const Rectangle& rect);
     Particle* AddParticle(const Particle& particle);

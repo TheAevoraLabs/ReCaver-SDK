@@ -24,8 +24,11 @@ struct VaryingColor {
     float lightnessVariance;    // +24
     float alphaVariance;        // +28
 
+    void SetBaseColor(const FloatColor& color);
     FloatColor RandomColor() const;
 };
+
+static_assert(sizeof(VaryingColor) == 32, "VaryingColor ABI must remain 32 bytes");
 
 } // namespace Caver
 

@@ -128,6 +128,8 @@ public:
     // default (virtual) otherwise. (Golden derived Updates re-read
     // the array / re-call the virtual at each use site, which is this
     // helper's shape.)
+    void SetParameterValue(unsigned int index, float value);
+
     float ValueForParameter(unsigned int index) {
         return m_parameters ? m_parameters[index]
                             : DefaultValueForParameter(index);
