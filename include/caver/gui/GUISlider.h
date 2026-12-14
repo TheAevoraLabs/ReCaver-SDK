@@ -88,6 +88,10 @@ public:
     float MinIndicatorCenterX();
     float MaxIndicatorCenterX();
     void SetValueFromViewLocation(float x);
+    void SetValue(float target);
+    void SetValueAnimated(float target, float duration);
+    void SetMinValue(float minimum);
+    void SetMaxValue(float maximum);
 
     int field280;                                // +280 UNRECOVERED
     float value;                                 // +284
