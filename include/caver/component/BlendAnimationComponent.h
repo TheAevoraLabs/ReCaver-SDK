@@ -30,6 +30,8 @@ public:
     virtual void LoadFromProtobufMessage(const Proto::Component& message);
     virtual void SaveToProtobufMessage(Proto::Component* message) const;
     void ConnectOutlets();
+    AnimationComponent* animation1();
+    AnimationComponent* animation2();
     virtual void GetBindings(std::vector<Binding>* bindings);
     virtual void GetEnumValuesForBindedProperty(int property, std::vector<BindingValue>* values);
     virtual BindingValue ValueForBindedProperty(int property);

@@ -107,11 +107,9 @@ public:
 
     virtual FloatDataBuffer* resultBuffer() { return &m_resultBuffer; }
     virtual void setPhase(float phase) { m_time = m_length * phase; }
-    virtual float timeToFinish() const {
-        if (m_loop)
-            return 0.0f;
-        return (m_length - m_time) / (m_rate * m_speed);
-    }
+    float timeToFrameAdjustedBySpeedMultiplier(float frame) const;
+    float timeToFinishAdjustedBySpeedMultiplier() const;
+    virtual float timeToFinish() const { return timeToFinishAdjustedBySpeedMultiplier(); }
 
     float m_time;         // +12
     int m_currentFrame;   // +16

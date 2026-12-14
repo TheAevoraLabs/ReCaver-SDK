@@ -67,6 +67,7 @@ public:
     SoundEffectComponent* soundEffect();
     CollisionShapeComponent* collisionShape();
     KeyframeAnimationComponent* animation();
+    AnimKeysNode* animationNode();
 
     static std::string ClassName();
     AttackComponent();

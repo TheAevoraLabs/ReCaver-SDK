@@ -23,7 +23,9 @@ public:
     ShapeComponent* attackArea();
     SoundEffectComponent* attackSound();
     BlendAnimationComponent* blendAnimation();
+    AnimBlendNode* blendAnimNode();
     KeyframeAnimationComponent* attackAnimation();
+    AnimKeysNode* attackAnimNode();
 
     static std::string ClassName();
     SnappingMonsterControllerComponent();
