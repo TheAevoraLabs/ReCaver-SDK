@@ -8,6 +8,7 @@
 namespace Caver {
 
 struct Quaternion;
+struct Rectangle;
 struct Vector3;
 
 // No Caver::Matrix3 symbol survives in the golden image apart from
@@ -59,10 +60,21 @@ struct Matrix4 {
     Matrix4 operator*(float scalar) const;
     Matrix4& operator*=(float scalar);
 
+    static Matrix4 Identity();
+    static Matrix4 Translation(float x, float y, float z);
+    static Matrix4 Translation(const Vector3& translation);
+    static Matrix4 Scaling(float x, float y, float z);
+    static Matrix4 Scaling(const Vector3& scale);
+    static Matrix4 Scaling(float uniformScale);
+    Matrix4 Transposed() const;
+    float ScalingAmount() const;
+    Matrix4& operator*=(const Matrix4& other);
+
     static Matrix4 RotationX(float angle);
     static Matrix4 RotationY(float angle);
     static Matrix4 RotationZ(float angle);
     static Matrix4 RotationAxis(float angle, float x, float y, float z);
+    static Matrix4 RotationAxis(float angle, const Vector3& axis);
 
     // Proven from the golden symbols _ZN5Caver7Matrix412PreTranslate
     // ERKNS_7Vector3E / Efff (SceneObject::WorldMatrix tail-calls the
@@ -72,11 +84,10 @@ struct Matrix4 {
     Matrix4& PostTranslate(const Vector3& translation);
     Matrix4& PostTranslate(float x, float y, float z);
 
-    // Ortho(left, right, bottom, top, near, far). Signature verified from the
-    // only call site in the shell (FWShell::DrawTouches @0x50BE80: sret +
-    // six float arguments).
-    static Matrix4 Ortho(float left, float right, float bottom, float top,
+    // Golden parameter ordering: left, bottom, right, top, near, far.
+    static Matrix4 Ortho(float left, float bottom, float right, float top,
                          float nearPlane, float farPlane);
+    static Matrix4 Ortho(const Rectangle& rect, float nearPlane, float farPlane);
     static Matrix4 PerspectiveFov(float fov, float aspect, float nearPlane, float farPlane);
 
     // Proven by Mesh::TransformVertices (golden mangled
@@ -107,6 +118,8 @@ struct Matrix4 {
 
     static Matrix4 LookAt(const Vector3& eye, const Vector3& center, const Vector3& up);
 };
+
+static_assert(sizeof(Matrix4) == 0x40, "Matrix4 ABI must remain 64 bytes");
 
 } // namespace Caver
 
