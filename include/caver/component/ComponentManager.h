@@ -24,19 +24,86 @@
 #include <boost/function.hpp>
 #include <boost/intrusive_ptr.hpp>
 
+#include "Component.h"
+
 namespace Caver {
 
-class Component;
+class PortalComponent;
 
 class ComponentCollection {
 public:
+    using Slot = boost::intrusive_ptr<Component>;
+
     template<typename T>
     struct Collection {
-        void* m_f0;
-        void* m_f8;
-        T* m_begin;
-        void* m_f24;
-        T* m_end;
+        struct const_iterator {
+            const ComponentCollection* owner = nullptr;
+            const Slot* current = nullptr;
+
+            void SkipOrphans() {
+                if (!owner)
+                    return;
+                const auto& items = owner->m_components;
+                const Slot* const end = items.empty()
+                    ? items.data() : items.data() + items.size();
+                while (current != end && (!*current || !(*current)->m_object))
+                    ++current;
+            }
+
+            void increment() {
+                ++current;
+                SkipOrphans();
+            }
+
+            const_iterator& operator++() {
+                increment();
+                return *this;
+            }
+
+            bool operator!=(const const_iterator& other) const {
+                return current != other.current;
+            }
+
+            T operator*() const {
+                return static_cast<T>(current->get());
+            }
+        };
+
+        Collection() = default;
+
+        // ARM32 representative 0x3777F0. The first iterator skips
+        // detached components, then snapshots the current end.
+        explicit Collection(ComponentCollection* collection)
+            : m_f0(collection), m_f8(collection), m_f24(collection)
+        {
+            if (!collection)
+                return;
+            auto& items = collection->m_components;
+            const_iterator first{collection, items.data()};
+            first.SkipOrphans();
+            const Slot* const last = items.empty()
+                ? items.data() : items.data() + items.size();
+            // Legacy ABI field names/types are retained for existing SDK
+            // clients. New callers iterate the actual intrusive_ptr slots.
+            m_begin = reinterpret_cast<T*>(const_cast<Slot*>(first.current));
+            m_end = reinterpret_cast<T*>(const_cast<Slot*>(last));
+        }
+
+        const_iterator begin() const {
+            return {static_cast<const ComponentCollection*>(m_f8),
+                    reinterpret_cast<const Slot*>(m_begin)};
+        }
+
+        const_iterator end() const {
+            return {static_cast<const ComponentCollection*>(m_f24),
+                    reinterpret_cast<const Slot*>(m_end)};
+        }
+
+        void* m_f0 = nullptr;
+        void* m_f8 = nullptr;
+        T* m_begin = nullptr;
+        void* m_f24 = nullptr;
+        T* m_end = nullptr;
     };
 
     void AddComponent(Component* component);
@@ -61,11 +128,27 @@ public:
     ComponentCollection* ComponentCollectionForInterface(long interfaceId);
     void ManageInterface(long interfaceId);
     template<typename T>
-    ComponentCollection::Collection<T*> ComponentsWithInterface();
+    ComponentCollection::Collection<T*> ComponentsWithInterface() {
+        return ComponentsWithInterface<T>(T::Interface());
+    }
+
+    template<typename T>
+    ComponentCollection::Collection<T*> ComponentsWithInterface(long interfaceId) {
+        return ComponentCollection::Collection<T*>(ComponentCollectionForInterface(interfaceId));
+    }
 
     std::set<long> m_managedInterfaces;                 // +0 (24 bytes)
     std::map<long, ComponentCollection*> m_collections; // +24 (24 bytes)
 };
+
+// Preserve the existing strong PortalComponent overload in the native ABI.
+template<>
+ComponentCollection::Collection<PortalComponent*> ComponentManager::ComponentsWithInterface<PortalComponent>();
+
+static_assert(sizeof(ComponentCollection::Collection<Component*>) == 5 * sizeof(void*),
+              "ComponentCollection range must keep its five-word layout");
+static_assert(sizeof(ComponentCollection::Collection<Component*>::const_iterator) == 2 * sizeof(void*),
+              "ComponentCollection iterator must keep its two-word layout");
 
 class ComponentFactory {
 public:
