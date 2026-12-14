@@ -14,6 +14,7 @@
 namespace Caver {
 
 class DamageComponent;
+class HealthComponent;
 
 // One queued damage impact. Layout proven from AddPotentialImpact's
 // stack construction and the 64-byte element stride in the
@@ -102,6 +103,8 @@ public:
     void ResolvePotentialImpacts(bool deliverAll);
     void DeliverImpact(DamageImpact* impact);
     bool IsImpactBlocked(const DamageImpact& impact);
+    bool ShouldInflictDamageToHealthComponent(HealthComponent* health);
+    int RandomDamage() const;
 
     std::vector<DamageImpact> m_impacts;        // +104 — impacts pending resolution
     std::vector<DamageImpact> m_blockableImpacts; // +128 — impacts that can be blocked (matched against m_impacts)
