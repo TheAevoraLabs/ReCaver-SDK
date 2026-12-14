@@ -31,6 +31,9 @@ class MeshInstance;
 class MeshClipper {
 public:
     MeshClipper();
+    ~MeshClipper();
+    MeshClipper(const MeshClipper&) = delete;
+    MeshClipper& operator=(const MeshClipper&) = delete;
 
     void InitWithMeshInstance(MeshInstance* instance, const Matrix4& matrix);
     void ClipWithPlane(const Vector4& plane);

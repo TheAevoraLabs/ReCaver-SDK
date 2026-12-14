@@ -29,11 +29,9 @@ class MeshMaterial;
 
 class MeshMaterial {
 public:
-    MeshMaterial() : m_field48(0) {
-        m_color0.r = 1.0f; m_color0.g = 1.0f; m_color0.b = 1.0f; m_color0.a = 1.0f;
-        m_color1.r = 1.0f; m_color1.g = 1.0f; m_color1.b = 1.0f; m_color1.a = 1.0f;
-        m_color2.r = 1.0f; m_color2.g = 1.0f; m_color2.b = 1.0f; m_color2.a = 1.0f;
-    }
+    MeshMaterial();
+    MeshMaterial(const MeshMaterial& other);
+    MeshMaterial& operator=(const MeshMaterial& other);
     ~MeshMaterial() {}
 
     void LoadFromProtobufMessage(const Proto::MeshMaterial& message);

@@ -39,6 +39,9 @@ class MeshInstance {
     friend class MeshBuilder;
 public:
     MeshInstance();
+    ~MeshInstance();
+    MeshInstance(const MeshInstance&) = delete;
+    MeshInstance& operator=(const MeshInstance&) = delete;
 
     static boost::shared_ptr<MeshInstance> InstanceWithMesh(
         const boost::shared_ptr<Mesh>& mesh, bool flag);
