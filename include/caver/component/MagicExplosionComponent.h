@@ -17,9 +17,8 @@
 //   +160 intrusive_ptr<CollisionShapeComponent> — created by
 //        SetDamage (circle shape, radius 150, initially disabled).
 //   +168 FloatColor color (ctor (1,1,1,1); proto color, binding 1).
-//   +184 FloatColor — read by Draw as a component-wise multiplier of
-//        +168; never written by any function of this class in the
-//        golden binary and NOT initialised by the ctor (UNRECOVERED).
+//   +184 FloatColor — the blast sprite's modulation tint. ARMv7
+//        setModulatingColor confirms this separate authored multiplier.
 //   +200 Vector2 direction (set by ExplodeToDirection; Update's
 //        starting branch resets it to (1, 0)).
 //   +208 float — radius / duration ratio, computed by
@@ -103,6 +102,8 @@ public:
     virtual ~MagicExplosionComponent();
 
     static MagicExplosionComponent* Create();
+    void setModulatingColor(const FloatColor& color);
+
     static long Interface();
 
     virtual Component* Clone() const;
@@ -143,7 +144,7 @@ public:
     boost::intrusive_ptr<DamageComponent> m_damageComponent;           // +152
     boost::intrusive_ptr<CollisionShapeComponent> m_collisionComponent; // +160
     FloatColor m_color;             // +168 — ctor (1,1,1,1)
-    FloatColor m_field184;          // +184 — UNRECOVERED (see top note)
+    FloatColor m_field184;          // +184 — blast sprite modulation tint
     Vector2 m_direction;            // +200
     float m_field208;               // +208 — radius / duration
     float m_field212;               // +212 — UNRECOVERED (2*pi default in Update)

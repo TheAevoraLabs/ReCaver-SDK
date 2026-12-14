@@ -22,6 +22,8 @@ public:
     GlowComponent();
     virtual ~GlowComponent();
 
+    void setModulatingColor(const FloatColor& color);
+
     static long Interface();
 
     // Narrowed non-virtual overload (golden EPKS0_), not a vtable override.

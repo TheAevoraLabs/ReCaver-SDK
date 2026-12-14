@@ -37,6 +37,9 @@ public:
     virtual Component* Clone() const;
     virtual std::string className() const;
 
+    void setColor(const Color& color);
+    void setModulatingColor(const FloatColor& color);
+
     void ResetTrail();
     void AddSegment(const Vector3& point1, const Vector3& point2, float t);
     void Draw(RenderingContext* context, const Matrix4& matrix) const;
