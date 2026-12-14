@@ -78,6 +78,8 @@ public:
     void Init(const boost::shared_ptr<GameState>& gameState);
     void SetItem(const boost::shared_ptr<Item>& item);
     void SetSkill(const boost::shared_ptr<Skill>& skill);
+    boost::shared_ptr<Item> item();
+    boost::shared_ptr<Item> Trinket();
     void SetTrinket(const boost::shared_ptr<Item>& trinket);
 
     // _ZN5Caver18InventoryItemPanel12UpdateLabelsEv @0x4B0424, 5,552
@@ -161,6 +163,8 @@ public:
     ~InventoryTrinketSlot() override;
 
     void Init(const boost::shared_ptr<GameState>& gameState, float scale);
+    boost::shared_ptr<Item> trinket();
+    void SetHighlighted(bool highlighted);
     void SetTrinket(const boost::shared_ptr<Item>& trinket);
     void SetEmptySlotIconTexture(const boost::intrusive_ptr<Texture>& texture);
     void UpdateHighlightedState();
