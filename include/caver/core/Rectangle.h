@@ -74,9 +74,11 @@ struct Rectangle {
     Rectangle RectangleByInsetting(float amount) const;
     void FlipVertically();
     void Scale(const Vector2& scale);
+    void Scale(float scale);
     void Transform(const Vector2& position, float rotation);
     Rectangle RotatedRectangle(float angle) const;
     Rectangle ScaledRectangle(const Vector2& scale) const;
+    Rectangle ScaledRectangle(float scale) const;
     Rectangle TransformedRectangle(const Vector2& position, float rotation) const;
     Rectangle TransformedRectangle(const Vector2& position, float rotation,
                                    const Vector2& scale) const;

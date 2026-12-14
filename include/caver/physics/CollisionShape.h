@@ -57,9 +57,19 @@ int CollisionVectorCompare(const Vector2& candidate, float candidateDepth,
 
 // Geometry payloads of a Shape. Polygon's vector and flags are shared
 // with GroundPolygonComponent's embedded contour.
+struct LineSegment;
+
 struct Circle {
     Vector2 center; // +0
     float radius;   // +8
+
+    bool PointInside(const Vector2& point) const;
+    bool IntersectsWithCircle(const Circle& other) const;
+    float SpanOnAxis(const Vector2& axis, float* minOut, float* maxOut) const;
+    bool IntersectsLineSegmentOnAxis(const LineSegment& segment,
+                                    const Vector2& axis, float* minOut,
+                                    float* maxOut) const;
+    Rectangle Bounds() const;
 };
 
 struct Polygon {
@@ -75,7 +85,13 @@ struct Polygon {
     // first at index count (the closed-polygon wrap entry), so
     // m_vertices holds count + 1 entries, as SetVertices does.
     Polygon(int count, const Vector2* vertices, bool closed);
+    Polygon(const Polygon&);
+    Polygon(Polygon&&) noexcept;
+    Polygon& operator=(const Polygon&);
+    Polygon& operator=(Polygon&&) = default;
     void SetVertices(int count, const Vector2* vertices);
+    void setVertexAtIndex(int index, const Vector2& vertex);
+    LineSegment segmentAtIndex(int index) const;
     bool VertexAtIndexIsConvexCCW(int index);
     // Golden 0x537914: ray-crossing point-in-polygon over the count
     // contour vertices (the +1 duplicate wrap entry is not visited).
@@ -94,6 +110,8 @@ struct Polygon {
 struct LineSegment {
     Vector2 start; // +0
     Vector2 end;   // +8
+
+    Vector2 EvaluatePosition(float t) const;
 
     // Golden: _ZNK5Caver11LineSegment6BoundsEv (returns the segment's
     // bounding Rectangle by value). Declared by the core slice for
