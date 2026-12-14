@@ -50,7 +50,17 @@ namespace Caver {
 
 class GuideTarget;
 class MapNode;
-class QuestText;
+namespace Proto { class QuestText; }
+
+class QuestText {
+public:
+    void LoadFromProtobufMessage(const Proto::QuestText& message);
+    void SaveToProtobufMessage(Proto::QuestText* message) const;
+    std::string LineAtIndex(int index) const;
+
+    std::string m_name;
+    std::vector<std::string> m_lines;
+};
 
 namespace Proto {
 class CharacterState;
@@ -141,6 +151,7 @@ class GameState {
 public:
     GameState(const boost::shared_ptr<GameData>& gameData);
     ~GameState();
+    boost::shared_ptr<QuestText> QuestTextAtIndex(int index) const;
 
     void LoadFromProtobufMessage(const Proto::GameState& message);
     void SaveToProtobufMessage(Proto::GameState* message) const;
@@ -149,12 +160,7 @@ public:
     LevelState* StateForLevelWithName(const std::string& name, bool createIfMissing);
     QuestState* StateForQuestWithName(const std::string& name);
     QuestState* AddStateForQuestWithName(const std::string& name);
-    // The QuestText class is defined only in GameState.cpp (its own
-    // slice), so the Character.AddQuestText Lua function cannot
-    // construct one directly; this helper does it here. Behaviour
-    // follows the golden Character.AddQuestText body @0x436300: a
-    // QuestText whose name is arg1 and whose lines are the arg2
-    // table's strings is appended to m_questTexts (GameState +464).
+    // Append a quest text record with the lines in order.
     void AddQuestText(const std::string& questName,
                       const std::vector<std::string>& lines);
 

@@ -46,6 +46,7 @@ public:
     void SaveToProtobufMessage(Proto::Map* message) const;
     boost::shared_ptr<MapNode> NodeForName(const std::string& name);
     void UnflagAllNodes();
+    boost::shared_ptr<MapNode> nodeAtIndex(int index);
     boost::shared_ptr<MapPath> FindPath(const std::string& from, const std::string& to);
     void RecursivelySetNodePositions(MapNode* node);
 

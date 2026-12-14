@@ -99,6 +99,7 @@ public:
     virtual float minDepth() const;                                          // slot 29 — golden returns the float in s0
     virtual float maxDepth() const;                                          // slot 30 — golden returns the float in s0
     virtual bool IsVisualComponent() const;                                  // slot 31
+    bool hasLabel() const;
     virtual std::string className() const = 0;                               // slot 32 — pure (golden slot holds __cxa_pure_virtual)
 
     // Non-virtual (absent from the vtable):
