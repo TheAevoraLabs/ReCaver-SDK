@@ -7,6 +7,7 @@ namespace Caver {
 
 class AnimationComponent : public Component {
 public:
+    static std::string ClassName();
     static long Interface();
 };
 

@@ -14,6 +14,7 @@ class ComponentManager;
 
 class BlendAnimationComponent : public AnimationComponent {
 public:
+    static std::string ClassName();
     BlendAnimationComponent();
     virtual ~BlendAnimationComponent();
 

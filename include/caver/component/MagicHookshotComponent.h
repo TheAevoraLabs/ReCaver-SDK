@@ -15,6 +15,7 @@ namespace Caver {
 
 class MagicHookshotComponent : public SpellComponent {
 public:
+    static std::string ClassName();
     MagicHookshotComponent();
     virtual ~MagicHookshotComponent();
     static MagicHookshotComponent* Create();

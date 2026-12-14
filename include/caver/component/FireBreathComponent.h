@@ -13,6 +13,7 @@ namespace Caver {
 
 class FireBreathComponent : public SpellComponent {
 public:
+    static std::string ClassName();
     FireBreathComponent();
     virtual ~FireBreathComponent();
     static FireBreathComponent* Create();

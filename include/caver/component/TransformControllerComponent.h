@@ -18,6 +18,7 @@ namespace Caver {
 
 class TransformControllerComponent : public Component {
 public:
+    static std::string ClassName();
     TransformControllerComponent();
     virtual ~TransformControllerComponent();
 

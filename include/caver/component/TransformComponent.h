@@ -11,6 +11,7 @@ namespace Caver {
 // at 0x61BC28 (sizeof 0xA8 = 168 bytes).
 class TransformComponent : public Component {
 public:
+    static std::string ClassName();
     TransformComponent();
     virtual ~TransformComponent();
 

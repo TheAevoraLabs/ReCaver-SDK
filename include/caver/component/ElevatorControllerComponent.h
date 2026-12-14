@@ -50,6 +50,7 @@ namespace Caver {
 
 class ElevatorControllerComponent : public Component {
 public:
+    static std::string ClassName();
     ElevatorControllerComponent();
     virtual ~ElevatorControllerComponent();
 

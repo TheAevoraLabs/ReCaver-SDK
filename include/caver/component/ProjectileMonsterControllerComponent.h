@@ -29,6 +29,7 @@ namespace Caver {
 
 class ProjectileMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    static std::string ClassName();
     // No destructor is declared: the golden emits only the implicit
     // deleting destructor (slot 3) and leaves the complete-object slot 2
     // pointing at MonsterControllerComponent's destructor.

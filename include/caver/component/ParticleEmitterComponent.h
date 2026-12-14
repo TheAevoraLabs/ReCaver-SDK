@@ -65,6 +65,7 @@ class RenderingContext;
 
 class ParticleEmitterComponent : public Component {
 public:
+    static std::string ClassName();
     ParticleEmitterComponent();
     virtual ~ParticleEmitterComponent();
 

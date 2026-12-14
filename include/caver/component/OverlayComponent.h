@@ -16,6 +16,7 @@ class RenderingContext;
 //   33     Draw(RenderingContext*, const Camera*, const Rectangle&) = 0 (pure virtual @slot 35 in layout)
 class OverlayComponent : public Component {
 public:
+    static std::string ClassName();
     OverlayComponent();
     virtual ~OverlayComponent();
 

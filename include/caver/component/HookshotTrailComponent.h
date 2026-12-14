@@ -23,6 +23,7 @@ static_assert(sizeof(HookshotTrailVertex) == 16, "sizeof HookshotTrailVertex mus
 
 class HookshotTrailComponent : public GlowComponent {
 public:
+    static std::string ClassName();
     HookshotTrailComponent();
     virtual ~HookshotTrailComponent();
 

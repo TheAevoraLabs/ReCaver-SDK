@@ -18,6 +18,7 @@ namespace Caver {
 
 class SpellComponent : public Component {
 public:
+    static std::string ClassName();
     SpellComponent();
     // Defined in-class (as in the golden, where D1/D2/D0 and the
     // small accessors below are weak symbols — header-inline in the

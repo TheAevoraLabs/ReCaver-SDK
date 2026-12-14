@@ -12,6 +12,7 @@ namespace Caver {
 // at 0x61B3B0 (sizeof 0x78 = 120 bytes).
 class SpawnPointComponent : public Component {
 public:
+    static std::string ClassName();
     SpawnPointComponent();
     virtual ~SpawnPointComponent();
 

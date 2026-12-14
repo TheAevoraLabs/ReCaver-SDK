@@ -24,6 +24,7 @@ namespace Caver {
 
 class KeyframeAnimationComponent : public AnimationComponent {
 public:
+    static std::string ClassName();
     KeyframeAnimationComponent();
     virtual ~KeyframeAnimationComponent();
 

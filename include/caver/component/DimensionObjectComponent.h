@@ -12,6 +12,7 @@ namespace Caver {
 
 class DimensionObjectComponent : public Component {
 public:
+    static std::string ClassName();
     DimensionObjectComponent();
     virtual ~DimensionObjectComponent();
 

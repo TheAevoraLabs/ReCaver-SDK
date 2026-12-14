@@ -20,6 +20,7 @@ namespace Caver {
 
 class DoorControllerComponent : public Component {
 public:
+    static std::string ClassName();
     DoorControllerComponent();
     virtual ~DoorControllerComponent();
 

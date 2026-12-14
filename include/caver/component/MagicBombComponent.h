@@ -13,6 +13,7 @@ class MagicExplosionComponent;
 
 class MagicBombComponent : public SpellComponent {
 public:
+    static std::string ClassName();
     MagicBombComponent();
     virtual ~MagicBombComponent();
     static MagicBombComponent* Create();

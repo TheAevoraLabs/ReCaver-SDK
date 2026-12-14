@@ -22,6 +22,7 @@ class SpellComponent;
 
 class SkillComponent : public Component {
 public:
+    static std::string ClassName();
     SkillComponent();
     virtual ~SkillComponent();
 

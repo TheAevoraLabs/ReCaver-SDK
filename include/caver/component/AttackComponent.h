@@ -63,6 +63,7 @@ namespace Caver {
 
 class AttackComponent : public Component {
 public:
+    static std::string ClassName();
     AttackComponent();
     virtual ~AttackComponent();
 

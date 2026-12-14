@@ -52,6 +52,7 @@ class RenderingContext;
 
 class ModelComponent : public Component {
 public:
+    static std::string ClassName();
     ModelComponent();
     virtual ~ModelComponent();
 

@@ -29,6 +29,7 @@ struct BoneInstanceData;
 
 class ObjectLinkControllerComponent : public Component {
 public:
+    static std::string ClassName();
     ObjectLinkControllerComponent();
     virtual ~ObjectLinkControllerComponent();
 

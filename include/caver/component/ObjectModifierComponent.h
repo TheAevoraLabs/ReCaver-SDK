@@ -18,6 +18,7 @@ enum ObjectModifierType {
 
 class ObjectModifierComponent : public Component {
 public:
+    static std::string ClassName();
     ObjectModifierComponent();
     virtual ~ObjectModifierComponent();
     static ObjectModifierComponent* Create();

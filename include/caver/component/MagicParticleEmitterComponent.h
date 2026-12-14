@@ -12,6 +12,7 @@ namespace Caver {
 
 class MagicParticleEmitterComponent : public ParticleEmitterComponent {
 public:
+    static std::string ClassName();
     MagicParticleEmitterComponent();
     virtual ~MagicParticleEmitterComponent();
 

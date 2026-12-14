@@ -44,6 +44,7 @@ struct SafePosition {
 
 class HeroEntityComponent : public EntityComponent {
 public:
+    static std::string ClassName();
     HeroEntityComponent();
     virtual ~HeroEntityComponent();
 

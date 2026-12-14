@@ -15,6 +15,7 @@ namespace Caver {
 
 class SwingComponent : public Component {
 public:
+    static std::string ClassName();
     SwingComponent();
     virtual ~SwingComponent();
 

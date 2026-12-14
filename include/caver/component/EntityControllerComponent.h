@@ -71,6 +71,7 @@ namespace Caver {
 
 class EntityControllerComponent : public Component {
 public:
+    static std::string ClassName();
     EntityControllerComponent();
     virtual ~EntityControllerComponent();
 

@@ -19,6 +19,7 @@ class Sprite;
 
 class HealthComponent : public Component {
 public:
+    static std::string ClassName();
     HealthComponent();
     virtual ~HealthComponent();
 

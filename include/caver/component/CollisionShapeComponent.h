@@ -61,6 +61,7 @@ struct SceneGridEntry;
 
 class CollisionShapeComponent : public Component {
 public:
+    static std::string ClassName();
     CollisionShapeComponent();
     virtual ~CollisionShapeComponent();
 

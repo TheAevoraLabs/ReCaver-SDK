@@ -29,6 +29,7 @@ class ParticleEmitterComponent;
 
 class EntityComponent : public Component {
 public:
+    static std::string ClassName();
     EntityComponent();
     virtual ~EntityComponent();
 

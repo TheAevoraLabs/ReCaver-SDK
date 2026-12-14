@@ -24,6 +24,7 @@ class CollisionShapeComponent;
 
 class PhysicsObjectComponent : public Component {
 public:
+    static std::string ClassName();
     PhysicsObjectComponent();
     virtual ~PhysicsObjectComponent();
 

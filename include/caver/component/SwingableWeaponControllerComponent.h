@@ -24,6 +24,7 @@ class SwingableWeaponControllerComponent;
 
 class SwingableWeaponControllerComponent : public Component {
 public:
+    static std::string ClassName();
     SwingableWeaponControllerComponent();
     virtual ~SwingableWeaponControllerComponent();
 

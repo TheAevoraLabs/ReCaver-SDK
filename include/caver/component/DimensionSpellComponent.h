@@ -9,6 +9,7 @@ namespace Caver {
 
 class DimensionSpellComponent : public SpellComponent {
 public:
+    static std::string ClassName();
     DimensionSpellComponent();
     virtual ~DimensionSpellComponent();
     static DimensionSpellComponent* Create();

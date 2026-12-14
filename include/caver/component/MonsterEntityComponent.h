@@ -46,6 +46,7 @@ namespace Caver {
 
 class MonsterEntityComponent : public EntityComponent {
 public:
+    static std::string ClassName();
     MonsterEntityComponent();
     virtual ~MonsterEntityComponent();
 

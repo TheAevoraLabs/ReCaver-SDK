@@ -37,6 +37,7 @@ extern std::string typeStrings[6];
 
 class LightComponent : public Component {
 public:
+    static std::string ClassName();
     // Proto::LightComponent::Type (Scene.proto) — Type_V0..Type_V4.
     enum Type {
         TypeUnknown = 0,

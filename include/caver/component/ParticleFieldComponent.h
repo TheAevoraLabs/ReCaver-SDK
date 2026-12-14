@@ -55,6 +55,7 @@ namespace Caver {
 // IUpdateable secondary: @0x622FA8
 class ParticleFieldComponent : public Component {
 public:
+    static std::string ClassName();
     ParticleFieldComponent();
     virtual ~ParticleFieldComponent();
 

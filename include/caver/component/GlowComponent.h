@@ -18,6 +18,7 @@ struct Vector3;
 //   34     Draw(RenderingContext*, const Matrix4&, const Vector3&, const Vector3&) = 0
 class GlowComponent : public Component {
 public:
+    static std::string ClassName();
     GlowComponent();
     virtual ~GlowComponent();
 

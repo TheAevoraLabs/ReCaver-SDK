@@ -66,6 +66,7 @@ std::string StringForSpecialDamageType(SpecialDamageType value);
 
 class DamageComponent : public Component {
 public:
+    static std::string ClassName();
     DamageComponent();
     virtual ~DamageComponent();
 

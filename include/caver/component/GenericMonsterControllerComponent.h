@@ -13,6 +13,7 @@ namespace Caver {
 
 class GenericMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    static std::string ClassName();
     GenericMonsterControllerComponent();
     virtual ~GenericMonsterControllerComponent();
 

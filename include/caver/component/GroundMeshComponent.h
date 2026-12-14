@@ -26,6 +26,7 @@ class RenderingContext;
 
 class GroundMeshComponent : public Component {
 public:
+    static std::string ClassName();
     GroundMeshComponent();
     virtual ~GroundMeshComponent();
 

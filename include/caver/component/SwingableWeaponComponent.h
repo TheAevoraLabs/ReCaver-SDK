@@ -33,6 +33,7 @@ using SwingableOutlet = ComponentOutlet<T>;
 
 class SwingableWeaponComponent : public Component {
 public:
+    static std::string ClassName();
     SwingableWeaponComponent();
     virtual ~SwingableWeaponComponent();
 

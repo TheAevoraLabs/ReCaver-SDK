@@ -31,6 +31,7 @@ namespace Caver {
 
 class BushControllerComponent : public Component {
 public:
+    static std::string ClassName();
     BushControllerComponent();
     virtual ~BushControllerComponent();
 

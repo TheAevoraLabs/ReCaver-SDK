@@ -13,6 +13,7 @@ class RenderingContext;
 
 class SimpleGlowComponent : public GlowComponent {
 public:
+    static std::string ClassName();
     SimpleGlowComponent();
     virtual ~SimpleGlowComponent();
 

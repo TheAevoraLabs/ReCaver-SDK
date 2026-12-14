@@ -54,6 +54,7 @@ private:
 
 class WeaponGlowComponent : public GlowComponent {
 public:
+    static std::string ClassName();
     WeaponGlowComponent();
     virtual ~WeaponGlowComponent();
 

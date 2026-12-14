@@ -8,6 +8,7 @@ namespace Caver {
 
 class ManaComponent : public Component {
 public:
+    static std::string ClassName();
     ManaComponent();
     virtual ~ManaComponent();
 

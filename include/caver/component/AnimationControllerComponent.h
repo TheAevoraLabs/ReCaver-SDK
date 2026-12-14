@@ -25,6 +25,7 @@ class AnimBlendNode;
 
 class AnimationControllerComponent : public Component {
 public:
+    static std::string ClassName();
     AnimationControllerComponent();
     virtual ~AnimationControllerComponent();
 

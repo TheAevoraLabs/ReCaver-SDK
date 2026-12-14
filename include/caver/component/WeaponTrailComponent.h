@@ -14,6 +14,7 @@ struct Vector3;
 
 class WeaponTrailComponent : public Component {
 public:
+    static std::string ClassName();
     WeaponTrailComponent();
     virtual ~WeaponTrailComponent();
 

@@ -17,6 +17,7 @@ class RenderingContext;
 // at 0x61B6C0 (sizeof 0x80 = 128 bytes).
 class TextBubbleComponent : public OverlayComponent {
 public:
+    static std::string ClassName();
     TextBubbleComponent();
     virtual ~TextBubbleComponent();
 

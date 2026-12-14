@@ -13,6 +13,7 @@ namespace Caver {
 
 class MagicBoltComponent : public SpellComponent {
 public:
+    static std::string ClassName();
     MagicBoltComponent();
     virtual ~MagicBoltComponent();
     static MagicBoltComponent* Create();

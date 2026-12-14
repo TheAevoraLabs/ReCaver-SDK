@@ -16,6 +16,7 @@ class RenderingContext;
 // at 0x61AE30 (sizeof 0x88 = 136 bytes).
 class ShadowVolumeComponent : public Component {
 public:
+    static std::string ClassName();
     ShadowVolumeComponent();
     virtual ~ShadowVolumeComponent();
 

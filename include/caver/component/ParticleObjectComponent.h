@@ -11,6 +11,7 @@ namespace Caver {
 
 class ParticleObjectComponent : public Component {
 public:
+    static std::string ClassName();
     ParticleObjectComponent();
     virtual ~ParticleObjectComponent();
 

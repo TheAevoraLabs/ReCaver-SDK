@@ -30,6 +30,7 @@ class SceneObject;
 
 class PortalComponent : public Component {
 public:
+    static std::string ClassName();
     PortalComponent();
     virtual ~PortalComponent();
 

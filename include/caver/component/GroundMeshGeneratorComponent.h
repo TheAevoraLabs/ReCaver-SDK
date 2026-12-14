@@ -12,6 +12,7 @@ namespace Caver {
 
 class GroundMeshGeneratorComponent : public Component {
 public:
+    static std::string ClassName();
     enum MeshType { MeshTypePlain = 0, MeshTypeRoundedHat = 1 };
 
     GroundMeshGeneratorComponent();

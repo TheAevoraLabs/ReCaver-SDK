@@ -10,6 +10,7 @@ namespace Caver {
 
 class GroundPolygonComponent : public Component {
 public:
+    static std::string ClassName();
     GroundPolygonComponent();
     virtual ~GroundPolygonComponent();
     static GroundPolygonComponent* Create();

@@ -10,6 +10,7 @@ namespace Caver {
 
 class EntityActionComponent : public Component {
 public:
+    static std::string ClassName();
     EntityActionComponent();
     virtual ~EntityActionComponent();
 

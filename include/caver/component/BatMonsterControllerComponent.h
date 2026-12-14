@@ -14,6 +14,7 @@ namespace Caver {
 
 class BatMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    static std::string ClassName();
     BatMonsterControllerComponent();
     virtual ~BatMonsterControllerComponent();
 

@@ -19,6 +19,7 @@ class RenderingContext;
 
 class BackgroundComponent : public Component {
 public:
+    static std::string ClassName();
     BackgroundComponent();
     virtual ~BackgroundComponent() {}
 

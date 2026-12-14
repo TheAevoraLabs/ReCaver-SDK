@@ -20,6 +20,7 @@ class SceneObject;
 
 class EntityInfoComponent : public Component {
 public:
+    static std::string ClassName();
     EntityInfoComponent();
     virtual ~EntityInfoComponent();
 

@@ -18,6 +18,7 @@ class Texture;
 // at 0x61B8E8 (sizeof 0x98 = 152 bytes).
 class TextureMappingComponent : public Component {
 public:
+    static std::string ClassName();
     TextureMappingComponent();
     virtual ~TextureMappingComponent();
 

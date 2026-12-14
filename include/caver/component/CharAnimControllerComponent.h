@@ -45,6 +45,7 @@ class AnimKeysNode;
 // ---------------------------------------------------------------------------
 class CharAnimControllerComponent : public AnimationControllerComponent {
 public:
+    static std::string ClassName();
     CharAnimControllerComponent();
     virtual ~CharAnimControllerComponent();
 

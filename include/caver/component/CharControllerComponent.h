@@ -30,6 +30,7 @@ class SceneObject;
 
 class CharControllerComponent : public Component {
 public:
+    static std::string ClassName();
     CharControllerComponent();
     virtual ~CharControllerComponent();
 

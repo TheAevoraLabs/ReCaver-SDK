@@ -98,6 +98,7 @@ struct MagicExplosionSprite : public Sprite {
 
 class MagicExplosionComponent : public Component {
 public:
+    static std::string ClassName();
     MagicExplosionComponent();
     virtual ~MagicExplosionComponent();
 

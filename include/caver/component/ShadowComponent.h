@@ -20,6 +20,7 @@ class Texture;
 // at 0x61ACA0 (sizeof 0xD8 = 216 bytes).
 class ShadowComponent : public Component {
 public:
+    static std::string ClassName();
     ShadowComponent();
     virtual ~ShadowComponent();
 

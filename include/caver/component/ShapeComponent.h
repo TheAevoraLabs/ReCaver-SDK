@@ -21,6 +21,7 @@ struct Matrix4;
 //   36     SetDefaultShapeOfType(Shape::Type)
 class ShapeComponent : public Component {
 public:
+    static std::string ClassName();
     ShapeComponent();
     virtual ~ShapeComponent();
 

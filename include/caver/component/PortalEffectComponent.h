@@ -16,6 +16,7 @@ class RenderingContext;
 
 class PortalEffectComponent : public GlowComponent {
 public:
+    static std::string ClassName();
     // Golden Vertex layout (CreateVertices 0x39C7FC, UpdateVertices
     // 0x39D1F4, Draw 0x39D2C0), stride 32. NOTE: an earlier revision
     // had color at +12 and texcoord at +16/+20 — swapped relative to

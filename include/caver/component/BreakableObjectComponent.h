@@ -21,6 +21,7 @@ namespace Caver {
 
 class BreakableObjectComponent : public Component {
 public:
+    static std::string ClassName();
     BreakableObjectComponent();
     virtual ~BreakableObjectComponent();
 

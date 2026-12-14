@@ -20,6 +20,7 @@ class SceneObject;
 
 class PressureTriggerComponent : public Component {
 public:
+    static std::string ClassName();
     PressureTriggerComponent();
     virtual ~PressureTriggerComponent();
 
