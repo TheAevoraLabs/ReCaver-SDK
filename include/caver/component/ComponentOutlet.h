@@ -79,6 +79,23 @@ public:
         return m_target;
     }
 
+    // ARM32 typed setter, e.g. ModelComponent at 0x28DF40. Its
+    // intrusive_ptr reset retains before swapping; keep this distinct
+    // from the ARM64 virtual ConnectTo body and store order below.
+    void setTarget(T* component)
+    {
+        T* const oldTarget = m_target;
+        if (oldTarget == component)
+            return;
+        if (component)
+            intrusive_ptr_add_ref(component);
+        m_target = component;
+        if (oldTarget)
+            intrusive_ptr_release(oldTarget);
+        if (component)
+            m_identifier = component->m_identifier;
+    }
+
     void ConnectTo(Component* component)
     {
         T* oldTarget = m_target;
