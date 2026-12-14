@@ -39,6 +39,7 @@ public:
     ModelComponent* model();
     WeaponTrailComponent* trail();
     WeaponTrailComponent* glowTrail();
+    WeaponGlowComponent* glow();
 
     static std::string ClassName();
     SwingableWeaponComponent();
