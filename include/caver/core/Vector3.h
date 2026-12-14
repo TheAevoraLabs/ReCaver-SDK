@@ -34,6 +34,13 @@ struct Vector3 {
     void Normalize();
     Vector3 Normalized() const;
     bool IsClose(const Vector3& other, float epsilon) const;
+    Vector3 Cross(const Vector3& other) const;
+    float Dot(const Vector3& other) const;
+    float DistanceSquared(const Vector3& other) const;
+    float Distance(const Vector3& other) const;
+    Vector3& operator-=(const Vector3& other);
+    Vector3& operator+=(const Vector3& other);
+    Vector3& operator*=(float scale);
 };
 
 extern const Vector3 Vector3Zero;

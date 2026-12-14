@@ -42,6 +42,10 @@ struct FloatColor {
     // _ZNK5Caver10FloatColor10SaturationEv @0x514BB4 and
     // _ZNK5Caver10FloatColor9LightnessEv @0x514C3C: the same HSL math as
     // GetHSLComponents, each returning only the one component.
+    FloatColor& operator*=(float scale);
+    FloatColor& operator+=(const FloatColor& other);
+    FloatColor operator*(const FloatColor& other) const;
+
     float Hue() const;
     float Saturation() const;
     float Lightness() const;

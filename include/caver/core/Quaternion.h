@@ -27,6 +27,12 @@ struct Quaternion {
 
     void Normalize();
     float Length() const;
+    float LengthSquared() const;
+    float Dot(const Quaternion& other) const;
+    Quaternion& operator*=(float scale);
+    Quaternion& operator+=(const Quaternion& other);
+    Quaternion operator*(float scale) const;
+    Quaternion operator+(const Quaternion& other) const;
     static Quaternion FromRotationMatrix(const Matrix4& matrix);
 
     // _ZNK5Caver10Quaternion12RotationAxisEv @0x5384EC and

@@ -25,6 +25,8 @@ struct Color {
     // Proven from the golden symbol
     // _ZN5Caver5Color14FromFloatColorERKNS_10FloatColorE.
     static Color FromFloatColor(const FloatColor& color);
+    static Color FromFloatValues(float r, float g, float b, float a);
+    Color operator*(float scale) const;
     Color ColorByReversingAlphaPremultiplication();
 };
 

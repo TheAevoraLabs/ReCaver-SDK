@@ -37,6 +37,7 @@ struct Vector2 {
     Vector2 Rotated(float rotation) const;
     Vector2 RotatedWithSinCos(float sinValue, float cosValue);
     bool IsClose(const Vector2& other, float epsilon) const;
+    float Distance(const Vector2& other) const;
     static Vector2 FromAngle(float angle);
     Vector2 RotatedAroundPoint(float rotation, const Vector2& point) const;
 
