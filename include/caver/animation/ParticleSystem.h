@@ -63,6 +63,10 @@
 namespace Caver {
 
 struct Particle {
+    // Keep the stock Android ABI entry point while allowing hot-loop inlining.
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
     Particle()
         : type(0), rotation(0.0f), rotationVelocity(0.0f), size(0.0f),
           endSize(1.0f), alpha(1.0f), life(0.0f), age(0.0f) {
@@ -71,6 +75,11 @@ struct Particle {
         color.r = 255; color.g = 255; color.b = 255; color.a = 255;
         scale.x = 1.0f; scale.y = 1.0f;
     }
+
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    Particle& operator=(const Particle&) = default;
 
     int type;               // +0
     Vector3 position;       // +4
@@ -87,6 +96,15 @@ struct Particle {
 };
 
 struct ParticleType {
+    ParticleType() = default;
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    ParticleType(const ParticleType&) = default;
+    ParticleType(ParticleType&&) = default;
+    ParticleType& operator=(const ParticleType&) = default;
+    ParticleType& operator=(ParticleType&&) = default;
+
     boost::intrusive_ptr<Texture> texture; // +0
     Rectangle rect;                        // +8
     Vector2 corners[4];                    // +24
@@ -98,6 +116,9 @@ class RenderingContext;
 class ParticleSystem {
 public:
     ParticleSystem();
+    ~ParticleSystem();
+    ParticleSystem(const ParticleSystem&) = delete;
+    ParticleSystem& operator=(const ParticleSystem&) = delete;
 
     void InitWithMaxParticles(int maxParticles);
     void setModulatingColor(const FloatColor& color);
