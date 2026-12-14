@@ -26,6 +26,7 @@ public:
     virtual void SaveToProtobufMessage(Proto::Component* message) const;
     virtual bool ShouldSave();
     virtual void Prepare();
+    const boost::intrusive_ptr<Texture>& texture();
     virtual void GetBindings(std::vector<Binding>* bindings);
     virtual void GetEnumValuesForBindedProperty(
         int property, std::vector<BindingValue>* values);

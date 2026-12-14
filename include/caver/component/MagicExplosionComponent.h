@@ -137,6 +137,8 @@ public:
     boost::intrusive_ptr<SceneObject> CasterObject();
 
     ComponentOutlet<ParticleEmitterComponent> m_particleEmitterOutlet; // +104 (id +112, target +120)
+    SoundEffectComponent* sound();
+
     ComponentOutlet<SoundEffectComponent> m_soundOutlet;               // +128 (id +136, target +144)
     boost::intrusive_ptr<DamageComponent> m_damageComponent;           // +152
     boost::intrusive_ptr<CollisionShapeComponent> m_collisionComponent; // +160

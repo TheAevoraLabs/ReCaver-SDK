@@ -39,6 +39,8 @@ public:
     virtual std::string className() const;
 
     void HandleGroundCollision(const CollisionMessageData& data);
+    void SetModel(ModelComponent* model);
+    void setVelocity(const Vector3& velocity);
 
     ComponentOutlet<ModelComponent> m_modelOutlet; // +104
     PhysicsObjectState m_physicsState;             // +128
