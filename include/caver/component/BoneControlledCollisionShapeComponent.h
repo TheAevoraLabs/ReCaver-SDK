@@ -13,6 +13,8 @@ struct BoneInstanceData;
 
 class BoneControlledCollisionShapeComponent : public CollisionShapeComponent {
 public:
+    ModelComponent* controllingModel();
+
     static std::string ClassName();
     BoneControlledCollisionShapeComponent();
     virtual ~BoneControlledCollisionShapeComponent();

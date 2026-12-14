@@ -15,6 +15,9 @@ class SceneObject;
 
 class SkellyMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    ShapeComponent* attackArea();
+    CharControllerComponent* charController();
+
     static std::string ClassName();
     SkellyMonsterControllerComponent();
     virtual ~SkellyMonsterControllerComponent();

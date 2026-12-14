@@ -14,6 +14,9 @@ namespace Caver {
 
 class BatMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    KeyframeAnimationComponent* flyAnimation();
+    SoundEffectComponent* flapSound();
+
     static std::string ClassName();
     BatMonsterControllerComponent();
     virtual ~BatMonsterControllerComponent();

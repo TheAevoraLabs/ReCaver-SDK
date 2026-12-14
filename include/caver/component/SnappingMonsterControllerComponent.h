@@ -20,6 +20,11 @@ namespace Caver {
 
 class SnappingMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    ShapeComponent* attackArea();
+    SoundEffectComponent* attackSound();
+    BlendAnimationComponent* blendAnimation();
+    KeyframeAnimationComponent* attackAnimation();
+
     static std::string ClassName();
     SnappingMonsterControllerComponent();
     virtual ~SnappingMonsterControllerComponent();
