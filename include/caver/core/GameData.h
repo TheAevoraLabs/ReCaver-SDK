@@ -46,6 +46,8 @@ public:
     friend class GameState;
 
     ~GameData();
+    boost::shared_ptr<GuideTarget> GuideTargetAtIndex(int index);
+    boost::shared_ptr<Quest> QuestAtIndex(int index);
 
     void LoadFromProtobufMessage(const Proto::GameData& message);
     void SaveToProtobufMessage(Proto::GameData* message) const;

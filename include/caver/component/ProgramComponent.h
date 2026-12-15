@@ -30,6 +30,7 @@ class ProgramState;
 
 class ProgramComponent : public Component {
 public:
+    static std::string ClassName();
     // The IN-ENGINE trigger order, recovered from the two permutation
     // tables the golden switches through: Load's proto->engine table at
     // .rodata 0x264A4C and Save's engine->proto table at 0x264A74. Both

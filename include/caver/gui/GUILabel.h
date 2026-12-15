@@ -71,7 +71,13 @@ public:
     // original header: assign + UpdateText only when the text changes
     // (the golden inlines the std::string compare).
     void setText(const std::string& newText);
+    void setFont(const boost::shared_ptr<Font>& newFont);
+    void setMaxLines(int maxLines);
 
+    void SetTextColor(Color color);
+    void SetTextGradientColor(const boost::shared_ptr<GradientColor>& color);
+    void SetTextShadow(Color color, const Vector2& offset);
+    void RemoveTextShadow();
     void UpdateText();
     void UpdateBounds();
     void ClearText();

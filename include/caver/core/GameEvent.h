@@ -22,6 +22,10 @@ public:
     static void SetFirstResponder(IGameEventResponder* responder);
     static void SetEventsEnabled(bool enabled);
 
+    std::string StringPropertyForName(const std::string& name) const;
+    int IntPropertyForName(const std::string& name) const;
+    void SetStringPropertyForName(const std::string& name, const std::string& value);
+
     int m_type;                                                 // +0
     int _pad4;                                                  // +4
     std::map<std::string, std::string> m_stringProperties;      // +8

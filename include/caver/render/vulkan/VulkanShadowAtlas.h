@@ -1,18 +1,7 @@
-// Sun shadow atlas (CaverVulkan Phase 5). Credit: Quantum Creeper /
-// Aevora Labs.
-//
-// One depth-only render target (4096 desktop / 2048 mobile, Depth32F
-// with the swapchain's D32F -> D24S8 -> D16 fallback discipline, plus
-// SAMPLED_IMAGE_BIT so the main pass can sample it) rendered from the
-// sun direction once per frame, before the main pass. The light-space
-// matrix is the GL3 ShadowAtlas::BeginPass oblique-shear ortho
-// (texel-snapped centre, kDepthHalfRange 1000), so cast shadows agree
-// with the shader's key-light direction. The main pass samples the
-// atlas through set 1 (hardware-PCF compare sampler + raw depth
-// sampler); the depth pipeline is the world vertex shader + a
-// cut-out-only fragment shader (shadow.frag), created lazily per
-// (stride, colour format, cull) like the world pipeline.
-//
+// Tiled depth atlas for directional and local light projections.
+// Credit: Quantum Creeper / Aevora Labs.
+// One render pass, one clear, independent viewports and scissors.
+// Set 1 exposes both hardware depth comparisons and raw depth.
 // Layout discipline: the atlas image starts UNDEFINED and is cleared
 // by the shadow pass (load CLEAR); the shadow render pass ends in
 // SHADER_READ_ONLY_OPTIMAL (via its 0 -> EXTERNAL dependency), so the
@@ -25,6 +14,7 @@
 #ifdef CAVER_VULKAN
 
 #include "VulkanPlatform.h"
+#include "VulkanLighting.h"
 #include <vulkan/vulkan.h>
 #include <vk_mem_alloc.h>
 #include <map>
@@ -36,7 +26,8 @@ struct VulkanPipelines;
 
 struct VulkanShadowAtlas {
     bool initialized;
-    int size; // atlas edge in texels (4096 desktop / 2048 mobile)
+    int size;
+    VulkanShadowLayout layout;
     VkFormat depthFormat;
     VkImage depthImage;
     VmaAllocation depthAlloc;
@@ -47,8 +38,7 @@ struct VulkanShadowAtlas {
     // cull) — the shadow pass draws the same VAOs as the main pass,
     // so the vertex input must match the world pipeline's.
     std::map<int, VkPipeline> pipelines;
-    // Light-space matrix + sampling params from the last BeginPass.
-    float lightVPMatrix[16];
+    // Sampling parameters for the sun tile.
     float texelWorld;
     float depthRangeWorld;
     // One-shot debug dump (env CAVER_VULKAN_SHADOW_DUMP=<path>):
@@ -61,6 +51,7 @@ struct VulkanShadowAtlas {
     void* dumpMapped;
     bool dumpSupported;
     bool dumpRequested;
+    int dumpWidth = 0, dumpHeight = 0;
 
     VulkanShadowAtlas();
 };
@@ -68,19 +59,15 @@ struct VulkanShadowAtlas {
 // Creates the atlas depth image, the depth-only render pass +
 // framebuffer, and the sampling descriptor set
 // (pipelines->atlasShadowSet). `requestedSize` falls back by halves
-// to 2048. False on any failure (the caller keeps rendering with
-// shadows disabled); partial state is torn down.
+// to 1024. Contact shadows remain available if allocation fails.
 bool VulkanShadowAtlasInit(VulkanShadowAtlas* atlas, VulkanDevice* device,
                            VulkanPipelines* pipelines, int requestedSize);
 void VulkanShadowAtlasDestroy(VulkanShadowAtlas* atlas,
                               VulkanDevice* device,
                               VulkanPipelines* pipelines);
 
-// Builds the oblique-shear light-space matrix for `lightDir` (the
-// direction the light TRAVELS in world space) + `bounds` (GL3
-// ShadowAtlas::BeginPass math) and begins the depth render pass
-// (clear 1.0) on `cmd`. The caller must have ended any open render
-// pass first. False when not initialized.
+// Snap the sun projection to its texels, then begin a single depth pass
+// over the populated rectangle. The caller supplies world-space light travel.
 bool VulkanShadowAtlasBeginPass(VulkanShadowAtlas* atlas,
                                 VulkanDevice* device, VkCommandBuffer cmd,
                                 const float* lightDir, float minX,

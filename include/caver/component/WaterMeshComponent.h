@@ -53,6 +53,10 @@ class Texture;
 
 class WaterMeshComponent : public Component {
 public:
+    ShapeComponent* boundsShape();
+    TextureMappingComponent* textureMapping();
+
+    static std::string ClassName();
     WaterMeshComponent();
     virtual ~WaterMeshComponent();
 

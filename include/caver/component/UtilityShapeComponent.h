@@ -20,6 +20,7 @@ namespace Caver {
 
 class UtilityShapeComponent : public ShapeComponent {
 public:
+    static std::string ClassName();
     static UtilityShapeComponent* Create();
     static long Interface();
 

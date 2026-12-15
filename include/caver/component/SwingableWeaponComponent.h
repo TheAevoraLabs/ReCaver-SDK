@@ -33,6 +33,15 @@ using SwingableOutlet = ComponentOutlet<T>;
 
 class SwingableWeaponComponent : public Component {
 public:
+    SoundEffectComponent* swingSound();
+    CollisionShapeComponent* collisionShape();
+    SoundEffectComponent* damageImpactSound();
+    ModelComponent* model();
+    WeaponTrailComponent* trail();
+    WeaponTrailComponent* glowTrail();
+    WeaponGlowComponent* glow();
+
+    static std::string ClassName();
     SwingableWeaponComponent();
     virtual ~SwingableWeaponComponent();
 

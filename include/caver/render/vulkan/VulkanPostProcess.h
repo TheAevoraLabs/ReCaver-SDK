@@ -1,7 +1,7 @@
 // Multi-pass HDR post-process (CaverVulkan Phase 7). Credit: Quantum
 // Creeper / Aevora Labs.
 //
-// Records HDR resolve, bloom, optional GTAO, tonemapping and the final
+// Records HDR resolve, bloom, optional contact shading, tonemapping and the final
 // display pass. The display pass stays open for native-resolution GUI.
 // Render targets and descriptor sets are private to each frame slot.
 
@@ -15,7 +15,6 @@
 #include <vulkan/vulkan.h>
 #include <vector>
 #include <vk_mem_alloc.h>
-#include <chrono>
 
 namespace Caver {
 
@@ -44,7 +43,6 @@ struct VulkanPostProcess {
     bool sampledDepth = false;
     bool haveProjection = false;
     float inverseProjection[6] = {1.f, -1.f, 0.f, -0.5f, -1.f, 0.50001f};
-    float contactLight[4] = {};
     int aoWidth = 0, aoHeight = 0;
     VkImage depthSource[2] = {};
     VkImageView depthSourceView[2] = {};
@@ -94,38 +92,24 @@ struct VulkanPostProcess {
     VkDescriptorSet sets[2][kSetsPerFrame];
 
     bool displayPassOpen;
-    int biomeId;
-    std::chrono::steady_clock::time_point startTime;
 
     VulkanPostProcess();
 };
 
-// Push constants (76 bytes, std430): must match the PostPush block
-// in the post shaders exactly (same order, same types).
+// std430 layout shared with generate_spirv.py. The projection consists
+// of two diagonal coefficients and the four coefficients for depth.
 struct VulkanPostPush {
     float texelSize[2];
     float threshold;
     float knee;
     float scatter;
     float bloomIntensity;
-    float exposure;
-    float vibrance;
-    float saturation;
-    float contrast;
-    float chroma;
     float fxaa;
     float sharpen;
-    float vignette;
-    float grain;
-    float time;
-    int biomeId;
-    int debugView;
-    float aoEnabled;
-    float sceneLuminance;
     float aoTexelSize[2];
     float invProjection[6];
-    float contactLight[3];
     float worldScale;
+    float aoEnabled;
 };
 
 // Creates the bloom/LDR images, the three post render passes +
@@ -171,10 +155,6 @@ void VulkanPostProcessResumeDisplayPass(VulkanPostProcess* post,
                                         VkCommandBuffer cmd,
                                         unsigned int imageIndex);
 bool VulkanPostProcessDisplayPassOpen(VulkanPostProcess* post);
-
-// Biome id for the composite's split-tone grade (0 = default).
-// The backend does not track the scene biome yet; defaults to 0.
-void VulkanPostProcessSetBiome(VulkanPostProcess* post, int biomeId);
 
 // The display pass, for the pipelines init (GUI display variants).
 VkRenderPass VulkanPostProcessDisplayPass(VulkanPostProcess* post);

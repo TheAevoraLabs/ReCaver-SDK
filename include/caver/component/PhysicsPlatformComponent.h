@@ -16,6 +16,7 @@ struct CollisionMessageData;
 
 class PhysicsPlatformComponent : public Component {
 public:
+    static std::string ClassName();
     PhysicsPlatformComponent();
     virtual ~PhysicsPlatformComponent();
 

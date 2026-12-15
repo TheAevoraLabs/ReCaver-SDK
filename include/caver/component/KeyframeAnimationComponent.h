@@ -24,6 +24,9 @@ namespace Caver {
 
 class KeyframeAnimationComponent : public AnimationComponent {
 public:
+    ModelComponent* model();
+
+    static std::string ClassName();
     KeyframeAnimationComponent();
     virtual ~KeyframeAnimationComponent();
 
@@ -58,6 +61,7 @@ public:
     virtual AnimKeysNode* animationNode(); // primary vtable slot 33 (byte offset 264) — 0x330D84, the last primary slot
     AnimKeysNode* AnimationNode() { return animationNode(); }
 
+    const boost::shared_ptr<const KeyframeAnimation>& animation();
     void LoadAnimation();
 
     ComponentOutlet<ModelComponent> m_modelOutlet;                       // +104 (24 bytes)

@@ -14,6 +14,9 @@ struct Vector4 {
     // Golden symbol _ZN5Caver7Vector49NormalizeEv (used by
     // SkeletonInstance::Draw); definition is the core lane's.
     void Normalize();
+    float LengthSquared() const;
+    float Length() const;
+    Vector4 Normalized() const;
 };
 
 struct Vector3 {
@@ -29,7 +32,15 @@ struct Vector3 {
     // 2026-10-23).
     Vector3(const Vector4& v);
     void Normalize();
+    Vector3 Normalized() const;
     bool IsClose(const Vector3& other, float epsilon) const;
+    Vector3 Cross(const Vector3& other) const;
+    float Dot(const Vector3& other) const;
+    float DistanceSquared(const Vector3& other) const;
+    float Distance(const Vector3& other) const;
+    Vector3& operator-=(const Vector3& other);
+    Vector3& operator+=(const Vector3& other);
+    Vector3& operator*=(float scale);
 };
 
 extern const Vector3 Vector3Zero;

@@ -33,6 +33,7 @@ public:
                 const std::string& counter, int threshold);
     ~Achievement();
     Achievement(const Achievement& other);
+    std::string counterName() const;
 
     std::string identifier;   // +0
     std::string title;        // +24

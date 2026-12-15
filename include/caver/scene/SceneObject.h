@@ -116,7 +116,26 @@ public:
     void Update(float deltaTime, bool paused, bool editorMode);
     bool HandleMessage(int message, void* data);   // golden returns whether a component handled it
     Component* ComponentWithIdentifier(int identifier) const;
+    template<class T>
+    static T* ComponentWithIdentifier(SceneObject* object, int identifier) {
+        return object ? static_cast<T*>(object->ComponentWithIdentifier(identifier)) : nullptr;
+    }
+    SceneObject* RootParentObject();
+    void setHidden(bool hidden);
     Component* ComponentWithInterface(long interfaceId) const;
+    template<class T>
+    T* ComponentWithInterface(bool createIfMissing) {
+        T* component = static_cast<T*>(ComponentWithInterface(T::Interface()));
+        if (!component && createIfMissing) {
+            component = new T;
+            AddComponent(component);
+        }
+        return component;
+    }
+    template<class T>
+    static T* ComponentWithInterface(SceneObject* object, bool createIfMissing) {
+        return object ? object->ComponentWithInterface<T>(createIfMissing) : nullptr;
+    }
     bool HasVisualComponent() const;
     bool isHidden() const;
     bool IsInHiddenGroup() const;
@@ -146,6 +165,7 @@ public:
     // binary (RegisterForWorldBoundsUpdate @0x503B2C,
     // VelocityAtWorldPoint @0x503E28); bodies belong to this slice.
     void RegisterForWorldBoundsUpdate();
+    void HandleWorldBoundsChange();
     Vector2 VelocityAtWorldPoint(const Vector2& point);
     // Transform/bounds set (recovered run 3 from the golden bodies):
     bool HasOrientation3D() const { return m_hasOrientation3D; }
@@ -168,6 +188,12 @@ public:
     void Templatize(const std::string& name);
     void UpdateFromTemplate();
     void setPosition(const Vector2& position);
+    void setPosition3(const Vector3& position);
+    void setVelocity3(const Vector3& velocity);
+    void setRotation(float rotation);
+    void setScaling(float scaling);
+    Rectangle CalculateWorldAABB();
+    void UpdateWorldAABB();
     void SetInstanceScaling(float scaling);
     void UnlinkFromTemplate();
 
@@ -190,7 +216,7 @@ public:
     boost::shared_ptr<Program> m_onLoad;                // +104 — the "onLoad" binding's program
     Vector2 m_velocity;                                 // +120 — VelocityAtWorldPoint's base term
     Vector3 m_position;                                 // +128 (z at +136)
-    char _pad140[4];                                    // +140
+    float m_depthVelocity = 0.0f;                        // +140, velocity.z
     float m_rotation;                                   // +144
     float m_angularVelocity;                            // +148
     float m_instanceScaling;                            // +152 — SetInstanceScaling's input

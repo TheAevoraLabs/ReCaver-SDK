@@ -15,6 +15,9 @@ namespace Caver {
 
 class SwingComponent : public Component {
 public:
+    KeyframeAnimationComponent* animation();
+
+    static std::string ClassName();
     SwingComponent();
     virtual ~SwingComponent();
 

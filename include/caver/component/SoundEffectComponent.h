@@ -16,6 +16,7 @@ namespace Caver {
 //   33     SoundEffectSourceDidFinishPlaying(SoundEffectSource*) (primary slot 35 / secondary slot 0 at offset 104)
 class SoundEffectComponent : public Component, public ISoundEffectSourceDelegate {
 public:
+    static std::string ClassName();
     SoundEffectComponent();
     virtual ~SoundEffectComponent();
 

@@ -13,6 +13,10 @@ namespace Caver {
 
 class MagicBoltComponent : public SpellComponent {
 public:
+    ParticleEmitterComponent* particleEmitter();
+    SoundEffectComponent* hitSound();
+
+    static std::string ClassName();
     MagicBoltComponent();
     virtual ~MagicBoltComponent();
     static MagicBoltComponent* Create();

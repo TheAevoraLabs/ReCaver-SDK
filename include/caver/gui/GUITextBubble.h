@@ -64,9 +64,11 @@ public:
                        const Color& color);
     void SetText(const std::string& text, const Color& color, float scale);
     void SetShowsIndicatorWhenFinished(bool shows);
+    bool isTextFinishedShowing();
     void FinishShowingText();
     void Update(float deltaTime);
     void Draw(RenderingContext* context);
+    Rectangle Bounds();
     void UpdateLayoutIfNeeded();
     void UpdateLayout();
 

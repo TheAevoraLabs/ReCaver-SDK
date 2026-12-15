@@ -10,9 +10,13 @@
 namespace Caver {
 
 struct BoneInstanceData;
+class SkeletonInstance;
 
 class BoneControlledCollisionShapeComponent : public CollisionShapeComponent {
 public:
+    ModelComponent* controllingModel();
+
+    static std::string ClassName();
     BoneControlledCollisionShapeComponent();
     virtual ~BoneControlledCollisionShapeComponent();
     static BoneControlledCollisionShapeComponent* Create();
@@ -33,6 +37,7 @@ public:
     virtual void UpdateCollisionShape();
     virtual std::string className() const;
 
+    SkeletonInstance* skeletonInstance();
     BoneInstanceData* BoneForName(const std::string& name);
 
     ComponentOutlet<ModelComponent> m_modelOutlet; // +504

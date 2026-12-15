@@ -18,6 +18,9 @@ namespace Caver {
 
 class StaticMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    KeyframeAnimationComponent* animation();
+
+    static std::string ClassName();
     StaticMonsterControllerComponent();
     virtual ~StaticMonsterControllerComponent();
 

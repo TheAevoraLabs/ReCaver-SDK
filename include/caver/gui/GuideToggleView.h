@@ -45,6 +45,7 @@ public:
 
     void LayoutSubviews() override;  // slot 11
 
+    void SetEnabled(bool enabled);
     void SwitchToggled(void* sender, GUIEvent* event);
 
     IGuideToggleViewDelegate* delegate;          // +256 UNRECOVERED name

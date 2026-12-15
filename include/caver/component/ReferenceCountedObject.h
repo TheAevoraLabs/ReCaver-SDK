@@ -14,6 +14,7 @@ class ReferenceCountedObject {
 public:
     ReferenceCountedObject() : m_referenceCount(0) {}
     virtual ~ReferenceCountedObject() {}
+    void Release();
 
     int m_referenceCount; // +8
 };

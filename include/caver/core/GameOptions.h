@@ -29,6 +29,13 @@ public:
     void SaveToProtobufMessage(Proto::GameOptions* message) const;
 
     void ApplyAudioOptions();
+    void setMusicEnabled(bool enabled);
+    void setSoundEnabled(bool enabled);
+    void setMusicVolume(float volume);
+    void setSoundVolume(float volume);
+    boost::shared_ptr<GUIViewLayout> ControlsLayout() const;
+    float controlsScale();
+    boost::shared_ptr<MusicPlaylist> PlaylistAtIndex(int index);
     void SetControlsLayout(const boost::shared_ptr<GUIViewLayout>& layout);
 
     std::string m_filePath;                                     // +0

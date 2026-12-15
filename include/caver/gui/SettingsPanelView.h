@@ -8,6 +8,9 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/intrusive_ptr.hpp>
 
+#ifdef CAVER_VULKAN
+#include "../render/vulkan/VulkanLighting.h"
+#endif
 #include "GUIView.h"
 #include "GUIButton.h"
 #include "GUIForm.h"
@@ -100,6 +103,12 @@ public:
 #endif
 
     // --- Render Tab ---
+#ifdef CAVER_VULKAN
+    boost::shared_ptr<GUILabel> vulkanLabels[kVulkanOptions];
+    boost::shared_ptr<GUIModernButton> vulkanButtons[kVulkanOptions];
+    boost::shared_ptr<GUIModernButton> resetVulkan;
+    bool vulkanSaveFailed = false;
+#endif
     // Phase 8 backend selector: cycles the persisted render backend
     // (VULKAN CORE vs OPENGL 3.3 vs OPENGL ES1). The button shows the
     // stored preference when one exists, else the active backend;

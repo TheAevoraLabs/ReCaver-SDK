@@ -21,6 +21,7 @@ class Texture;
 // at 0x61B530 (sizeof 0xA8 = 168 bytes).
 class SpriteComponent : public Component {
 public:
+    static std::string ClassName();
     SpriteComponent();
     explicit SpriteComponent(const boost::intrusive_ptr<Texture>& texture);
     virtual ~SpriteComponent();

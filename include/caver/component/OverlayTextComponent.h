@@ -40,6 +40,7 @@ class Sprite;
 
 class OverlayTextComponent : public OverlayComponent {
 public:
+    static std::string ClassName();
     OverlayTextComponent();
     virtual ~OverlayTextComponent();
 

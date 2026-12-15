@@ -52,6 +52,7 @@ class RenderingContext;
 
 class ModelComponent : public Component {
 public:
+    static std::string ClassName();
     ModelComponent();
     virtual ~ModelComponent();
 
@@ -92,6 +93,10 @@ public:
     void InitWithModel(const boost::shared_ptr<const Model>& model);
     void setModelName(const std::string& name);
     void LoadModel();
+    const boost::shared_ptr<const Model>& model();
+    ModelInstance* modelInstance();
+    void SetOrigin(const Vector3& origin);
+    void setTransform(const Matrix4& transform);
     void UpdateBounds();
     void Draw(RenderingContext* context, const Matrix4& transform,
               bool flag) const;

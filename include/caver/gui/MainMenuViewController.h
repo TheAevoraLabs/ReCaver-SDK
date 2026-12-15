@@ -189,9 +189,11 @@ public:
     // the boost::bind target registered with the OnlineController in
     // LoadView).
     void GoogleSignInCompletion(bool success, const std::string& error);
+#if defined(CAVER_ORIGINAL)
     void CompleteInitialPrivacy();
     void ShowNeutralAgeScreenDialog();
     void ShowPrivacyPolicyConsentDialog();
+#endif
 
     boost::shared_ptr<MainMenuView> m_mainMenuView;               // +112 (name UNRECOVERED)
     GameOptions m_options;                                        // +128 (name UNRECOVERED)

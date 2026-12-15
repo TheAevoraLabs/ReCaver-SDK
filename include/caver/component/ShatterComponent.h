@@ -11,6 +11,7 @@ class ModelComponent;
 
 class ShatterComponent : public Component {
 public:
+    static std::string ClassName();
     ShatterComponent();
     virtual ~ShatterComponent();
 

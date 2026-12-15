@@ -33,6 +33,7 @@
 #ifdef CAVER_VULKAN
 
 #include "../../core/Rectangle.h"
+#include "VulkanLighting.h"
 #include <vulkan/vulkan_core.h>
 
 namespace Caver {
@@ -240,7 +241,8 @@ void VulkanBackendSetDirLight(RenderingContext* context, int index,
 void VulkanBackendDisableDirLight(RenderingContext* context, int index);
 void VulkanBackendSetPointLights(RenderingContext* context, int count,
                                  const float* posRadius4f,
-                                 const float* colorIntensity4f);
+                                 const float* colorIntensity4f,
+                                 const VulkanLightSelection* selection = nullptr);
 void VulkanBackendSetDarkness(RenderingContext* context, float intensity,
                               const float* rgb);
 void VulkanBackendSetFlash(RenderingContext* context, bool active,
@@ -383,6 +385,9 @@ bool VulkanBackendSceneActive(RenderingContext* context);
 void VulkanBackendBeginShadowPass(RenderingContext* context, float dirX,
                                   float dirY, float dirZ, float minX,
                                   float minY, float maxX, float maxY);
+bool VulkanBackendShadowTileBounds(RenderingContext* context, Rectangle& bounds);
+void VulkanBackendAdvanceShadowTile(RenderingContext* context);
+bool VulkanBackendDrawContacts(RenderingContext* context);
 void VulkanBackendEndShadowPass(RenderingContext* context);
 // True while the shadow depth pass is open (BeginShadowPass began
 // it); Scene::Draw skips the occluder draw when false (shadows off,
@@ -437,6 +442,10 @@ void VulkanBackendDrawTexturedRect(RenderingContext* context,
 // The Vulkan post chain (VulkanPostProcess) runs lazily inside the
 // backend (prefilter -> 6-level bloom -> filmic composite -> FXAA
 // display pass); these return the inert defaults until then.
+VulkanOverrides VulkanGetOverrides();
+bool VulkanSetOverrides(const VulkanOverrides& settings);
+const char* VulkanOptionValue(int index);
+bool VulkanCycleOption(int index);
 bool VulkanGetShadowsEnabled();
 void VulkanSetShadowsEnabled(bool enabled);
 

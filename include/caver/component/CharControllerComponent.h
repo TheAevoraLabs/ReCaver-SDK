@@ -30,6 +30,16 @@ class SceneObject;
 
 class CharControllerComponent : public Component {
 public:
+    SoundEffectComponent* airJumpSound();
+    SoundEffectComponent* jumpLandSound();
+    SwingableWeaponControllerComponent* leftWeaponController();
+    SwingableWeaponControllerComponent* rightWeaponController();
+    CharAnimControllerComponent* liftAnimationController();
+    CharAnimControllerComponent* defaultAnimationController();
+    EntityComponent* entity();
+    SoundEffectComponent* jumpSound();
+
+    static std::string ClassName();
     CharControllerComponent();
     virtual ~CharControllerComponent();
 
@@ -60,6 +70,13 @@ public:
     void RegisterLibrary();
     void SetInitialAnimationControllerState();
     CharAnimControllerComponent* animationController();
+    bool isSwinging();
+    AnimationComponent* liftAnimation();
+    AnimationComponent* dropAnimation();
+    AnimationComponent* throwAnimation();
+    AnimationComponent* pushAnimation();
+    AnimationComponent* hurtAnimation();
+    AnimationComponent* dieAnimation();
     void UpdateCharacter(float deltaTime, bool drivenBy3D);
 
     // Non-virtual, worker B (declared here; defined in

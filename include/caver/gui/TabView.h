@@ -71,6 +71,8 @@ public:
     void AddTab(const std::string& name);
     void UpdateSprite();
     void SetSelectedTabIndex(int index);
+    std::string NameForTabIndex(int index) const;
+    std::string SelectedTabName() const;
 
     ITabViewDelegate* tabDelegate;                        // +256
     boost::intrusive_ptr<Texture> tabTexture;             // +264

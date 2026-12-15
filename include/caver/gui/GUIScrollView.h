@@ -136,6 +136,9 @@ public:
     void AdjustContentOffset();
     Rectangle VisibleRect() const;
     void ScrollRectToVisible(const Rectangle& rect, bool animated);
+    Vector2 targetContentOffset() const;
+    void SetTargetContentOffset(const Vector2& offset);
+    void SetScrollVelocity(const Vector2& velocity);
     Vector2 AdjustedDragOffset(const Vector2& offset);
     void DragWithTouch(const FWTouch& touch);
     void EndDragWithTouch(const FWTouch& touch);

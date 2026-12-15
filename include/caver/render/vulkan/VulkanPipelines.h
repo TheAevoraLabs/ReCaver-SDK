@@ -94,11 +94,20 @@ struct VulkanLightingUBO {
     int editorUnlit;
     float editorFocusDistance;
     int contactShadowProcedural;
-    int pad2;
+    int glowCount;
+    float localProjection[2][16];
+    float shadowStyle[4]; // tier, sun strength, first and second light indices
+    float glowPosition[4][4];
+    float glowColor[4][4];
 };
 
-static_assert(sizeof(VulkanLightingUBO) == 1472,
-              "VulkanLightingUBO must be 1472 bytes (92 vec4 slots)");
+static_assert(sizeof(VulkanLightingUBO) == 1744,
+              "VulkanLightingUBO must be 1744 bytes (109 vec4 slots)");
+static_assert(offsetof(VulkanLightingUBO, localProjection) == 1472, "local shadow matrices");
+static_assert(offsetof(VulkanLightingUBO, shadowStyle) == 1600, "shadow style");
+static_assert(offsetof(VulkanLightingUBO, glowCount) == 1468, "effect count");
+static_assert(offsetof(VulkanLightingUBO, glowPosition) == 1616, "effect positions");
+static_assert(offsetof(VulkanLightingUBO, glowColor) == 1680, "effect colors");
 static_assert(offsetof(VulkanLightingUBO, matDiffuse) == 144,
               "matDiffuse offset");
 static_assert(offsetof(VulkanLightingUBO, normalBasis) == 432,

@@ -8,6 +8,7 @@ namespace Caver {
 
 class RotatingBackgroundComponent : public BackgroundComponent {
 public:
+    static std::string ClassName();
     RotatingBackgroundComponent();
     virtual ~RotatingBackgroundComponent();
 

@@ -26,6 +26,7 @@ class RenderingContext;
 
 class GroundMeshComponent : public Component {
 public:
+    static std::string ClassName();
     GroundMeshComponent();
     virtual ~GroundMeshComponent();
 
@@ -61,6 +62,11 @@ public:
     void RemoveAllMeshes();
     void GetAllMeshes(
         std::vector<boost::shared_ptr<MeshInstance>>* meshes);
+#if !defined(CAVER_ORIGINAL)
+    // Surface strip (treads, slopes and risers), never the decorative front.
+    void AppendContactReceiverGeometry(std::vector<Vector3>& vertices,
+                                       std::vector<uint32_t>& indices) const;
+#endif
     void DrawMesh(RenderingContext* context, MeshInstance* instance) const;
     void Draw(RenderingContext* context, const Rectangle& rect,
               const Matrix4& matrix) const;

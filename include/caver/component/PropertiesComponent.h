@@ -29,6 +29,7 @@ class ProgramState;
 
 class PropertiesComponent : public Component {
 public:
+    static std::string ClassName();
     PropertiesComponent();
     virtual ~PropertiesComponent();
 

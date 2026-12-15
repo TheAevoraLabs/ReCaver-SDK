@@ -14,6 +14,7 @@ struct Vector3;
 
 class WeaponTrailComponent : public Component {
 public:
+    static std::string ClassName();
     WeaponTrailComponent();
     virtual ~WeaponTrailComponent();
 
@@ -35,6 +36,9 @@ public:
     virtual void Update(float deltaTime);
     virtual Component* Clone() const;
     virtual std::string className() const;
+
+    void setColor(const Color& color);
+    void setModulatingColor(const FloatColor& color);
 
     void ResetTrail();
     void AddSegment(const Vector3& point1, const Vector3& point2, float t);

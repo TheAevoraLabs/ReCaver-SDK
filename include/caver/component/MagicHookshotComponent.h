@@ -15,6 +15,11 @@ namespace Caver {
 
 class MagicHookshotComponent : public SpellComponent {
 public:
+    SoundEffectComponent* swooshSound();
+    SoundEffectComponent* groundHitSound();
+    SoundEffectComponent* hitSound();
+
+    static std::string ClassName();
     MagicHookshotComponent();
     virtual ~MagicHookshotComponent();
     static MagicHookshotComponent* Create();

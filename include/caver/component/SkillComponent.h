@@ -22,6 +22,9 @@ class SpellComponent;
 
 class SkillComponent : public Component {
 public:
+    KeyframeAnimationComponent* castFinishAnimation();
+
+    static std::string ClassName();
     SkillComponent();
     virtual ~SkillComponent();
 

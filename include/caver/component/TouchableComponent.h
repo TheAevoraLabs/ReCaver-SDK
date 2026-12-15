@@ -15,6 +15,7 @@ class SceneObject;
 // at 0x61BA78 (sizeof 0xB0 = 176 bytes).
 class TouchableComponent : public Component {
 public:
+    static std::string ClassName();
     TouchableComponent();
     virtual ~TouchableComponent();
 

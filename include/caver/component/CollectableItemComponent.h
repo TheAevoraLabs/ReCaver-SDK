@@ -21,6 +21,7 @@ class SceneObject;
 
 class CollectableItemComponent : public Component {
 public:
+    static std::string ClassName();
     enum Type {
         TYPE_UNKNOWN = 0,
         TYPE_HEALTH_POTION = 1,

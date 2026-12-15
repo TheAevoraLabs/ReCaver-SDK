@@ -15,6 +15,7 @@ namespace Caver {
 
 class ItemDropComponent : public Component {
 public:
+    static std::string ClassName();
     // One row of the drop table (stride 64, proven by the FastVector
     // loops). Field order proven from Load/Save: the two strings, then
     // drop_chance / min_count / max_count packed at +48/+52/+56 (moved

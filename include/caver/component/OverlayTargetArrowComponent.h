@@ -17,6 +17,7 @@ class Texture;
 
 class OverlayTargetArrowComponent : public OverlayComponent {
 public:
+    static std::string ClassName();
     OverlayTargetArrowComponent();
     virtual ~OverlayTargetArrowComponent();
     static OverlayTargetArrowComponent* Create();

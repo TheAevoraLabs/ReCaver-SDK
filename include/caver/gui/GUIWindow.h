@@ -192,6 +192,8 @@ public:
     void EndTouch(const FWTouch& touch);
     void CancelTouch(const FWTouch& touch);
 
+    bool HasModalViews() const;
+
     boost::shared_ptr<GUIViewController> m_rootViewController;   // +272
     boost::shared_ptr<GUIView> m_firstResponder;                   // +288
     std::set<unsigned int> m_downKeys;                             // +304

@@ -13,6 +13,10 @@ namespace Caver {
 
 class FireBreathComponent : public SpellComponent {
 public:
+    SoundEffectComponent* swooshSound();
+    ParticleEmitterComponent* particleEmitter();
+
+    static std::string ClassName();
     FireBreathComponent();
     virtual ~FireBreathComponent();
     static FireBreathComponent* Create();

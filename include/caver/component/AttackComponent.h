@@ -63,6 +63,13 @@ namespace Caver {
 
 class AttackComponent : public Component {
 public:
+    ShapeComponent* attackArea();
+    SoundEffectComponent* soundEffect();
+    CollisionShapeComponent* collisionShape();
+    KeyframeAnimationComponent* animation();
+    AnimKeysNode* animationNode();
+
+    static std::string ClassName();
     AttackComponent();
     virtual ~AttackComponent();
 

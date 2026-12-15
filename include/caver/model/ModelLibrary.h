@@ -24,6 +24,8 @@ class PODLoader;
 
 class ModelLibrary {
 public:
+    ModelLibrary();
+    ~ModelLibrary();
     static ModelLibrary* sharedLibrary();
     static void SetSharedLibrary(ModelLibrary* library);
 #if defined(RUBY_CAVER) && RUBY_CAVER

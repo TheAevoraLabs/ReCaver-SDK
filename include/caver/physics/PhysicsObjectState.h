@@ -61,6 +61,8 @@ public:
     float rotation() const;
     void setRotation(float rotation);
     float rotationSpeed() const;
+    bool isOnSolidGround() const;
+    bool isOnSteepGround() const;
     void setRotationSpeed(float rotationSpeed);
 
     void Update(float deltaTime);

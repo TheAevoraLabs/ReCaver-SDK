@@ -31,6 +31,11 @@ namespace Caver {
 
 class BushControllerComponent : public Component {
 public:
+    SoundEffectComponent* wobbleSound();
+    KeyframeAnimationComponent* wobbleAnimation();
+    SoundEffectComponent* cutSound();
+
+    static std::string ClassName();
     BushControllerComponent();
     virtual ~BushControllerComponent();
 

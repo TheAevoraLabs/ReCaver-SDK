@@ -17,6 +17,10 @@ namespace Caver {
 
 class FireEmitterComponent : public Component {
 public:
+    ParticleEmitterComponent* particleEmitter();
+    LightComponent* light();
+
+    static std::string ClassName();
     FireEmitterComponent();
     virtual ~FireEmitterComponent();
 

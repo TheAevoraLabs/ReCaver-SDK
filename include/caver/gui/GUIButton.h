@@ -151,6 +151,7 @@ public:
     void SetBackgroundColor(Color color);
     void SetTintColor(Color color);
     void CancelPress();
+    Vector2 frameTextureSize() const;
 
     int state;          // +280 (see header note)
     bool field284;      // +284 UNRECOVERED name (DrawRect early-out)

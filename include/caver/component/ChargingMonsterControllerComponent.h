@@ -14,6 +14,7 @@ namespace Caver {
 
 class ChargingMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    static std::string ClassName();
     ChargingMonsterControllerComponent();
     virtual ~ChargingMonsterControllerComponent();
 
@@ -46,8 +47,11 @@ public:
     void StopCharging();
 
     KeyframeAnimationComponent* walkAnimation();
+    AnimKeysNode* walkAnimNode();
     KeyframeAnimationComponent* chargeAnimation();
+    AnimKeysNode* chargeAnimNode();
     KeyframeAnimationComponent* runAnimation();
+    AnimKeysNode* runAnimNode();
 
     ComponentOutlet<KeyframeAnimationComponent> m_walkAnimationOutlet;   // +200 — ID 100 "walkAnimation"
     ComponentOutlet<KeyframeAnimationComponent> m_chargeAnimationOutlet; // +224 — ID 101 "chargeAnimation"

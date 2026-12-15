@@ -109,7 +109,9 @@ public:
     // Non-virtual: the one-shot interstitial-ad helper shared by
     // Update and GameOverViewDidContinue (both golden bodies carry
     // its code inlined; the out-of-line copy is @0x424C38).
+#if defined(CAVER_ORIGINAL)
     void ShowAdMaybe();
+#endif
 
     bool m_field80;                                     // +80  UNRECOVERED name
     char _pad81[7];                                     // +81

@@ -97,6 +97,9 @@ public:
     // _ZN5Caver19AchievementsManager24ReportPendingAchievementsEv @0x44BB70
     void ReportPendingAchievements();
 
+    // The original map lookup inserts a zero value for a new counter.
+    int GetCounterValue(const std::string& counter);
+
     // _ZN5Caver19AchievementsManager15SetCounterValueERKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEii @0x44BDEC
     // Returns true when the call queued at least one unlock notification.
     bool SetCounterValue(const std::string& counter, int oldValue, int newValue);

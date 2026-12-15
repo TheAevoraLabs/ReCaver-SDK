@@ -13,6 +13,7 @@ class ComponentManager;
 
 class ProjectileControllerComponent : public Component {
 public:
+    static std::string ClassName();
     ProjectileControllerComponent();
     virtual ~ProjectileControllerComponent();
     static ProjectileControllerComponent* Create();

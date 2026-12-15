@@ -12,6 +12,7 @@ namespace Caver {
 extern int FASTRANDOM_MAX;
 void seed_fastrandom(int seed);
 int fastrandom();
+float frand();
 
 #if defined(RUBY_CAVER) && RUBY_CAVER
 std::uint64_t GetFastRandomState();

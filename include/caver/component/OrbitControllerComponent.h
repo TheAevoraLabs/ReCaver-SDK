@@ -13,6 +13,7 @@ class SceneObject;
 
 class OrbitControllerComponent : public Component {
 public:
+    static std::string ClassName();
     OrbitControllerComponent();
     virtual ~OrbitControllerComponent();
     static OrbitControllerComponent* Create();

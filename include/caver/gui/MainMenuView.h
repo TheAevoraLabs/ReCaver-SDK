@@ -126,9 +126,13 @@ public:
     // registered for every button in the ctor).
     void ButtonPressed(void* sender, GUIEvent* event);
     void UpdateAudioControls();
+#if defined(CAVER_ORIGINAL)
     void UpdatePrivacyButtonFrameLocation();
+#endif
     void AnimateButtonsIn(float delay);
+#if defined(CAVER_ORIGINAL)
     void SetPrivacyButtonTitle(const std::string& title);
+#endif
     void SetOnlineMenuVisible(bool visible);
     void SetGoogleSignInVisible(bool visible);
 

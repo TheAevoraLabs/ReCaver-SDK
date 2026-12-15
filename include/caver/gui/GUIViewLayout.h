@@ -53,6 +53,7 @@ class GUIViewLayout;
 class GUIViewLayout {
 public:
     GUIViewLayout();
+    boost::shared_ptr<GUIViewLayout> SubviewAtIndex(int index);
 
     void LoadFromProtobufMessage(const Proto::GUIViewLayout& message);
     void SaveToProtobufMessage(Proto::GUIViewLayout* message) const;

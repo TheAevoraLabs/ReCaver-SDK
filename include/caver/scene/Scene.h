@@ -129,6 +129,8 @@ public:
 #endif
 
     void SetPaused(bool paused);
+    bool IsObjectHidden(SceneObject* object);
+    boost::shared_ptr<ProgramState> NewProgramStateForProgram(const Program& program);
     bool TouchBegan(const FWTouch& touch);
     void TouchMoved(const FWTouch& touch);
     void TouchEnded(const FWTouch& touch);

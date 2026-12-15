@@ -36,12 +36,17 @@ class GameEventManager {
 public:
     static GameEventManager* currentManager();
     void ProcessEvents();
+    void SendEvent(const boost::shared_ptr<GameEvent>& event);
 
     IGameEventResponder* m_firstResponder;                    // +0
     std::vector<boost::shared_ptr<GameEvent> > m_events;      // +8
     bool m_eventsEnabled;                                     // +32
 };
 
+// ARMv7 also exposes the lazy accessor; preserve the existing singleton slot.
+#if defined(__ANDROID__)
+[[gnu::used]]
+#endif
 inline GameEventManager* GameEventManager::currentManager()
 {
     static GameEventManager* currentManager_ = nullptr;

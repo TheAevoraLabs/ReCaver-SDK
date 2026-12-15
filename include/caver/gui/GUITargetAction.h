@@ -20,6 +20,11 @@ public:
     boost::weak_ptr<void> target;                       // +0
     boost::function<void(void*, GUIEvent*)> action;      // +16
 
+    GUITargetAction() = default;
+    GUITargetAction(const boost::shared_ptr<void>& owner,
+                    boost::function<void(void*, GUIEvent*)> callback);
+    GUITargetAction(const GUITargetAction&) = default;
+    GUITargetAction& operator=(const GUITargetAction&);
     ~GUITargetAction();
     void Send(void* sender, const GUIEvent& event);
 };

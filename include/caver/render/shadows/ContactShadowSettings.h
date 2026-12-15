@@ -30,7 +30,7 @@ enum ContactShadowShading {
 struct ContactShadowMetrics {
     uint64_t frameIndex;
     double cpuGenerateMs;
-    double gpuPassMs;
+    double submitCpuMs; // CPU wall time to queue the draw, not a GPU timer.
     uint32_t casterCount;
     uint32_t visibleCasters;
     uint32_t renderedCasters;
@@ -41,6 +41,9 @@ struct ContactShadowMetrics {
     uint32_t vertexCount;
     uint32_t uploadedBytes;
     uint32_t drawCalls;
+    uint32_t meshTriangles;
+    uint32_t riserTriangles;
+    uint32_t proceduralDraws;
 };
 
 // Persisted user preference in <DocumentsDirectory>/contact_shadows.txt.

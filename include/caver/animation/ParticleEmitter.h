@@ -122,16 +122,18 @@ public:
     // Non-virtual; defined out-of-line in the golden binary
     // (0x4E8DB8). Returns the scaled end size it stores.
     float ConvertLocalParticleToWorld(Particle* particle);
+    Vector3 LocalDirectionConvertedToWorld(const Vector3& direction);
 
     // The parameter access pattern used by every derived Update: the
     // lazily allocated parameter array when present, the class
     // default (virtual) otherwise. (Golden derived Updates re-read
     // the array / re-call the virtual at each use site, which is this
     // helper's shape.)
-    float ValueForParameter(unsigned int index) {
-        return m_parameters ? m_parameters[index]
-                            : DefaultValueForParameter(index);
-    }
+    void SetParameterValue(unsigned int index, float value);
+
+    float ValueForParameter(unsigned int index);
+    void setRotation(float rotation);
+    int RandomParticleType();
 
     boost::shared_ptr<ParticleSystem> m_particleSystem; // +8
     bool m_enabled;                                     // +24
@@ -150,12 +152,14 @@ public:
     float m_rotationCos;                                // +212
 };
 
-// Blast (type 1) and Spark (type 2) declare no constructor or
-// destructor of their own in the golden binary and add no members
-// (sizeof 216): CreateFromType / LoadFromProtobufMessage
-// value-initialise them (zeroed storage, base ctor, vtable store).
+// Blast and Spark add no members. ARMv7 exports the default constructors
+// that invoke the ParticleEmitter base and install the derived vtable.
 class BlastParticleEmitter : public ParticleEmitter {
 public:
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    BlastParticleEmitter() = default;
     virtual Type type() { return TypeBlast; }
 
     virtual unsigned int NumParameters() { return 4; }
@@ -183,6 +187,10 @@ public:
 
 class SparkParticleEmitter : public ParticleEmitter {
 public:
+#if defined(__ANDROID__)
+    [[gnu::used]]
+#endif
+    SparkParticleEmitter() = default;
     virtual Type type() { return TypeSpark; }
 
     virtual unsigned int NumParameters() { return 4; }

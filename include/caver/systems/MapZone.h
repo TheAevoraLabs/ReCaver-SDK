@@ -31,6 +31,7 @@ class MapZone {
 public:
     MapZone();
     ~MapZone();
+    boost::shared_ptr<MapNode> NodeAtIndex(int index);
 
     void LoadFromProtobufMessage(const Proto::MapZone& message);
     void SaveToProtobufMessage(Proto::MapZone* message) const;

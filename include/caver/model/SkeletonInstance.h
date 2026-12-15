@@ -64,6 +64,7 @@ public:
     void InitWithSkeleton(const boost::shared_ptr<const Skeleton>& skeleton);
     void ExtractDataFromBuffer(const FloatDataBuffer* buffer);
     void EvaluateMatrices();
+    BoneInstanceData* BoneForName(const std::string& name) const;
     void Draw(RenderingContext* context, const Matrix4& matrix) const;
 
 #if CAVER_MOD_ENABLED

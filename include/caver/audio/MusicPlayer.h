@@ -52,6 +52,10 @@ struct MusicTrack {
     float volume;             // +24
 
     MusicTrack() : volume(1.0f) {}
+    MusicTrack(const MusicTrack& other);
+    MusicTrack(MusicTrack&&) = default;
+    MusicTrack& operator=(const MusicTrack&) = default;
+    MusicTrack& operator=(MusicTrack&&) = default;
 };
 
 // A named set of tracks. Size 0x38 verified from the operator new(0x38)
@@ -66,6 +70,12 @@ struct MusicTrack {
 class MusicPlaylist {
 public:
     MusicPlaylist();
+    ~MusicPlaylist();
+    MusicPlaylist(const MusicPlaylist&) = default;
+    MusicPlaylist(MusicPlaylist&&) = default;
+    MusicPlaylist& operator=(const MusicPlaylist&) = default;
+    MusicPlaylist& operator=(MusicPlaylist&&) = default;
+    MusicTrack CurrentTrack();
 
     void LoadFromProtobufMessage(const Proto::MusicPlaylist& message);
     void SaveToProtobufMessage(Proto::MusicPlaylist* message);

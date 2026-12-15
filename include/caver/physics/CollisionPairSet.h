@@ -43,12 +43,14 @@ struct CollisionPair {
     boost::intrusive_ptr<CollisionShapeComponent> first;
     boost::intrusive_ptr<CollisionShapeComponent> second;
 
-    bool operator<(const CollisionPair& other) const
-    {
-        if (first != other.first)
-            return first < other.first;
-        return second < other.second;
-    }
+    CollisionPair() = default;
+    CollisionPair(const boost::intrusive_ptr<CollisionShapeComponent>& a,
+                  const boost::intrusive_ptr<CollisionShapeComponent>& b);
+    CollisionPair(const CollisionPair&);
+    CollisionPair(CollisionPair&&) noexcept;
+    CollisionPair& operator=(const CollisionPair&) = default;
+    CollisionPair& operator=(CollisionPair&&) noexcept = default;
+    bool operator<(const CollisionPair& other) const;
 };
 
 class CollisionPairSet {

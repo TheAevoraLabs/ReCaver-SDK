@@ -108,6 +108,9 @@ public:
     void InitWithGameState(const boost::shared_ptr<GameState>& gameState);
 
     void ButtonPressed(void* sender, GUIEvent* event);
+    boost::shared_ptr<Item> WeaponTrinket();
+    boost::shared_ptr<Item> ArmorTrinket();
+    boost::shared_ptr<Item> SkillTrinket();
     void UpdateTrinketHighlights();
     void AnimateIn();
 

@@ -61,6 +61,12 @@ public:
 
     void AddVertex(const Vertex& vertex);
     void AddIndex(int index);
+    void AddFace(const Vertex& a, const Vertex& b, const Vertex& c);
+    void AddFace(int a, int b, int c);
+    // Reads three consecutive authored vertices, not the optional index stream.
+    void GetFaceAtIndex(int index, Vertex* a, Vertex* b, Vertex* c) const;
+    void setVertexAtIndex(int index, const Vertex& vertex);
+    void SetMaterial(MeshMaterial material);
 
     // _ZN5Caver11MeshBuilder12InitWithMeshERKNS_4MeshEb
     void InitWithMesh(const Mesh& mesh, bool flag);

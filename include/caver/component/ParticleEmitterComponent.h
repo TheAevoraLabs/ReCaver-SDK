@@ -65,6 +65,7 @@ class RenderingContext;
 
 class ParticleEmitterComponent : public Component {
 public:
+    static std::string ClassName();
     ParticleEmitterComponent();
     virtual ~ParticleEmitterComponent();
 
@@ -95,6 +96,9 @@ public:
     void Draw(RenderingContext* context, const Matrix4& matrix,
               const Vector3& cameraPosition, const Vector3& cameraUp);
 
+    ParticleEmitterComponent* parentEmitter();
+    ModelComponent* modelBinding();
+    boost::shared_ptr<ParticleSystem> particleSystem();
     void UpdateLocalTransform();
     void SetEmitter(const boost::shared_ptr<ParticleEmitter>& emitter);
     void SetColor(const FloatColor& color);

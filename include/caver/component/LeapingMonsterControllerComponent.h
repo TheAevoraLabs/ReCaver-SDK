@@ -15,6 +15,9 @@ namespace Caver {
 
 class LeapingMonsterControllerComponent : public MonsterControllerComponent {
 public:
+    KeyframeAnimationComponent* walkAnimation();
+
+    static std::string ClassName();
     LeapingMonsterControllerComponent();
     virtual ~LeapingMonsterControllerComponent();
 
@@ -43,7 +46,6 @@ public:
     virtual void RegisterInterfaces(ComponentManager* manager);
     virtual std::string className() const;
 
-    KeyframeAnimationComponent* walkAnimation() { return m_walkAnimationOutlet.target(this); }
     AttackComponent* leapAttack() { return m_leapAttackOutlet.target(this); }
 
     ComponentOutlet<KeyframeAnimationComponent> m_walkAnimationOutlet; // +200 — ID 100 "walkAnimation"

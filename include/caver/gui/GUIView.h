@@ -155,6 +155,9 @@ public:
 
     // Non-virtual members.
     void SetFrame(const Rectangle& frame);
+    void SetFrameSize(const Vector2& size);
+    void SetFrameLocation(const Vector2& location);
+    void SetAutoresizingMask(unsigned int mask);
     void InsertSubview(std::list<boost::shared_ptr<GUIView> >::iterator pos,
                        const boost::shared_ptr<GUIView>& subview);
     void RemoveAllSubviews();
@@ -169,6 +172,7 @@ public:
                          const Rectangle& rect, const Matrix4& transform);
     void AddAnimation(const boost::shared_ptr<GUIAnimation>& animation);
     void RemoveAllAnimations();
+    void SetAnimation(const boost::shared_ptr<GUIAnimation>& animation);
     void AddPopupAnimation();
     void PresentModalView(const boost::shared_ptr<GUIView>& view, bool center);
     void DismissModalView(GUIView* view);
@@ -182,6 +186,8 @@ public:
     Vector2 ConvertPointToView(const Vector2& point, GUIView* view) const;
     Vector2 ConvertPointFromView(const Vector2& point, GUIView* view) const;
     Rectangle ConvertRectToView(const Rectangle& rect, GUIView* view) const;
+    Vector2 ConvertPointFromWindow(const Vector2& point) const;
+    Rectangle ConvertRectToWindow(const Rectangle& rect) const;
     Rectangle ConvertRectFromView(const Rectangle& rect, GUIView* view) const;
 
     std::list<boost::shared_ptr<GUIView> > subviews;  // +32

@@ -2,11 +2,9 @@
 //
 // KeyframeAnimation is the keyframe clip data: a name, a frame count, a
 // playback rate, one FloatDataBuffer per frame, and the clip duration.
-// It has NO standalone member functions in the golden binary: the census
-// (docs/census/FUNCTION_CENSUS.tsv) contains no Caver::KeyframeAnimation::
-// row at all, and the symbol table has no ctor/dtor/accessor symbol for
-// it. Its constructor and (implicit) destructor exist only inlined into
-// other functions, which is the evidence this header is built from:
+// ARM64 inlines construction and destruction; ARMv7 also provides
+// constructor, destructor and duration entry points. The ARM64 stores
+// establish the following native member order:
 //
 //   Layout — sizeof 0x38 (56), from the operator new(0x38) in
 //   PODLoader::CreateAnimationFromFile (0x4E59C0), whose inlined
@@ -68,14 +66,14 @@ namespace Caver {
 
 class KeyframeAnimation {
 public:
-    // Inlined in the golden binary (see header note): member order and
-    // initial values are those written by the inlined construction in
-    // PODLoader::CreateAnimationFromFile. frames is constructed from a
-    // null pointer (not default-constructed): the inlined ctor calls
-    // shared_array<FloatDataBuffer>::shared_array(FloatDataBuffer*)
-    // with 0, which allocates its control block.
-    KeyframeAnimation()
-        : numFrames(0), frameRate(24.0f), frames(0), duration(0.0f) {}
+    KeyframeAnimation();
+    ~KeyframeAnimation();
+    KeyframeAnimation(const KeyframeAnimation&) = default;
+    KeyframeAnimation(KeyframeAnimation&&) = default;
+    KeyframeAnimation& operator=(const KeyframeAnimation&) = default;
+    KeyframeAnimation& operator=(KeyframeAnimation&&) = default;
+
+    void UpdateDuration();
 
     std::string name;                             // +0
     int numFrames;                                // +24
