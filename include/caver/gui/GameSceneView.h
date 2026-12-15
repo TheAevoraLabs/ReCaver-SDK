@@ -113,6 +113,7 @@ public:
     void SetCurrentMenuTab(const std::string& tab);
     void SetMenuButtonHighlighted(bool highlighted);
     void SetSkillToggleButtonHighlighted(bool highlighted);
+    GUIEffect* overlayEffect();
     void SetCinematicModeEnabled(bool enabled, bool animated,
                                  bool field336Value);
     void ToggleDebugInfo();

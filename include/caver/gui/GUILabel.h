@@ -77,6 +77,7 @@ public:
     void SetTextColor(Color color);
     void SetTextGradientColor(const boost::shared_ptr<GradientColor>& color);
     void SetTextShadow(Color color, const Vector2& offset);
+    void RemoveTextShadow();
     void UpdateText();
     void UpdateBounds();
     void ClearText();
