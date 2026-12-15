@@ -120,6 +120,7 @@ public:
 #endif
 
     void BindTexture(Texture* texture);
+    void BindTexture(const boost::intrusive_ptr<Texture>& texture);
     boost::intrusive_ptr<Texture> WhiteTexture();
     // This must be boost::shared_ptr<GUIWindowFramebuffer>, not
     // intrusive_ptr<Texture>. The golden function it wraps

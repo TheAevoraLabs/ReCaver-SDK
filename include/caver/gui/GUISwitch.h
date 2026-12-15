@@ -50,6 +50,7 @@ public:
     void SetOnFrameTexture(const boost::intrusive_ptr<Texture>& texture);
     void SetOffFrameTexture(const boost::intrusive_ptr<Texture>& texture);
     void UpdateFrameTexture();
+    void SetOn(bool enabled);
     void CancelPress();
 
     int state;                                    // +280
