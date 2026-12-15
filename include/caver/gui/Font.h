@@ -46,6 +46,10 @@ public:
         for (int i = 0; i < 8; ++i) _pad80[i] = 0;
     }
 
+    Font(const Font& other);
+    Font& operator=(const Font& other);
+    ~Font();
+
     bool LoadFromFile(const std::string& path);
     void LoadFromProtobufMessage(const Proto::Font& message);
     bool SaveToFile(const std::string& path) const;
@@ -74,6 +78,12 @@ public:
     char _pad80[8];                            // +80 UNRECOVERED
     float height;                              // +88
     Rectangle boundingBox;                     // +92
+
+private:
+    // Keep the legacy public storage/name and all member offsets. Access
+    // the pointer representation through byte copies, not aliasing casts.
+    signed char* KerningData() const;
+    void StoreKerningData(signed char* table);
 };
 
 } // namespace Caver
