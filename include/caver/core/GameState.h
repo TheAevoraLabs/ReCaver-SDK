@@ -109,6 +109,8 @@ public:
     boost::shared_ptr<Item> AnyItemOfType(ItemType type);
     boost::shared_ptr<Item> HighestLevelItemOfType(ItemType type);
     boost::shared_ptr<Item> HighestLevelItemOfType(int type);
+    boost::shared_ptr<Item> EquippedWeapon();
+    boost::shared_ptr<Item> EquippedArmor();
 
     bool AddSkill(const boost::shared_ptr<Skill>& skill);
 
