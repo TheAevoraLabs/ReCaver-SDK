@@ -44,6 +44,7 @@ class SoundLibrary;
 class SoundLibrary {
 public:
     SoundLibrary();
+    ~SoundLibrary();
 
     static SoundLibrary* sharedLibrary();
     static void SetSharedLibrary(SoundLibrary* library);

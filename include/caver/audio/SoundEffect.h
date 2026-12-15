@@ -40,8 +40,7 @@ class SoundEffectSource;
 
 class SoundEffect : public ReferenceCountedObject {
     // SoundEffectSource::SetEffect reads m_buffer (+88) and its volume
-    // directly (binary-proven at 0x510288 / 0x510348); no accessor
-    // symbol exists in the golden binary.
+    // inlined in ARM64 (0x510288 / 0x510348); ARMv7 exports buffer().
     friend class SoundEffectSource;
     friend class SoundLibrary;
     friend class AudioSystem;
@@ -54,6 +53,7 @@ public:
 
     const std::string& Name() const { return m_name; }
 
+    AudioBuffer* buffer();
     void LoadBuffer();
     void FreeBuffer();
 

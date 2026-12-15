@@ -154,6 +154,8 @@ public:
     std::string FormattedTimePlayed() const;
     static std::string FormattedTimePlayed(double timePlayed, bool includeSeconds);
 
+    void SetFileBuffer(const unsigned char* source, unsigned int size);
+    float percentCompleted();
     std::string currentLevelTitle();
     std::string equippedArmorName();
     std::string equippedWeaponName();
