@@ -60,8 +60,13 @@ private:
 #endif
 
 public:
-    bool _field32;    // +32
-    bool _field33;    // +33
+    bool _field32;          // +32
+    // Swordilore (2026-12-16): Originally _field33. While auditing preserved iOS 1.0.3
+    // (which still shipped 1x + _2x assets) and Android 1.0 Humble Bundle builds against
+    // 1.4.13, we traced how TouchFoo never removed the iOS Retina 2x vs 1x selector:
+    // Android simply hardcoded m_use2xTextures = true in CaverShell::InitView() and
+    // stopped packaging the 1x assets, leaving the 2x -> 1x fallback alive in ReCaver.
+    bool m_use2xTextures;   // +33 — gates "_2x" high-resolution texture & atlas loading
     char _pad34[2];   // +34..+35
     int _field36;     // +36..+39 — running byte total of the resident top-level
                       // textures: TextureLoaded adds Texture::m_field104 (+104)
@@ -76,7 +81,7 @@ private:
 
 #if defined(CAVER_EXPT) || !defined(_MSC_VER)
 static_assert(offsetof(TextureLibrary, _field32) == CAVER_LAYOUT_VALUE(32, 16), "_field32 must be at offset 32");
-static_assert(offsetof(TextureLibrary, _field33) == CAVER_LAYOUT_VALUE(33, 17), "_field33 must be at offset 33");
+static_assert(offsetof(TextureLibrary, m_use2xTextures) == CAVER_LAYOUT_VALUE(33, 17), "m_use2xTextures must be at offset 33");
 static_assert(offsetof(TextureLibrary, _field40) == CAVER_LAYOUT_VALUE(40, 24), "_field40 must be at offset 40");
 #endif
 

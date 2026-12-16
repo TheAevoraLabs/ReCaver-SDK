@@ -15,6 +15,14 @@ struct VulkanQualityPlan {
     VulkanWorldProfile world;
     VulkanPostPath post;
 
+#ifdef CAVER_DESKTOP
+    static float DesktopScale(unsigned width, unsigned height, const DesktopPerf::Settings& settings,
+                              const DesktopPerf::Budget& budget) {
+        const float cap = settings.Ceiling(width, height);
+        return settings.automatic ? budget.Scale(cap, std::min(width, height)) : cap;
+    }
+#endif
+
     float WorldScale(unsigned int width, unsigned int height) const {
         if (post != VulkanPostPath::Direct)
             return 1.0f;

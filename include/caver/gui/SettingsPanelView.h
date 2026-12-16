@@ -52,12 +52,14 @@ public:
 
     boost::shared_ptr<GUIModernButton> aboutTabBtn;
     boost::shared_ptr<GUIModernButton> extensionsTabBtn;
-    boost::shared_ptr<GUIModernButton> nextExtensionBtn;
-    boost::shared_ptr<GUIModernButton> extensionValueBtn;
+    struct ExtensionRow {
+        std::string id;
+        boost::shared_ptr<GUILabel> label;
+        boost::shared_ptr<GUIControl> control;
+    };
     boost::shared_ptr<GUIFormPage> extensionsPage;
-    boost::shared_ptr<GUILabel> extensionLabel;
-    std::string extensionId;
-    void RefreshExtensionSetting(bool next = false);
+    std::vector<ExtensionRow> extensionRows;
+    void RefreshExtensionSettings();
     boost::shared_ptr<GUIFormPage> aboutPage;
     boost::shared_ptr<GUILabel> aboutBuild;
     boost::shared_ptr<GUILabel> aboutRenderer;
@@ -104,6 +106,10 @@ public:
 
     // --- Render Tab ---
 #ifdef CAVER_VULKAN
+#ifdef CAVER_DESKTOP
+    boost::shared_ptr<GUILabel> performanceLabels[2];
+    boost::shared_ptr<GUIModernButton> performanceButtons[2];
+#endif
     boost::shared_ptr<GUILabel> vulkanLabels[kVulkanOptions];
     boost::shared_ptr<GUIModernButton> vulkanButtons[kVulkanOptions];
     boost::shared_ptr<GUIModernButton> resetVulkan;

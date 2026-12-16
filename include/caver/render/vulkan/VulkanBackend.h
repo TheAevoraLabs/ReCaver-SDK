@@ -442,6 +442,10 @@ void VulkanBackendDrawTexturedRect(RenderingContext* context,
 // The Vulkan post chain (VulkanPostProcess) runs lazily inside the
 // backend (prefilter -> 6-level bloom -> filmic composite -> FXAA
 // display pass); these return the inert defaults until then.
+#ifdef CAVER_DESKTOP
+const char* VulkanPerformanceLabel(int index);
+bool VulkanCyclePerformance(int index);
+#endif
 VulkanOverrides VulkanGetOverrides();
 bool VulkanSetOverrides(const VulkanOverrides& settings);
 const char* VulkanOptionValue(int index);

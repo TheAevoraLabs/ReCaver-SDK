@@ -76,6 +76,7 @@ struct ModInfo {
 class ModLoader {
 public:
     static ModLoader& Get();
+    static std::string ActiveModDisplayName();
 
     // Explicit mods root. Without it the loader uses
     // <ResourcesPath>/mods on first tick.

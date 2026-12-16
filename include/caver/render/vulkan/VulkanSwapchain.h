@@ -42,6 +42,9 @@
 #include <array>
 #include <vector>
 
+#ifdef CAVER_DESKTOP
+#include "../DesktopPerformance.h"
+#endif
 namespace Caver {
 
 // Dark slate clear colour, #14100D (plan Phase 2), as float RGBA.
@@ -122,6 +125,11 @@ struct VulkanSwapchain {
     VkSemaphore imageAvailableSemaphores[kMaxFramesInFlight];
     std::vector<VkSemaphore> renderFinishedSemaphores;
     VkFence inFlightFences[kMaxFramesInFlight];
+#ifdef CAVER_DESKTOP
+    static constexpr unsigned queryStride = 2 * (DesktopPerf::Count - DesktopPerf::GPU);
+    unsigned marks[kMaxFramesInFlight]{};
+    void Mark(VkCommandBuffer cmd, DesktopPerf::Metric pass, bool end);
+#endif
     VkQueryPool timestampPool = VK_NULL_HANDLE;
     unsigned int timestampBits = 0;
     bool timestampsSubmitted[kMaxFramesInFlight]{};

@@ -56,6 +56,7 @@ public:
     typedef void* HookHandle;
     static HookHandle HookFunction(void* target, void* detour, void** original);
     static HookHandle HookSymbol(const char* imageName, const char* symbolName, void* detour, void** original);
+    static bool HasEnabledHook(void* target);
     static bool Unhook(void* target);
     static bool UnhookHandle(HookHandle handle);
     static bool SetHookEnabled(HookHandle handle, bool enabled);

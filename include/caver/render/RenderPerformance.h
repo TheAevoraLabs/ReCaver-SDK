@@ -1,6 +1,9 @@
 #ifndef CAVER_RENDER_RENDERPERFORMANCE_H
 #define CAVER_RENDER_RENDERPERFORMANCE_H
 
+#if defined(CAVER_DESKTOP) && defined(CAVER_VULKAN)
+#include "DesktopPerformance.h"
+#endif
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -59,6 +62,13 @@ inline const VulkanQualityConfiguration& VulkanQualityConfig() {
 
 class RenderPerformanceMonitor {
 public:
+#if defined(CAVER_DESKTOP) && defined(CAVER_VULKAN)
+    DesktopPerf::Budget desktop;
+    unsigned busy = 0;
+    float busyFraction = 0;
+    float passTotal[3]{};
+    float passMean[3]{};
+#endif
     using Clock = std::chrono::steady_clock;
     struct Sample {
         float meanMs = 0.0f;
@@ -84,6 +94,9 @@ public:
         m_previous = now;
         if (first || ms <= 0.0f || ms > 500.0f) {
             ClearWindow();
+#if defined(CAVER_DESKTOP) && defined(CAVER_VULKAN)
+            desktop.slow = desktop.fast = 0;
+#endif
             m_slowWindows = m_fastWindows = 0;
             return false;
         }
@@ -95,6 +108,11 @@ public:
         if (gpuMs >= 0.0f && std::isfinite(gpuMs)) {
             m_gpuTotalMs += gpuMs;
             ++m_gpuSamples;
+#if defined(CAVER_DESKTOP) && defined(CAVER_VULKAN)
+            if (gpuMs > budget) ++busy;
+            for (int i=0;i<3;++i)
+                passTotal[i] += std::max(0.f, DesktopPerf::Diagnostics().current.ms[DesktopPerf::Atlas+i]);
+#endif
         }
         if (ms > budget * 1.25f)
             ++m_missed;
@@ -126,6 +144,14 @@ public:
 
 private:
     void ClearWindow() {
+#if defined(CAVER_DESKTOP) && defined(CAVER_VULKAN)
+        for (int i=0;i<3;++i) {
+            passMean[i] = m_gpuSamples ? passTotal[i]/m_gpuSamples : 0.f;
+            passTotal[i] = 0;
+        }
+        busyFraction = m_gpuSamples ? float(busy)/m_gpuSamples : 0;
+        busy = 0;
+#endif
         m_totalMs = m_worstMs = 0.0f;
         m_frames = m_missed = 0;
         m_gpuTotalMs = 0.0f;

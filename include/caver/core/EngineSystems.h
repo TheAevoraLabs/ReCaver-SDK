@@ -115,7 +115,7 @@ public:
 
     // Fields written directly by CaverShell::InitView (verified offsets).
     char _pad0[33];              // +0
-    bool _field33;               // +33
+    bool m_use2xTextures;        // +33
     char _pad1[6];               // +34
     int _field40;                // +40 (texture cache limit, set to 40000000)
 };

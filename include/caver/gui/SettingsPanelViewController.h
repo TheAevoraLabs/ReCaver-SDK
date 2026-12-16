@@ -42,6 +42,7 @@ private:
     bool AlertViewClickedButtonAtIndex(GUIAlertView* alert, int index) override;
     void AlertViewWasDismissed(GUIAlertView* alert) override;
     boost::shared_ptr<GUIAlertView> m_clearCacheAlert;
+    boost::shared_ptr<GUIAlertView> m_pauseLayoutAlert;
 #endif
 };
 

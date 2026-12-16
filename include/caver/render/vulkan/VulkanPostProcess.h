@@ -141,7 +141,8 @@ bool VulkanPostProcessResize(VulkanPostProcess* post,
 // display pass open for the GUI. The caller must have ended the
 // main pass first. False when not initialized or a pass fails.
 bool VulkanPostProcessRun(VulkanPostProcess* post, VkCommandBuffer cmd,
-                          int frame, unsigned int imageIndex, RenderQuality quality, float worldScale);
+                          int frame, unsigned int imageIndex, RenderQuality quality, float worldScale,
+                          VulkanSwapchain* swapchain);
 
 // Ends the display pass if it is open (no-op otherwise). Call
 // before EndFrame / screenshot.

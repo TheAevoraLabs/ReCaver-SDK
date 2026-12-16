@@ -117,6 +117,8 @@ public:
 
 #if !defined(CAVER_ORIGINAL)
     void DrawRect(RenderingContext* context, const Rectangle& rect, const Matrix4& transform) override;
+    static bool ModRequiresOriginalLayout();
+    static bool ShouldUseOriginalLayout();
     bool UsesOriginalLayout() const { return originalLayout; }
 #endif
 
@@ -156,6 +158,7 @@ private:
     std::array<Meter, 4> meters;
     Rectangle statusCard{};
     Rectangle actionCard{};
+    boost::shared_ptr<GUILabel> extensionHint;
 #endif
 
 };
