@@ -121,6 +121,9 @@ public:
     // rendererNameLabel always shows the ACTIVE backend.
     boost::shared_ptr<GUILabel> backendLabel;
     boost::shared_ptr<GUIModernButton> backendBtn;
+#if defined(CAVER_DESKTOP_EXPERIMENTAL) && defined(CAVER_VULKAN) && defined(CAVER_DESKTOP) && !defined(__EMSCRIPTEN__)
+    boost::shared_ptr<GUIVectorSwitch> deprecatedBackendsSwitch;
+#endif
 
     boost::shared_ptr<GUILabel> presetLabel;
     boost::shared_ptr<GUIModernButton> presetBtn;

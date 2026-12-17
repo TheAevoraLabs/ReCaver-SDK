@@ -44,8 +44,12 @@ const char* RenderBackendPreferenceToken(RenderBackendPreference backend);
 bool RenderBackendPreferenceFromToken(const std::string& token,
                                      RenderBackendPreference* out);
 
+// Desktop Nightly hides deprecated renderers unless explicitly enabled.
+bool DeprecatedRenderersEnabled(const std::string& directory);
+bool SaveDeprecatedRenderers(const std::string& directory, bool enabled);
+
 // Next backend in the cycle of backends this build can actually run:
-//   desktop experimental + Vulkan: ES1 -> GL3 -> Vulkan -> ES1
+//   desktop Nightly: ES1 -> [opt-in GL3] -> Vulkan -> ES1
 //   desktop experimental only:    ES1 -> GL3 -> ES1
 //   Vulkan only (Android):        ES1 -> Vulkan -> ES1
 //   neither:                      ES1 only (a tap is a no-op)
@@ -56,10 +60,7 @@ RenderBackendPreference RenderBackendNextPreference(
 // "vulkan"). False when the file is missing, unreadable, names an
 // unknown token, or names a backend this build cannot run — in all
 // of those cases there is NO preference and the caller must keep its
-// old default (desktop nightly: GL3 when the driver offers it, else
-// ES1; Android: ES1). "No preference" is deliberately distinct from
-// an explicit "es1": a missing file must not suppress the nightly
-// GL3 attempt.
+// default (desktop Nightly uses Vulkan). Explicit CLI overrides remain available.
 bool RenderBackendPreferenceLoad(const std::string& directory,
                                  RenderBackendPreference* out);
 // The backend actually running in this process (from the current

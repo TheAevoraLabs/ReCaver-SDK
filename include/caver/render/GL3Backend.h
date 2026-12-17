@@ -137,6 +137,8 @@ void GL3BackendSetDirLight(RenderingContext* context, int index,
 // indices — FFP lets lights beyond the current frame's count leak
 // enabled, and the backend reproduces that instead of resetting.
 void GL3BackendDisableDirLight(RenderingContext* context, int index);
+struct VulkanLightSelection;
+void GL3BackendSetLightSelection(RenderingContext*, const VulkanLightSelection&);
 void GL3BackendSetPointLights(RenderingContext* context, int count,
                               const float* posRadius4f, const float* colorIntensity4f);
 void GL3BackendSetDarkness(RenderingContext* context, float intensity,
@@ -230,6 +232,7 @@ void GL3BackendEndScene(RenderingContext* context);
 bool GL3BackendSceneActive(RenderingContext* context);
 void GL3BackendBeginShadowPass(RenderingContext* context, float dirX, float dirY, float dirZ,
                                float minX, float minY, float maxX, float maxY);
+bool GL3BackendNextShadowTile(RenderingContext* context);
 void GL3BackendEndShadowPass(RenderingContext* context);
 
 // Thumbnail / Offscreen Subview Render Target Scope (ProfilePanelView, miniature 3D previews)

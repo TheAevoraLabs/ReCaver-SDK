@@ -53,6 +53,8 @@ public:
 
     const std::string& Name() const { return m_name; }
 
+    const std::string& ResourceName() const { return m_resourceName; }
+
     AudioBuffer* buffer();
     void LoadBuffer();
     void FreeBuffer();

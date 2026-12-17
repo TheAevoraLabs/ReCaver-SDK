@@ -34,7 +34,7 @@ public:
     // lightDir is the direction the light TRAVELS in world space (pointing away
     // from the sun). The oblique shear that maps it onto the shadow map is derived
     // from it, so the cast shadows always agree with the shading direction.
-    void BeginPass(const Vector3& lightDir, const Rectangle& sceneBounds);
+    void BeginPass(const Vector3& lightDir, const Rectangle& sceneBounds, int sunResolution);
     void EndPass();
 
     // Binds the depth texture + both samplers on kCompareUnit / kRawUnit.
