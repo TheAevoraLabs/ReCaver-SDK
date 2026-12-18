@@ -21,8 +21,8 @@
 #include "../../platform/FWKeyboard.h"
 #include "../../platform/FWMouse.h"
 
-#if defined(CAVER_PORTABLE_ILP32)
-// The shell needs the actual object layouts on native 32-bit targets.
+#if defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
+// Native layouts avoid Android offsets on 32-bit targets and MSVC STL.
 #include "../audio/AudioSystem.h"
 #include "../audio/MusicPlayer.h"
 #include "../audio/SoundLibrary.h"

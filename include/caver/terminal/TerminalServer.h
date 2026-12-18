@@ -49,11 +49,14 @@ private:
     void ExecuteCommand(const std::string& command, lua_State* L, ProgramState* programState, GameViewController* viewController);
 
     std::atomic<bool> m_running;
+    std::atomic<bool> m_startAttempted;
     std::atomic<int> m_port;
     Caver::OS::SocketHandle m_serverFd;
     Caver::OS::SocketHandle m_activeClientFd;
     std::thread m_networkThread;
 
+    std::mutex m_fdMutex;
+    std::mutex m_stateMutex;
     std::mutex m_queueMutex;
     std::queue<std::string> m_commandQueue;
     std::string m_inputAccumulator;

@@ -75,6 +75,7 @@
 #include <vector>
 
 #include <boost/shared_ptr.hpp>
+#include "../core/DateTime.h"
 
 namespace Caver {
 
@@ -88,29 +89,9 @@ class GameData;
 class GameState;
 class PlayerProfile;
 
-// DateTime is a thin wrapper over a double (seconds since the
-// reference date): 8 bytes, trivially copyable — proven by
-// DateTime::Now() returning in d0 and by the 8-byte slot at
-// PlayerProfile+72 between the strings at +48 and +80. Only the
-// surface PlayerProfile uses is declared here; the full recovery of
-// this class belongs to its own slice.
-class DateTime {
-public:
-    static DateTime Now();
-    static DateTime DateWithSecondsSinceReferenceDate(double seconds);
-
-    void LoadFromProtobufMessage(const Proto::DateTime& message);
-    void SaveToProtobufMessage(Proto::DateTime* message);
-
-    // Declared (not defined) here only so ProfilePanelView's MSVC
-    // forwarder for these DateTime methods compiles in TUs that see
-    // this mirror instead of the real DateTime.h; the definitions
-    // live in DateTime.cpp. Signatures verbatim from DateTime.h.
-    double SecondsSinceDate(const DateTime& other);
-    std::string FormattedTimeIntervalSinceDate(const DateTime& other);
-
-    double m_seconds;  // +0
-};
+// MSVC uses the constructors to determine how Now() returns DateTime.
+// Keep the canonical declaration so callers agree on the return convention.
+static_assert(sizeof(DateTime) == 8, "DateTime must hold one double");
 
 // Delegate interface for profile events. Vtable slot order is proven
 // by ProfileManager's vtable (0x62D8B0): WasSaved, CounterValueDid

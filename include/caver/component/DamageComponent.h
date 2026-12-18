@@ -25,6 +25,7 @@ class HealthComponent;
 //   +24 direction (AddPotentialImpact's 3rd vector argument)
 //   +32 squared distance from the component's owner to +16
 //   +36 blocked flag (set by ResolvePotentialImpacts)
+//   +37 consumed by the kill handler before weapon knockback
 //   +40 int, always 0 at construction (name UNRECOVERED)
 //   +44 Vector4 payload (AddPotentialImpact's 4th argument; stored at
 //       the unaligned offset 44 in the golden too)
@@ -39,10 +40,13 @@ struct DamageImpact {
     Vector2 m_direction;                        // +24
     float m_distanceSquared;                    // +32
     bool m_blocked;                             // +36
+    bool m_consumed = false;                    // +37
     int m_field40;                              // +40 (UNRECOVERED)
     Vector4 m_impact;                           // +44
     char _pad60[4];                             // +60 — sizeof 64
 };
+static_assert(sizeof(DamageImpact) == (sizeof(void*) == 8 ? 64 : 56),
+              "DamageImpact layout changed");
 
 // Damage type enums (values proven from the proto conversion clamps at
 // 0x3B5098..0x3B50D8: DamageType passes 0/1, SpecialDamageType 0/1/2).

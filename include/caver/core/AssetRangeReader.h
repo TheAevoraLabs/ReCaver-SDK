@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -26,6 +27,11 @@ public:
 
     size_t Size() const;
     const std::string& ResolvedPath() const;
+
+    // Fingerprint the open file descriptor, not the pathname. Memory overrides
+    // and packaged streams have no disk identity and return false.
+    using FileStamp = std::array<uint64_t, 7>;
+    bool ReadFileStamp(FileStamp* stamp) const;
     bool Read(size_t offset, void* destination, size_t length) const;
 
     // Optional, read-only mapped bytes. The returned pointer remains valid as

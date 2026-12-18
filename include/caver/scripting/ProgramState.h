@@ -65,38 +65,15 @@ static int ProgramSetKeepActive(lua_State* state);
 
 
 
-// Refcount glue for boost::intrusive_ptr<SceneObject>, matching the
-// expansions inlined across the binary (SetParentObject,
-// PrepareForRemoval, ~ProgramState, Update): the counter lives at +8
-// and the final release dispatches through vtable slot +8.
-// The vtable call is noexcept-qualified: the golden binary has no
-// standalone intrusive_ptr<SceneObject> destructor anywhere, and
-// with a plain (potentially-throwing) function-pointer call Clang
-// refuses to inline this release at use sites and instead emits an
-// outlined weak intrusive_ptr<SceneObject> destructor (proven on
-// BushControllerComponent, ProgramState and BreakableObjectComponent
-// before this change). The destructor itself is noexcept in the
-// golden, so the qualification changes no observable behaviour; it
-// only lets the release inline exactly as in the golden.
+// Use the base class release path so each ABI selects its deleting destructor.
 inline void intrusive_ptr_add_ref(SceneObject* object)
 {
-#if defined(CAVER_PORTABLE_ILP32)
     intrusive_ptr_add_ref(static_cast<ReferenceCountedObject*>(object));
-#else
-    ++*(int*)((char*)object + 8);
-#endif
 }
 
 inline void intrusive_ptr_release(SceneObject* object)
 {
-#if defined(CAVER_PORTABLE_ILP32)
     intrusive_ptr_release(static_cast<ReferenceCountedObject*>(object));
-#else
-    if (--*(int*)((char*)object + 8) == 0) {
-        void** vtable = *(void***)object;
-        ((void (*)(SceneObject*) noexcept)(vtable[1]))(object);
-    }
-#endif
 }
 
 // One entry of a Lua registration table (the engine's own spelling of

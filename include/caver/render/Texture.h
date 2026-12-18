@@ -224,7 +224,8 @@ private:
     std::vector<boost::intrusive_ptr<Texture>> m_subtextures; // +152
     TextureConversionInfo* m_field176;                      // +176
     std::uint64_t m_field184;                               // +184
-    void UploadLoadedImage(class Image& image, bool premultiplyAndMipmap);
+    bool UploadLoadedImage(class Image& image, bool premultiplyAndMipmap);
+    bool TryInitWithData(const void* data, int width, int height, PixelFormat format);
 
     unsigned char m_field192;                               // +192
 

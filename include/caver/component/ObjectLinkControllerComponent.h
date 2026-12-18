@@ -6,13 +6,10 @@
 // the ctor store map, InitWithComponent, Load/Save, LinkToObject,
 // UpdateLink and the destructor teardown order.
 //
-// NOTE the golden's protobuf cross-mapping (bug-for-bug, proven in
-// Load/SaveToProtobufMessage): the message's world_offset field is
-// loaded into / saved from the +272 member (the local rotation used
-// by UpdateLocalTransform and binding property 3 "localRotation"),
-// and the message's local_rotation field into / from the +284 member
-// (the world offset used by UpdateLink and binding property 4
-// "worldOffset"). Do not "fix" this.
+// Original serialization writes field 5 (local_rotation) from the
+// message member at +40 and field 4 (world_offset) from +48. The old
+// engine layout mirror mislabeled those two pointers; the wire fields
+// map to the correspondingly named runtime members.
 #ifndef CAVER_OBJECTLINKCONTROLLERCOMPONENT_H
 #define CAVER_OBJECTLINKCONTROLLERCOMPONENT_H
 
@@ -86,8 +83,8 @@ public:
     bool m_hasLocalTransform;               // +256 — true when UpdateLocalTransform found a rotation axis > 0.001
     char _pad257[3];                        // +257
     Vector3 m_localOffset;                  // +260 — binding property 2 / proto local_offset
-    Vector3 m_localRotation;                // +272 — radians; binding property 3 / proto world_offset (cross-mapped, see header note)
-    Vector3 m_worldOffset;                  // +284 — binding property 4 / proto local_rotation (cross-mapped, see header note)
+    Vector3 m_localRotation;                // +272 — radians; binding property 3 / proto local_rotation
+    Vector3 m_worldOffset;                  // +284 — binding property 4 / proto world_offset
     char _pad296[16];                       // +296 — never read by any body; only byte +296 is zeroed (ctor's 37-byte store tail); content UNRECOVERED
     boost::intrusive_ptr<Component> m_ownTransformComponent; // +312 — m_object's TransformComponent, cached by Prepare/LinkToObject
 };

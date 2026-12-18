@@ -120,6 +120,9 @@ public:
 #endif
 
     void BindTexture(Texture* texture);
+    // Invalidate the cache after a raw GL name was retired or the context
+    // was recreated. Does not issue a GL call.
+    void InvalidateTextureBinding();
     void BindTexture(const boost::intrusive_ptr<Texture>& texture);
     boost::intrusive_ptr<Texture> WhiteTexture();
     // This must be boost::shared_ptr<GUIWindowFramebuffer>, not
