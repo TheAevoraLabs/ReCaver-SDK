@@ -20,6 +20,7 @@
 #endif
 
 #include <string>
+#include <vector>
 
 namespace Caver {
 namespace Mod {
@@ -34,6 +35,7 @@ void SetLauncherMode(bool enabled);
 void SetLauncherExternalDir(const std::string& dir);
 const std::string& GetLauncherExternalDir();
 
+void SetLauncherAssetRoots(const std::vector<std::string>& roots);
 void SetActiveModId(const std::string& modId);
 const std::string& GetActiveModId();
 
