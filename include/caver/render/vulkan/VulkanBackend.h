@@ -120,6 +120,8 @@ bool VulkanBackendLogDeviceInfo(RenderingContext* context);
 // inside); EndFrame is a no-op false when no frame is begun.
 // BeginScene/EndScene (below) are the same frame, exposed under the
 // GL3 names for the Scene::Draw hookup; EndScene never presents.
+// Called only during foreground scene activation on the rendering owner.
+void VulkanBackendPrepareAtmosphericSky(RenderingContext* context, const Sky3DConfig& config);
 void VulkanBackendDrawSky3D(RenderingContext* context, const float* invViewProj,
                             const Sky3DConfig& config, float seconds);
 enum class GL3ModelPass;

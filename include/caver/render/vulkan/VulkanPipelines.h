@@ -253,6 +253,11 @@ void VulkanPipelinesDestroy(VulkanPipelines* pipelines,
 
 // GUI pipeline for variant 0/1/2 and topology (0 = TRIANGLE_STRIP,
 // 1 = TRIANGLE_LIST, 2 = LINE_STRIP). Null when not initialized.
+// Create only the selected atmospheric variant; failures are remembered
+// by this compatible pipeline set until it is rebuilt.
+VkPipeline VulkanPipelinesAtmosphericSky(VulkanPipelines* pipelines,
+                                         VulkanDevice* device, int variant, unsigned& failedVariants);
+
 VkPipeline VulkanPipelinesGui(VulkanPipelines* pipelines, int variant,
                               int topology);
 

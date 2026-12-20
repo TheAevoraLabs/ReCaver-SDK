@@ -146,6 +146,10 @@ public:
 
     void Process(SceneProcessingContext* context);
     void FinishLoad();
+#if defined(CAVER_VULKAN) && !defined(CAVER_ORIGINAL)
+    // Foreground game activation, after scripts/events determine the sky.
+    void PrepareAtmosphericSkyForScene(RenderingContext* context);
+#endif
     virtual void Update(float deltaTime);
     void UpdateFixedTick(float deltaTime);
     virtual void Draw(RenderingContext* context, const Matrix4& transform);
