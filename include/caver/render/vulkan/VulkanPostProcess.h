@@ -132,6 +132,9 @@ void VulkanPostProcessDestroy(VulkanPostProcess* post,
 // pipeline bake that format, so it returns false and the caller turns
 // post off for the new chain. False on any other failure too (the chain
 // is then unusable and must not be sampled).
+// The swapchain has made the device idle and is about to drop its views.
+void VulkanPostProcessReleaseTargets(VulkanPostProcess* post);
+
 bool VulkanPostProcessResize(VulkanPostProcess* post,
                              VulkanSwapchain* swapchain);
 

@@ -364,8 +364,12 @@ bool VulkanSwapchainPostEnabled(VulkanSwapchain* swapchain);
 // Phase 7: set the post on/off flag. Call once, right after init and
 // before the first frame; the pass selection in BeginFrame /
 // BeginResumePass follows it.
-void VulkanSwapchainSetPostEnabled(VulkanSwapchain* swapchain,
-                                   bool enabled);
+// Legacy configuration setter; active target graphs cannot change pass families.
+void VulkanSwapchainSetPostEnabled(VulkanSwapchain* swapchain, bool enabled);
+
+// Only before creating pipelines, if the optional post graph failed to initialize.
+bool VulkanSwapchainFallbackToDirect(VulkanSwapchain* swapchain,
+                                     const VulkanDevice* device);
 
 // Swapchain image format / extent / image count / one image view, for
 // the post module's display pass (Phase 7).
