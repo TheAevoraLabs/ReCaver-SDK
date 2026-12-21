@@ -9,6 +9,12 @@
 Official public modding SDK for **ReCaver / CaverEngine** and **Swordigo 1.4.13** (`com.touchfoo.swordigo`).
 Build native **C11**, **C++14**, **Rust**, and **LuaJIT / Lua 5.1** mods across **Android (`arm64-v8a` / `armeabi-v7a`)**, **Linux (`x86_64`)**, and **Windows (`x64`)** using strongly typed engine headers, a no-hook event bus, a cross-platform hooking ABI (`ProHook` / `NativeHook`), and declarative vector UI.
 
+See [ReCaver 1.1 / Waygate 0.2 downloads and qualification](docs/RELEASE-1.1.md),
+[Windows ABI and RCS](docs/WINDOWS-ABI.md), and the [shipping Lua surface](docs/LUA.md).
+A matching header is not a cross-version ABI guarantee. ExternalSessionV2 is an
+opt-in, evolving integration surface, not a promise of binary compatibility
+between engine builds.
+
 ---
 
 ## What ReCaver Provides

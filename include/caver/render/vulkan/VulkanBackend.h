@@ -127,6 +127,16 @@ void VulkanBackendDrawSky3D(RenderingContext* context, const float* invViewProj,
 enum class GL3ModelPass;
 GL3ModelPass VulkanBackendModelPass(RenderingContext* context);
 void VulkanBackendSetModelPass(RenderingContext* context, GL3ModelPass pass);
+struct VulkanTerrainBlendEdge {
+    Texture* texture = nullptr;
+    float uvScale = 1.f, uOffset = 0.f, edgeWeight = 0.f;
+};
+struct VulkanTerrainBlend {
+    VulkanTerrainBlendEdge left, right;
+    float minX = 0.f, maxX = 0.f, width = 0.f;
+};
+// Scoped native terrain draw state. nullptr resets it.
+void VulkanBackendSetTerrainBlend(RenderingContext*, const VulkanTerrainBlend*);
 void VulkanBackendSetGltfMaterial(RenderingContext* context, const GltfMaterial* material,
                                   const float* tint);
 bool VulkanBackendBeginFrame(RenderingContext* context);

@@ -21,7 +21,7 @@ class BackgroundComponent : public Component {
 public:
     static std::string ClassName();
     BackgroundComponent();
-    virtual ~BackgroundComponent() {}
+    virtual ~BackgroundComponent();
 
     static BackgroundComponent* Create();
     static long Interface();

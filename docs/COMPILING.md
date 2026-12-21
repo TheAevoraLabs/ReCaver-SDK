@@ -39,3 +39,11 @@ cargo build --release
 ```
 
 On Android, link against `libswordigo.so` or resolve `ProHook*` symbols dynamically (or via `cdylib` link flags).
+
+## 4. Windows and Lua
+
+Use x64 clang-cl and the matching MSVC ABI/LLVM libc++ toolchain when using C++
+engine objects. See [the Windows ABI and RCS guide](WINDOWS-ABI.md) before choosing
+an engine binding strategy. A source mod targeting several systems must produce
+a separate native binary for each ABI. Pure Lua mods use the packaged
+[sample script](../examples/lua/engine-info); no native compiler is needed.

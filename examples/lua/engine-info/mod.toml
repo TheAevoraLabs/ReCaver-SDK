@@ -1,0 +1,7 @@
+[mod]
+id = "org.aevora.example.engineinfo"
+name = "Engine Info Example"
+version = "1.0.0"
+
+[entry]
+lua = "scripts/init.lua"

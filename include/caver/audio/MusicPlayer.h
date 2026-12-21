@@ -146,6 +146,11 @@ public:
     // current, switches immediately, starting from silence when `fade`
     // is set. An empty name resolves to a null playlist.
     void PlayMusicWithName(const std::string& name, bool fade);
+#if !defined(CAVER_ORIGINAL)
+    // Schedules the latest registered playlist on the existing single-player
+    // fade path. An identical track keeps its player and playback position.
+    bool TransitionToPlaylist(const std::string& name, float fadeOut, float fadeIn);
+#endif
 
     void FadeIn(float duration);
     void FadeOut(float duration);

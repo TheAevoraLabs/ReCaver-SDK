@@ -75,8 +75,26 @@ public:
     boost::shared_ptr<Mesh> GeneratePlainSurfaceWithHatGaps(float minNormalY);
     boost::shared_ptr<Mesh> GenerateSurfaceMeshWithRoundHat(
         float minNormalY, float hatA, float hatB, float hatC);
+#if !defined(CAVER_ORIGINAL)
+    // Open half-deck using the recovered hat cross section, without end caps.
+    // Edge magnitudes are positive in the half-deck's local Z convention.
+    boost::shared_ptr<Mesh> GenerateOpenRoundHat(
+        const std::vector<Vector2>& points, const std::vector<float>& edge,
+        float height, float inset, float overhang, bool mirrored);
+#endif
     boost::shared_ptr<Mesh> GenerateFrontMesh();
     boost::shared_ptr<Mesh> GenerateFrontMesh(const unsigned short* triangles);
+    boost::shared_ptr<Mesh> GenerateFrontMesh(const unsigned short* triangles, const Vector3* normals);
+#if !defined(CAVER_ORIGINAL)
+    boost::shared_ptr<Mesh> GenerateOpenRoundHat(
+        const std::vector<Vector2>& points, const std::vector<float>& edge,
+        float height, float inset, float overhang, bool mirrored,
+        const std::vector<Vector2>& derivatives);
+    boost::shared_ptr<Mesh> GenerateOpenRoundHat(
+        const std::vector<Vector2>& points, const std::vector<float>& edge,
+        float height, float inset, float overhang, bool mirrored,
+        const std::vector<Vector2>& derivatives, bool ceiling);
+#endif
 
     Polygon* m_polygon;               // +0
     const float* m_field8;            // +8 UNRECOVERED name

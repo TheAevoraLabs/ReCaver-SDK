@@ -49,7 +49,8 @@ private:
     Sprite m_sprite;                                               // +312
     boost::shared_ptr<ParticleSystem> m_particleSystem;            // +400
     std::vector<boost::shared_ptr<GUIAnimation>> m_heartAnimations; // +416
-    float m_field440;                                              // +440
+    float m_field440;                                              // +440 low-health heartbeat timer
+    int m_lowHealthPhase;                                          // +444 low-health lub-dub phase
 };
 
 } // namespace Caver

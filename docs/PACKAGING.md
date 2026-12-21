@@ -1,37 +1,37 @@
-# Mod Packaging Guide
+# Mod packaging
 
-Place mods under `<ResourcesPath>/mods/<mod_id>/`:
+Use a single ZIP with the mod manifest and shared resources at its root.
+For a multiplatform native mod, put each host's library in its own directory;
+normally omit a manifest-wide native_library path so the host can select its
+own file. Do not include the engine, base game assets, debug databases, or build
+outputs in the ZIP.
 
-```
-mods/combatch_combat_plus/
-├── mod.toml
-├── scripts/
-│   └── init.lua          # Optional if native_library is provided
-└── bin/
-    ├── linux-x86_64/
-    │   └── libcombatch_combat_plus.so
-    ├── windows-x86_64/
-    │   └── combatch_combat_plus.dll
-    └── android-arm64-v8a/
-        └── libcombatch_combat_plus.so
-```
+Example layout:
 
-## `mod.toml`
+    mod.toml
+    scripts/init.lua
+    resources/
+    libraries/linux-x86_64/libexample.so
+    libraries/windows-x64/example.dll
+    libraries/arm64-v8a/libexample.so
+    libraries/armeabi-v7a/libexample.so
 
-```toml
-[mod]
-identifier = "com.aevora.combatch_combat_plus"
-name = "Combatch Combat+"
-version = "1.0.0"
-author = "Quantum Creeper / Aevora Labs"
-description = "Armor resolver, combo rank tracker, and slow-mo cinematics."
-native_library = "libcombatch_combat_plus.so"
-```
+Example manifest:
 
-## Native Entry Points
+    [mod]
+    id = "org.aevora.example"
+    name = "Example"
+    version = "1.0.0"
 
-`ModLoader` searches for and invokes lifecycle symbols in this order:
-- Init: `recaver_mod_init` -> `caver_mod_init` -> `mod_init`
-- Shutdown: `recaver_mod_shutdown` -> `caver_mod_shutdown` -> `mod_shutdown`
+    [entry]
+    lua = "scripts/init.lua"
 
-On shutdown or reload, `ModLoader::DestroyHost()` calls your shutdown symbol and automatically runs `NativeHook::UnhookAll()` before closing the shared library.
+Use the same ID across updates. Waygate and ReLaunch both accept mod ZIPs;
+the ZIP format is independent of which engine or native ABI the plugin requires.
+ReCaver-exclusive mods are not automatically compatible with Swordfare or the
+stock Kiwi runtime. Windows binaries may be host-build-specific: document the
+exact supported builds and fail safely when the ABI cannot be verified.
+
+The native loader recognizes recaver_mod_init / recaver_mod_shutdown, with
+legacy caver_mod_* and mod_* alternatives. Export unmangled lifecycle
+symbols; unregister your state before returning from shutdown.

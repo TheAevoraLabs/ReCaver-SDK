@@ -2,7 +2,7 @@
 
 ReCaver provides a two-tier hooking stack powered internally by **Dobby** (with all Dobby headers and symbols hidden from mods):
 
-1. **`ProHook` (`<caver/mod/ProHook.h>`)** — Pure `extern "C"` ABI for **C11**, **C++**, and **Rust** mods. Works identically on Android, Linux, and Windows.
+1. **`ProHook` (`<caver/mod/ProHook.h>`)** — Pure `extern "C"` ABI for **C11**, **C++**, and **Rust** mods. The API is available on Android, Linux, and Windows; symbol names, resolution and supported ABI differ by host.
 2. **`NativeHook` (`<caver/mod/NativeHook.h>`)** — First-party **C++14** facade with typed helpers, `ModEvents` forwarders, and automatic per-host cleanup on mod unload/reload.
 
 ---
@@ -72,3 +72,5 @@ All hooks installed through `NativeHook` or `ProHook` are tracked and automatica
 - **Source-level porting**: Include `<caver/mod/ProHook_GlossCompat.h>` to map `GlossInit`, `GlossOpen`, `GlossClose`, `GlossGetLibBias`, `GlossSymbol`, `GlossHook`, `GlossHookByName`, `GlossHookAddr`, `GlossHookAddrByName`, `GlossHookDelete`, `GlossHookEnable`, and `GlossHookDisable` directly to `ProHook*` across Android, Linux, and Windows.
 - **Binary-level Android shim**: On Android, ReCaver builds `libGlossHook.so` forwarding all `Gloss*` C ABI symbols to `ProHook*` in `libswordigo.so`.
 - **Lua 5.1 -> LuaJIT compatibility**: ReCaver exports `144+` C++-mangled `_Z*lua*` ELF aliases (`Lua51MangledCompat`) and resolves them in `NativeHook::ResolveSymbol` / `ProHookSymbol` (`LuaJITResolver`), so legacy 1.4.13 mods that `dlsym` TouchFoo's C++ Lua symbols work on LuaJIT without shipping a second Lua 5.1 binary.
+
+For Windows release builds see [Windows ABI and RCS](WINDOWS-ABI.md). Do not reuse Android mangled names, vtable assumptions, or addresses on Windows.

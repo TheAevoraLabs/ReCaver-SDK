@@ -11,6 +11,7 @@
 #include <vector>
 #include <functional>
 #include <cstddef>
+#include <stdint.h>
 
 struct lua_State;
 
@@ -59,6 +60,14 @@ inline void DispatchLuaStateInit(lua_State*) {}
 inline void DispatchWorld3DModeChanged(Scene*, bool) {}
 
 #else
+
+// Game-thread only. A revoked callback is skipped even in a dispatch
+// already in progress. Unload only after returning from the callback.
+extern "C" {
+typedef void (*ModUpdateCallback)(void*, float);
+uint64_t recaver_subscribe_post_update(ModUpdateCallback callback, void* context);
+bool recaver_unsubscribe(uint64_t token);
+}
 
 // Public Modder Subscription APIs
 void OnPreUpdate(std::function<void(float dt)> callback);

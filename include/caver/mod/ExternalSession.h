@@ -7,9 +7,11 @@
 
 #if CAVER_MOD_ENABLED
 #include <cstdint>
+#include <boost/shared_ptr.hpp>
 
 namespace Caver {
 class MainMenuViewController;
+class GameViewController;
 class PlayerProfile;
 class SceneObject;
 class Scene;
@@ -36,6 +38,8 @@ struct ExternalSessionV1 {
     bool (*handlePortal)(void*, SceneObject* portal);
     // Suppress solo fall damage/fade only where the room owns fall recovery.
     bool (*ownsFallRecovery)(void*, Scene*);
+    // Optional input interception for this provider only. Return true to consume.
+    bool (*gameButton)(void*, int button, bool down);
 };
 
 CAVER_MOD_API bool InstallExternalSession(const ExternalSessionV1*);
@@ -46,6 +50,12 @@ struct ExternalAvatarStatsV1 {
 };
 CAVER_MOD_API bool BeginExternalSession(MainMenuViewController&, const char* scene,
                                       const char* displayName, const ExternalAvatarStatsV1* stats);
+
+// Register a packaged initial scene for an external game. Only changes the
+// default menu boot; an explicit scene supplied by the host takes precedence.
+CAVER_MOD_API bool SetExternalStartupScene(void* context, const char* scene, const char* title);
+boost::shared_ptr<GameViewController> CreateExternalStartupController();
+bool DispatchExternalGameButton(int button, bool down);
 
 bool DispatchExternalMenu(MainMenuViewController*);
 bool AllowExternalPickup(SceneObject*, SceneObject*);
