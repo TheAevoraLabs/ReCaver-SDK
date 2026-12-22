@@ -35,3 +35,9 @@ have distinct host identities. A private mod may supply its own validated
 per-build selection, but a stable cross-build C++ ABI and an overload-safe,
 complete mangled-alias index are not promised by ReCaver 1.1. See
 [compiling native mods](COMPILING.md) and the [hook reference](HOOKING.md).
+
+## ReCaver 1.2 development interface
+
+The optional exact linker-identity resolver, runtime contract identifier and
+compatibility warning API are documented in [Native compatibility in 1.2](NATIVE_COMPATIBILITY_1.2.md). This is a development interface, not a change
+to released 1.1 binaries. It does not certify arbitrary C++ class layouts.

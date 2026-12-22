@@ -27,3 +27,11 @@ substring matches, or a matching version label for ABI evidence.
   a deliberate ABI break, changed hashes with stable C ABI, ambiguous symbols,
   missing/unsupported features, startup, gameplay, and teardown on Windows.
   Test older graphics drivers separately from symbol and ABI compatibility.
+
+## 1.2 development update (2026-12-22)
+
+The exact-alias producer, separate runtime resolver and optional compatibility
+warning are implemented and exercised in a local development prototype. See
+[NATIVE_COMPATIBILITY_1.2.md](NATIVE_COMPATIBILITY_1.2.md). This does not certify
+arbitrary C++ layouts, retroactively change 1.1 RCS, or establish a new public
+release. Stable ABI and actual native platform qualification remain separate.
