@@ -44,3 +44,24 @@ installation generations during recovery and updates. Release and automatic
 channel promotion are separate authorization and qualification decisions.
 Never modify immutable published artifacts; keep native hardware evidence
 separate from Wine or software-renderer tests.
+
+
+## ReCaver 1.2 additive runtime facilities
+
+- `RuntimeGround.h`: scene-owned shared strip templates, authored-matching
+  floor/ceiling profiles and opt-in visual end caps.
+- `RuntimeLiquid.h`: scene-owned animated water/lava-like presentation. No
+  solid body or automatic damage; the gameplay layer owns hazard semantics.
+- `World3DSession::SetCharacterBodyCollisionIgnored`: opt-in locomotion
+  filtering for one live character/rigid-body pair; handles expire at
+  destruction. It does not suppress weapon/damage/spatial queries or change
+  unrelated bodies. Treat this as an optional host capability.
+- `ExternalSessionV2.h`: evolving Waygate Connect native integration now
+  includes additive spell/body/quest and room tasks, and a headless
+  texture-upload capability. This is a development integration interface;
+  full multiplayer campaign parity and ABI compatibility across builds are
+  not established. Existing ExternalSessionV1 remains separate and supported.
+
+Header synchronization is source-level evidence, not a guarantee that any
+particular platform binary has been qualified. Use the native ABI contract
+and exact symbol APIs documented in NATIVE_COMPATIBILITY_1.2.md.

@@ -100,7 +100,7 @@ public:
     // World configuration & stepping
     void SetGravity(const Vector3& gravity);
     Vector3 GetGravity() const;
-#if defined(RUBY_CAVER) && RUBY_CAVER
+#if !defined(CAVER_ORIGINAL)
     struct RuntimeCounts {
         std::size_t rigidBodies;
         std::size_t characters;
@@ -194,6 +194,12 @@ public:
     uint64_t CreateCharacter(const Vector3& position, const Character3DSettings& settings);
     void DestroyCharacter(uint64_t charId);
     bool HasCharacter(uint64_t charId) const;
+
+    // Scene/world thread only. Exclude a particular live rigid body from
+    // a character's locomotion contacts (not damage/spatial queries or other
+    // bodies' rigid collisions). Exclusions expire with either participant.
+    bool SetCharacterBodyCollisionIgnored(uint64_t charId, uint64_t bodyId, bool ignored);
+
 
     void SetCharacterPosition(uint64_t charId, const Vector3& position);
     Vector3 GetCharacterPosition(uint64_t charId) const;

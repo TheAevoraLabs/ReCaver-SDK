@@ -61,6 +61,10 @@ TemplateRef MakeFlatTemplate(const FlatSpec& spec);
 TemplateRef MakeStripTemplate(const StripSpec& spec);
 TemplateRef MakeRoundedStripTemplate(const RoundedStripSpec& spec);
 TemplateRef MakeContinuousStripTemplate(const ContinuousStripSpec& spec);
+// Opt-in visual cross-sections at exposed floor ends. The walking contour
+// and collision tread do not change; leave both false at ordinary joins.
+TemplateRef MakeContinuousStripTemplateWithEndCaps(
+    const ContinuousStripSpec& spec, bool left, bool right);
 
 // Builds the continuous strip reflected across local Y=0. Supply a regular
 // floor-style profile and a base below it, then spawn at the desired

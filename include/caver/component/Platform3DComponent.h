@@ -63,6 +63,11 @@ public:
 
     void ResetToStart();
 
+#if !defined(CAVER_ORIGINAL)
+    // Runtime platform can park at its initial endpoint before travelling.
+    void SetInitialPause(float pause) { if (!m_startCaptured) m_pauseTimer = pause; }
+#endif
+
 private:
     Body3DComponent* ResolveKinematicBody();
     void CaptureStart();

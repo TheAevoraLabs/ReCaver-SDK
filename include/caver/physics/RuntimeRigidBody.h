@@ -16,6 +16,14 @@ struct Spec {
     float gravityFactor = 1.f;
 };
 bool Attach(SceneObject&, const Spec&);
+// Runtime-only native kinematic box and ping-pong Platform3D controller.
+// The supplied visual must not already own physics or a static collision mesh.
+struct MovingPlatformSpec {
+    Vector3 halfExtents{50.f,10.f,40.f};
+    Vector3 endOffset{100.f,0.f,0.f};
+    float speed = 30.f, pause = 1.f, initialPause = 0.f;
+};
+bool AttachMovingPlatform(SceneObject&, const MovingPlatformSpec&);
 bool SetVelocity(SceneObject&, const Vector3&);
 bool GetVelocity(SceneObject&, Vector3&);
 bool AddImpulse(SceneObject&, const Vector3&);
