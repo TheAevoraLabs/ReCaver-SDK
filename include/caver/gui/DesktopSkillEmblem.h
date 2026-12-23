@@ -16,6 +16,7 @@
 namespace Caver {
 
 class Skill;
+class OverlayButton;
 
 class DesktopSkillEmblem : public Input::GameInputButton {
 public:
@@ -28,6 +29,8 @@ public:
 
     void SetSkill(const boost::shared_ptr<Skill>& skill);
     void SetTrinket(const std::string& itemName);
+    // Retains the original functional toggle; swaps only its visual frames.
+    bool SetIntegratedPanel(OverlayButton& panel, bool enabled);
     void SetManaState(int currentMana, int manaCost);
     void TriggerSwapPop();
     void TriggerCastFlare();

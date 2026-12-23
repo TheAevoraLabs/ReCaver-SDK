@@ -142,6 +142,10 @@ public:
 
     static void SetTouchControlsOverlayEnabled(bool enabled);
     static bool IsTouchControlsOverlayEnabled();
+#if defined(CAVER_DESKTOP)
+    static void RefreshSkillIndicatorPresentation();
+    void UpdateDesktopSkillIndicator();
+#endif
 #endif
 
     void CancelInput();
