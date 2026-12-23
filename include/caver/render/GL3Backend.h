@@ -207,6 +207,8 @@ void GL3BackendFinishImmediateDraw(RenderingContext* context);
 // client-side upload buffer for VAOs without a VBO. Returns 0 when the
 // backend is not initialized.
 class VertexArrayObject;
+unsigned int GL3BackendResolveVAO(RenderingContext* context, VertexArrayObject* object,
+                                  int slot, bool& configure);
 unsigned int GL3BackendGetVAO(RenderingContext* context,
                               VertexArrayObject* vaoObj, int activeIdx);
 unsigned int GL3BackendGetClientVBO(RenderingContext* context,

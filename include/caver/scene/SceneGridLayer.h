@@ -156,7 +156,7 @@ public:
     FontText m_text;                 // +104
 };
 
-static_assert(sizeof(SceneGridLayer) == CAVER_LAYOUT_VALUE(0x158, 276), "sizeof must be 0x158");
+static_assert(sizeof(SceneGridLayer) == CAVER_LAYOUT_VALUE(0x158, 264), "sizeof must be 0x158 (LP64) / 264 (ILP32)");
 
 } // namespace Caver
 

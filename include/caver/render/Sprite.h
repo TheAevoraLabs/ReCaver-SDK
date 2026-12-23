@@ -150,6 +150,9 @@ public:
         return m_texture;
     }
     const Rectangle& GetBounds() const { return m_bounds; }
+    int GetVertexCount() const { return m_vertexCount; }
+    void SetVertexCount(int count) { m_vertexCount = count; }
+    int GetVertexCapacity() const { return m_vertexCapacity; }
 
 private:
     boost::intrusive_ptr<Texture> m_texture;  // +0

@@ -122,6 +122,7 @@ public:
 
 private:
     StaticXmlManager();
+    ~StaticXmlManager();
 
     struct HostBinding {
         std::string viewName;

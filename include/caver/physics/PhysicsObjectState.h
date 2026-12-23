@@ -40,13 +40,14 @@ class SceneObject;
 // other slices through this header.
 struct CollisionMessageData {
     void* m_field0;         // +0
-    void* m_field8;         // +8
-    char _pad16[8];         // +16
-    Vector2 m_field24;      // +24
-    Vector2 m_field32;      // +32
-    Vector2 m_normal;       // +40
-    float m_depth;          // +48
-    char _pad52[4];         // +52
+    void* m_field8;         // +8 (ILP32: +4)
+    Vector2 m_position;     // +16 (ILP32: +8)
+    Vector2 m_field24;      // +24 (ILP32: +16)
+    Vector2 m_field32;      // +32 (ILP32: +24)
+    Vector2 m_normal;       // +40 (ILP32: +32)
+    float m_depth;          // +48 (ILP32: +40)
+    bool m_valid;           // +52 (ILP32: +44)
+    char _pad53[3];         // +53 (ILP32: +45)
 };
 
 class PhysicsObjectState {

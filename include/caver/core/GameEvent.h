@@ -4,11 +4,13 @@
 #include "caver/core/NativeLayout.h"
 #include <map>
 #include <string>
+#include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 
 namespace Caver {
 
 class IGameEventResponder;
+class SceneObject;
 
 class GameEvent {
 public:
@@ -17,6 +19,7 @@ public:
 
     static GameEvent* NewCounterEvent(const std::string& name, int value);
     static void SendEvent(GameEvent* event);
+    static void SendEvent(const boost::shared_ptr<GameEvent>& event);
     static void ProcessEvents();
     static void ClearEvents();
     static void SetFirstResponder(IGameEventResponder* responder);
@@ -30,6 +33,10 @@ public:
     int _pad4;                                                  // +4
     std::map<std::string, std::string> m_stringProperties;      // +8
     std::map<std::string, int> m_intProperties;                 // +32
+};
+
+struct TargetGameEvent : GameEvent {
+    boost::intrusive_ptr<SceneObject> m_object;                 // +56 (LP64) / +32 (ILP32)
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,

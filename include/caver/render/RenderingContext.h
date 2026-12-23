@@ -147,6 +147,7 @@ public:
     void UseProgram(unsigned int identifier);
     int SetUniformVariable(int location, const Matrix4& value);
 
+    enum { MaxEnabledAttributes = 10 };
     void SetEnabledVertexAttribArrays(const unsigned int* arrays, int count);
     void SetEnabledVertexAttribArrays(unsigned int array, ...);
     void SetVertexAttribPointer(unsigned int index, int size, DataType type,
@@ -174,6 +175,7 @@ public:
     void SetUnknown68(float v) { m_unknown68 = v; }
 
 private:
+    friend class VertexArrayObject;
     void SetEnabledVertexAttribArraysImpl(unsigned int* arrays, int count);
     void FlushPendingDrawState();
     void FlushUIBatch();
@@ -208,7 +210,7 @@ private:
     Matrix4 m_modelViewMatrix;                              // +108
     Matrix4 m_projectionMatrix;                             // +172
     unsigned int m_boundTexture;                            // +236 = 0
-    unsigned int m_enabledAttribArrays[10];                 // +240
+    unsigned int m_enabledAttribArrays[MaxEnabledAttributes];          // +240
     int m_enabledAttribArrayCount;                          // +280 = 0
     boost::intrusive_ptr<Texture> m_whiteTexture;           // +288
 };

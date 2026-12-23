@@ -237,7 +237,7 @@ public:
     int m_activationFrame = 0;                          // +252 — Scene::ActivateObject frame stamp
     bool m_field256;                                    // +256 — Activate's gate (UNRECOVERED name)
     bool m_alwaysActive;                                // +257
-    char _pad258;                                       // +258
+    char _pad258 = 0;                                   // +258 — set by PhysicsObjectComponent/EntityComponent, cleared by Scene
     bool m_flag259;                                     // +259 — true in ctor (semantics UNRECOVERED)
     bool m_hidden;                                      // +260
     char _pad261[3];                                    // +261

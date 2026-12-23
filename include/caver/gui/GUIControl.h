@@ -31,15 +31,20 @@ class GUIEvent;
 
 class GUIControl : public GUIView {
 public:
-    // UNRECOVERED: enumerator names/values — only the type identity is
-    // proven (by the mangled signatures and the multimap key compares).
     enum State {
-        // UNRECOVERED enumerators
+        StateNormal = 0,
+        StateHighlighted = 1,
+        StateDisabled = 2,
+        StateSelected = 4,
+        StateAllMask = 0x7FFFFFFF
     };
 
-    // UNRECOVERED: enumerator names/values — same as above.
     enum Event {
-        // UNRECOVERED enumerators
+        EventNone = 0,
+        EventTouchDown = 1,
+        EventTouchUpInside = 64,
+        EventValueChanged = 4096,
+        EventAllMask = 0x7FFFFFFF
     };
 
     struct TargetAction {

@@ -11,7 +11,7 @@
 //        (edgeSlot | otherGroup << 32) entries)
 //   +32  int face count (= Mesh+4)
 //   +40  int* face indices (3 per face; converted from the mesh index
-//        stream by InitWithMesh when the mesh has one, else untouched)
+//        stream by InitWithMesh when the mesh has one, else null)
 //   +48  Box bounds (24B) — rebuilt by UpdateBounds
 //   +72  float epsilon — BuildVertexGroups sets it to 0.001f before
 //        use; name UNRECOVERED
@@ -48,6 +48,11 @@ struct Box {
 
 class MeshOptimizer {
 public:
+    MeshOptimizer() = default;
+    MeshOptimizer(const MeshOptimizer& source);
+    MeshOptimizer& operator=(const MeshOptimizer& source);
+    ~MeshOptimizer();
+
     // Cell coordinates proven by HashForCell (0x4E0EF4): three
     // unsigned components, each hashed with its own multiplier.
     struct Cell {
@@ -73,15 +78,15 @@ private:
     };
 
     boost::shared_ptr<Mesh> m_mesh;                  // +0
-    int m_numVertices;                               // +16
-    Vertex* m_vertices;                              // +24
-    int m_numFaces;                                  // +32
-    int* m_faceIndices;                              // +40
+    int m_numVertices = 0;                               // +16
+    Vertex* m_vertices = nullptr;                              // +24
+    int m_numFaces = 0;                                  // +32
+    int* m_faceIndices = nullptr;                              // +40
     Box m_bounds;                                    // +48
-    float m_field72;                                 // +72 — UNRECOVERED
-    float m_cellSizeX;                               // +76
-    float m_cellSizeY;                               // +80
-    float m_cellSizeZ;                               // +84
+    float m_field72 = 0;                                 // +72 — UNRECOVERED
+    float m_cellSizeX = 0;                               // +76
+    float m_cellSizeY = 0;                               // +80
+    float m_cellSizeZ = 0;                               // +84
     std::map<unsigned char, int> m_groupMap;         // +88
 };
 

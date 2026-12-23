@@ -37,6 +37,7 @@ class RenderingContext;
 
 class MeshInstance {
     friend class MeshBuilder;
+    friend class MeshPrimitives;
 public:
     MeshInstance();
     ~MeshInstance();
@@ -80,6 +81,8 @@ public:
 
 private:
 #ifndef CAVER_ORIGINAL
+    friend class ModelInstance;
+    void SkinWithPalette(const Matrix4* matrices, unsigned count, const std::vector<float>& morphWeights);
     void SkinImportedVertices(const Matrix4* matrices, const float* morphWeights);
 #endif
     boost::shared_ptr<Mesh> m_mesh;   // +0

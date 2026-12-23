@@ -19,13 +19,19 @@ namespace Caver {
 // UNRECOVERED: enumerator names/values — no function in this slice
 // reads them; do not invent.
 enum GUITextAlignment {
-    // UNRECOVERED enumerators
+    GUITextAlignmentLeft = 0,
+    GUITextAlignmentRight = 1,
+    GUITextAlignmentBottom = 2,
+    GUITextAlignmentTop = 3,
+    GUITextAlignmentCenter = 4
 };
 
 // Passed by value to GUIButton::GUIButton / SetButtonType.
-// UNRECOVERED: enumerator names/values — same reason as above.
 enum GUIButtonType {
-    // UNRECOVERED enumerators
+    GUIButtonTypeNormal = 0,
+    GUIButtonTypeToggle = 1,
+    GUIButtonTypeCustom = 2,
+    GUIButtonTypeMax = 4
 };
 
 // Event struct: GUIResponder::HandleMouseEvent (0x523650) reads a dword

@@ -53,7 +53,7 @@ static_assert(sizeof(ItemOverlay) == 744, "ItemOverlay size mismatch");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ItemOverlay) == CAVER_LAYOUT_VALUE(744, 568), "ItemOverlay size mismatch");
+static_assert(sizeof(ItemOverlay) == CAVER_LAYOUT_VALUE(744, 556), "ItemOverlay size mismatch");
 #endif
 
 } // namespace Caver

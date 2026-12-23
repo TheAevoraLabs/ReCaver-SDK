@@ -56,6 +56,8 @@ public:
         float texCoord1[4];       // +52
     };
 
+    static_assert(sizeof(Vertex) == 0x44, "sizeof must be 0x44");
+
     MeshBuilder();
     ~MeshBuilder();
 
@@ -106,6 +108,9 @@ public:
     int m_indexCount;                 // +48
     std::vector<int> m_indices;       // +56
     int m_field80;                    // +80 face count (see header note)
+
+private:
+    void Import(const Mesh& mesh, const MeshInstance* instance, bool copy);
 };
 
 } // namespace Caver

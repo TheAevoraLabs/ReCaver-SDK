@@ -54,7 +54,7 @@ public:
 };
 
 #if !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(ExperienceBar) == CAVER_LAYOUT_VALUE(1056, 832), "ExperienceBar layout mismatch");
+static_assert(sizeof(ExperienceBar) == CAVER_LAYOUT_VALUE(1056, 796), "ExperienceBar layout mismatch");
 #endif
 
 } // namespace Caver

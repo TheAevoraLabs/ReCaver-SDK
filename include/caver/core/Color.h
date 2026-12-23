@@ -15,11 +15,8 @@ struct Color {
 
     Color() {}
     Color(unsigned char r_, unsigned char g_, unsigned char b_,
-          unsigned char a_) {
-        *(unsigned int*)this = (unsigned int)r_ | ((unsigned int)g_ << 8) |
-                               ((unsigned int)b_ << 16) |
-                               ((unsigned int)a_ << 24);
-    }
+          unsigned char a_)
+        : r(r_), g(g_), b(b_), a(a_) {}
     Color(const Color& other) : r(other.r), g(other.g), b(other.b), a(other.a) {}
 
     // Proven from the golden symbol

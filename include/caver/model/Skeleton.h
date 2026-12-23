@@ -27,12 +27,15 @@ namespace Caver {
 struct Bone {
     std::string name;              // +0
     int m_parentIndex;             // +24 (-1 for roots)
-    unsigned char m_rest28[64];    // +28..91
+    union {
+        Matrix4 m_bindMatrix{};
+        unsigned char m_rest28[64]; // Legacy SDK byte view.
+    };
     Matrix4 m_inverseBindMatrix;   // +92 (16 floats)
     unsigned char m_rest156[4];    // +156..159
 
-    Matrix4& BindMatrix() { return *reinterpret_cast<Matrix4*>(&m_rest28[0]); }
-    const Matrix4& BindMatrix() const { return *reinterpret_cast<const Matrix4*>(&m_rest28[0]); }
+    Matrix4& BindMatrix() { return m_bindMatrix; }
+    const Matrix4& BindMatrix() const { return m_bindMatrix; }
 };
 
 class Skeleton {

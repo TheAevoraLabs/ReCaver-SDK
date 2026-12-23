@@ -128,6 +128,7 @@ private:
 
 class Mesh {
     friend class MeshInstance;
+    friend class MeshOptimizer;
 
 public:
     Mesh();
@@ -180,8 +181,18 @@ public:
     friend class GroundMeshComponent;
     friend class GroundMeshGenerator;
     friend class MeshBuilder;
+    friend class MeshPrimitives;
 
 private:
+    template<class Visitor>
+    void VisitVertexStreams(Visitor visit) {
+        visit(m_data32);
+        visit(m_data56);
+        for (int i = 0; i < m_numDataArray; ++i)
+            visit(m_dataArray[i]);
+        visit(m_data88);
+    }
+
     bool HasTriangleCollisionGeometry() const;
 
     int m_numVertices;                                  // +0

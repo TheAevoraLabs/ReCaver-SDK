@@ -63,6 +63,7 @@
 #include "../core/Color.h"
 #include "../core/Rectangle.h"
 #include "../core/Vector2.h"
+#include "../render/Sprite.h"
 #include "../render/Texture.h"
 #include "GUIEventTypes.h"
 
@@ -72,40 +73,6 @@ class Font;
 class GradientColor;
 class RenderingContext;
 class Texture;
-
-// Storage for the embedded Sprite (the real Caver::Sprite layout is
-// the render slice's; only the fields FontText's own bodies and the
-// Sprite entry points touch are modelled, at their proven offsets —
-// the same idiom as GUIRoundedRect's RoundedRectSpriteStorage).
-// Sprite facts proven by Sprite::Init @0x54B618, Sprite::Clear
-// @0x54C688 (zeroes +28 and +44), Sprite::ResizeVertexBuffer
-// @0x54B774 (capacity at +40) and ~Sprite @0x37CF6C (frees the +56
-// buffer, then the +32 buffer, then releases the texture):
-struct FontTextSpriteStorage {
-    boost::intrusive_ptr<Texture> texture;  // +0
-    char _pad8[24];                         // +8 (a Rectangle at +8,
-                                            // counts at +24/+28)
-    void* indexBuffer;                      // +32
-    int vertexCapacity;                     // +40
-    int vertexCount;                        // +44
-    char _pad48[8];                         // +48 (vertex stride at +48)
-    void* vertexBuffer;                     // +56
-    char _pad64[24];                        // +64 (derived buffer
-                                            // pointers at +64/+72,
-                                            // a bool at +80)
-
-    FontTextSpriteStorage()
-        : texture(nullptr), indexBuffer(nullptr), vertexCapacity(0),
-          vertexCount(0), vertexBuffer(nullptr) {
-        std::memset(_pad8, 0, sizeof(_pad8));
-        std::memset(_pad48, 0, sizeof(_pad48));
-        std::memset(_pad64, 0, sizeof(_pad64));
-    }
-    ~FontTextSpriteStorage() {
-        delete[] (char*)vertexBuffer;
-        delete[] (char*)indexBuffer;
-    }
-};
 
 class FontText {
 public:
@@ -204,7 +171,7 @@ public:
     Rectangle textBounds;                        // +64 UNRECOVERED name
     int faceCount;                               // +80 UNRECOVERED name
     char _pad84[4];                              // +84
-    FontTextSpriteStorage sprite;                // +88
+    Sprite sprite;                               // +88
     std::vector<CharacterInfo> characters;       // +176
     std::vector<LineRange> lines;                // +200
     Vector2 penPosition;                         // +224 UNRECOVERED name

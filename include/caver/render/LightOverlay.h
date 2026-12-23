@@ -36,6 +36,7 @@
 #define CAVER_LIGHTOVERLAY_H
 
 #include "caver/core/NativeLayout.h"
+#include "../core/Camera.h"
 #include "../core/FloatColor.h"
 #include "../core/Rectangle.h"
 #include "PointLightGroup.h"
@@ -43,7 +44,6 @@
 
 namespace Caver {
 
-class Camera;
 class RenderingContext;
 
 class LightOverlay {
@@ -57,7 +57,7 @@ public:
     // visible rectangle is the camera's leading member.
     void SetFrame(const Rectangle& frame);
     void SetFrame(const Camera* camera) {
-        SetFrame(*reinterpret_cast<const Rectangle*>(camera));
+        if (camera) SetFrame(camera->m_screenRect);
     }
 
     // 0x4EE82C: replace the light array. Scene::Draw builds its
@@ -96,7 +96,9 @@ private:
     void* m_indices;                  // +64
     VertexArrayObject m_vertexArray;  // +72
     unsigned char m_arraysCreated;    // +144
-    unsigned char _pad145[3];         // +145
+    bool m_uniformGrid;               // +145
+    bool m_uploadPending;             // +146
+    unsigned char _pad147;            // +147
     int m_lightCount;                 // +148
     PointLight* m_lights;             // +152
     FloatColor m_combinedColor;       // +160

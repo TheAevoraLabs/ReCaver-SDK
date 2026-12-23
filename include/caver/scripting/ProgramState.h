@@ -104,6 +104,9 @@ public:
 #endif
     lua_State* GetLuaState() const { return m_luaState; }
     bool IsFinished() const { return m_finished; }
+    bool IsActive() const { return m_active; }
+    bool& Active() { return m_active; }
+    float& Speed() { return m_speed; }
     void SetBlockChildrenUpdate(bool blocked) { m_blockChildrenUpdate = blocked; }
     void SetUpdateWhileParentBlocked(bool enabled) { m_updateWhileParentBlocked = enabled; }
 
