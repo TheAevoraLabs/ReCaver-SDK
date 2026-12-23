@@ -7,6 +7,7 @@
 #include <vector>
 #include "caver/core/Vector2.h"
 #include "caver/core/Vector3.h"
+#include "caver/mod/SceneObservation.h"
 
 namespace Caver {
 class Scene;
@@ -54,6 +55,9 @@ struct ContinuousStripSpec {
 
 class FlatTemplate;
 using TemplateRef = boost::shared_ptr<const FlatTemplate>;
+#if CAVER_MOD_ENABLED
+bool DescribeForObservation(const TemplateRef&,CaverObservedGroundV1*);
+#endif
 
 // World thread only. Returns empty for invalid dimensions or missing textures.
 // The normal engine texture library owns loading and backend selection.
@@ -84,6 +88,9 @@ boost::intrusive_ptr<SceneObject> Spawn(
 bool Retire(Scene& scene, SceneObject& object);
 
 } // namespace RuntimeGround
+#if CAVER_MOD_ENABLED
+namespace Mod { void IndexObservedGround(Scene*,SceneObject*,const RuntimeGround::TemplateRef&); }
+#endif
 #endif
 } // namespace Caver
 #endif
