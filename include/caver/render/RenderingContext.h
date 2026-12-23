@@ -89,6 +89,7 @@ public:
     void SetViewport(const Rectangle& viewport);
 
     void SetColor(const Color& color);
+    Color CurrentColor() const { return m_color; }
     void SetAlpha(float alpha);
     float Alpha() const { return m_alpha; }
     void SetMatrix(const Matrix4& matrix);

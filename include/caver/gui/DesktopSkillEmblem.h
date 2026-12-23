@@ -27,6 +27,7 @@ public:
     void TouchCancelled(const FWTouch& touch) override;
 
     void SetSkill(const boost::shared_ptr<Skill>& skill);
+    void SetTrinket(const std::string& itemName);
     void SetManaState(int currentMana, int manaCost);
     void TriggerSwapPop();
     void TriggerCastFlare();
