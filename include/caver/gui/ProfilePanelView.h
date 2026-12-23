@@ -131,6 +131,14 @@ public:
 
     // Non-virtual members.
     void InitWithProfile(const boost::shared_ptr<PlayerProfile>& profile);
+#ifndef CAVER_ORIGINAL
+    // Saved Games can construct its cards without loading every hero scene
+    // synchronously. Existing callers retain eager initialization.
+    void InitWithProfileDeferredPreview(const boost::shared_ptr<PlayerProfile>& profile);
+    void PreparePreview();
+    void InitWithProfileInternal(const boost::shared_ptr<PlayerProfile>& profile,
+                                 bool deferPreview);
+#endif
     void AnimateIn();
     void AnimateOut();
     void CreateProfile();

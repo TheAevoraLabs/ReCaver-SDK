@@ -52,6 +52,8 @@ REC_V2_API void recaver_session_remove(uint64_t token);
 REC_V2_API int recaver_request_headless_stop(uint64_t token);
 REC_V2_API int recaver_read_actor(RecHandle, RecMotion*);
 REC_V2_API int recaver_learn_skill(RecHandle, const char* skill);
+// Remaining native controller lock in seconds, negative for an unavailable actor.
+REC_V2_API float recaver_action_cooldown(RecHandle);
 REC_V2_API int recaver_cast_skill(RecHandle, const char* skill);
 REC_V2_API int recaver_equip(RecHandle, const char* item);
 REC_V2_API int recaver_spawn(uint64_t epoch, const char* library, const char* name,

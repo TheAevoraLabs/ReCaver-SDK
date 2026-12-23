@@ -1,6 +1,6 @@
 # ReCaver 1.3 SDK baseline
 
-This SDK snapshot follows CaverEngine `5940fa9f0fee3ac951f4855ae4665982a4138fdc`
+This SDK snapshot follows CaverEngine `3e61367ed553f72673b4303cafe87878ddb6c58e`
 (ReCaver 1.3, release build 35; Swordigo 1.4.13 remains the parity baseline).
 The binary package release notes establish the exact source revision, build
 identity, checksum and qualification for each distributed platform.
@@ -43,11 +43,25 @@ from equivalent names. Notable source/layout changes:
   The new GL3 VAO resolution helper is context-owned; renderer resources
   must not be retained or released in an unrelated native context.
   `RenderingContext` retains the 10-attribute bound.
+- `ExternalSessionV2` adds `recaver_action_cooldown(RecHandle)`, returning
+  the remaining native controller lock in seconds, or a negative value for
+  an unavailable actor. Existing V2 signatures and structures are unchanged.
+  The recovered native portal targeting, authoritative casting and immediate
+  authored-object removal fixes are V2-session-gated; this does not ship any
+  multiplayer consumer project. `SessionRuntime` exposes `SessionTapTarget`.
+- Non-Original Saved Games cards initialize metadata first and prepare native
+  previews at most one per subsequent update, visible cards in newest-first
+  order followed by adjacent lookahead. Existing `InitWithProfile` callers
+  retain eager behavior, as does Original. `ProfilePanelView` adds opt-in
+  deferred preparation methods without changing existing fields or virtual
+  methods. The paired 12-profile GL3 test measured first Start dispatch
+  510.853 to 0.486 ms and maximum paced opening frame interval 528.3 to
+  67.4 ms. First-time scrolling can still incur a preview load stall.
 - Project Purity i686 builds are qualification infrastructure, **not**
   a new consumer distribution target.
 
 Engine headers were synchronized from the named revision without
-deleting SDK-only headers. A single translation unit including all 25
+deleting SDK-only headers. A single translation unit including all 28
 updated/new engine headers passed syntax compilation on Linux x86-64
 (libc++), Android ARM64 API 24 and ARMv7 API 21 (NDK r27d, warnings as errors),
 and Windows x86-64 (clang-cl/libc++, existing Boost warnings). This is
