@@ -58,6 +58,7 @@ class RenderingProgram;
 class Texture;
 class VertexArrayObject;
 class GUIWindowFramebuffer;
+class GUIMaterialScope;
 #if defined(CAVER_EXPT)
 struct ProgramsMap;
 #endif
@@ -177,6 +178,9 @@ public:
 
 private:
     friend class VertexArrayObject;
+    friend class GUIMaterialScope;
+    void ApplyGUIOpacityFFP();
+    void ApplyGUIMaterialGL();
     void SetEnabledVertexAttribArraysImpl(unsigned int* arrays, int count);
     void FlushPendingDrawState();
     void FlushUIBatch();
