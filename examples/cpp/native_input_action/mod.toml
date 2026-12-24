@@ -1,0 +1,10 @@
+[mod]
+id = "com.aevora.example.native_input_action"
+name = "Native input action example"
+version = "1.0.0"
+author = "Aevora Labs"
+description = "Optional engine-owned Ctrl+F8 developer shortcut."
+
+[entry]
+native = "libnative_input_action.so"
+native_optional = true

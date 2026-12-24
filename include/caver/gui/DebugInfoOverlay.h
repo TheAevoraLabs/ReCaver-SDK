@@ -72,6 +72,10 @@ public:
     void SetTextureMemoryUsage(int bytes);
     void SetNumVertices(int staticVertices, int skinnedVertices);
     void SetNumTriangles(int triangles);
+#ifndef CAVER_ORIGINAL
+    // Present the completed scene sample before either overlay draws.
+    void RefreshDrawStatistics();
+#endif
     // NOTE: a non-static member in the golden (the int arrives in w1
     // and this in x0 is ignored by the body); it returns a std::string
     // by value and uses no member state.

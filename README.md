@@ -67,6 +67,8 @@ between engine builds.
    - On Android, ReCaver builds a forwarding `libGlossHook.so` over `ProHook*` so existing launcher `.so` mods can resolve `GlossInit`, `GlossHook`, `GlossHookByName`, and `GlossHookDelete`.
 4. **Cross-OS Platform Layer (`Caver::OS`)**: Write one mod without `#ifdef _WIN32` / `#ifdef __ANDROID__` boilerplate for `dlopen`/`LoadLibraryA`, `mprotect`/`VirtualProtect`, or instruction cache flushing.
 
+5. **Native Input Actions (1.4 development)**: [versioned C-compatible input action API](docs/INPUT_ACTIONS.md) with a [managed native example](examples/cpp/native_input_action/). Optional capability discovery, no NativeHook required; not available in older releases.
+
 ---
 
 ## SDK Directory Layout

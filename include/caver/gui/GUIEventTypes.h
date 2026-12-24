@@ -54,12 +54,12 @@ struct GUIMouseEvent {
 };
 
 #if !defined(__EMSCRIPTEN__) && !defined(CAVER_PORTABLE_ILP32) && !defined(_MSC_VER)
-// Event struct: only consumed by HandleKeyboardEvent handlers, which
-// read no field of it in the base implementations.
-// UNRECOVERED: full layout.
+// Modern callers construct the actual recovered 24-byte event (timestamp,
+// modifiers, type, keyCode, reserved); Original retains its opaque ABI stub
+// on historical LP64 builds. GUIWindow's legacy POD has the same fields.
 #endif // Caver browser port
 struct GUIKeyboardEvent {
-#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
+#if !defined(CAVER_ORIGINAL) || defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
     double timestamp;       // +0
     unsigned int modifiers; // +8
     unsigned int type;      // +12

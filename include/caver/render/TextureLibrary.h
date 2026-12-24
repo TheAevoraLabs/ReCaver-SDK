@@ -3,6 +3,7 @@
 
 #include "caver/core/NativeLayout.h"
 #include <string>
+#include <cstdint>
 #include <map>
 #include <vector>
 #include <boost/intrusive_ptr.hpp>
@@ -43,6 +44,11 @@ public:
     void GetAllTextures(std::vector<boost::intrusive_ptr<Texture>>* textures);
     std::vector<boost::intrusive_ptr<Texture>> GetAllTextures() const;
     int TotalByteSize();
+#if !defined(CAVER_ORIGINAL)
+    // Sum of tracked bytes for unique resident root textures reachable
+    // from the library; independent of its historical eviction estimate.
+    std::uint64_t ResidentTrackedByteSize() const;
+#endif
     void PrintMemoryUsageStats();
 
 private:

@@ -96,6 +96,7 @@ private:
         RegisterControl(ControlDescriptor{"interact",    "Interact",       "E",             ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"console",     "Console",        "/ / ~ / F2",    ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"f3_debug",    "Debug HUD",      "F3 / Shift+F3", ControlMode_Both, false, false, false});
+        RegisterControl(ControlDescriptor{"original_debug", "Original Debug HUD", "Ctrl+F3", ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"ui_up",       "Navigate Up",    "UP / W",        ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"ui_down",     "Navigate Down",  "DOWN / S",      ControlMode_Both, false, false, false});
         RegisterControl(ControlDescriptor{"ui_left",     "Navigate Left",  "LEFT / A",      ControlMode_Both, false, false, false});

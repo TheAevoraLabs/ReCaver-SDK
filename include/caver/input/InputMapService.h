@@ -62,6 +62,8 @@ struct ActionBinding {
     InputCode gamepad = InputCode::None;
 };
 
+struct NativeInputActions;
+
 class InputMapService {
 public:
     static InputMapService& Get();
@@ -113,6 +115,7 @@ public:
     void SyncControlRegistry() const;
 
 private:
+    friend struct NativeInputActions;
     InputMapService();
 
     bool LoadEmbeddedDefaultsLocked();
