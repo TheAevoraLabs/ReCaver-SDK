@@ -235,6 +235,11 @@ struct VulkanPipelines {
     // thumbnail scope builds the thumbnail pipeline sets.
     VkRenderPass thumbnailPass;
 
+    // PRISM opt-in blend pipelines. Fixed pass x blend x shader x
+    // topology bounds; created on first use, retained until pass lifetime ends.
+    VkPipeline guiMaterialPipelines[3][3][4][3] = {};
+    bool guiMaterialPipelineFailed[3][3][4][3] = {};
+    VkRenderPass guiMaterialDisplayPass = VK_NULL_HANDLE;
     VulkanPipelines();
 };
 
@@ -260,6 +265,15 @@ VkPipeline VulkanPipelinesAtmosphericSky(VulkanPipelines* pipelines,
 
 VkPipeline VulkanPipelinesGui(VulkanPipelines* pipelines, int variant,
                               int topology);
+
+// PRISM uses associated shader output for all explicit material modes.
+// Soft shares the standard source-over blend state; only the fragment output differs.
+enum class VulkanGuiPass : unsigned { Main, Display, Thumbnail };
+enum class VulkanGuiBlend : unsigned { Standard, Additive, Opaque };
+VkPipeline VulkanPipelinesGuiMaterial(VulkanPipelines* pipelines,
+                                      VulkanDevice* device,
+                                      VulkanGuiPass pass, VulkanGuiBlend blend,
+                                      int variant, int topology);
 
 // Phase 7: the display-pass twin of VulkanPipelinesGui (same variant
 // / topology, 1x samples, swapchain format). Null when post is off.

@@ -279,7 +279,15 @@ void VulkanSwapchainDestroy(VulkanSwapchain* swapchain,
 // disabled for the new chain if that fails. Swallows any pending
 // screenshot (its staging buffer belongs to the old extent). Frame
 // indices restart at 0. Safe to call between frames; false on failure,
-// in which case the swapchain is destroyed and must be rebuilt.
+// in which case the target generation must be rebuilt; passes remain owned.
+// Detach just the WSI generation; retain the compatible render passes and
+// device resources. Resume validates the original format and rebuilds targets.
+void VulkanSwapchainDetachSurface(VulkanSwapchain* swapchain,
+                                  const VulkanDevice* device);
+bool VulkanSwapchainAttachSurface(VulkanSwapchain* swapchain,
+                                  const VulkanDevice* device, VkSurfaceKHR surface,
+                                  unsigned int width, unsigned int height);
+
 bool VulkanSwapchainRecreate(VulkanSwapchain* swapchain,
                              const VulkanDevice* device,
                              unsigned int width, unsigned int height);

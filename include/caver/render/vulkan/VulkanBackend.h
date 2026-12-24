@@ -92,6 +92,8 @@ void VulkanBackendSuspendSurface(RenderingContext* context);
 
 // True while a backend exists for this context and finished init.
 bool VulkanBackendIsActive(RenderingContext* context);
+// Unlike IsActive, requires a complete usable surface generation.
+bool VulkanBackendHasSurface(RenderingContext* context);
 
 // Hands a native window to an already-initialized (device-only)
 // backend and builds its surface + swapchain. The probe and the

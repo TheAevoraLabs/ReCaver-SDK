@@ -16,6 +16,7 @@ public:
         MVPMATRIX,
         U_COLOR,
         U_ALPHA,
+        U_PRISM_MATERIAL,
     };
 
     enum ShaderVariant {
@@ -95,6 +96,7 @@ protected:
             "mvpMatrix",
             "u_color",
             "u_alpha",
+            "u_prism_material",
         };
         static const char* const _variant_defines[] = {
             "",
@@ -134,6 +136,10 @@ protected:
         static const char _fragment_code[] =
             "uniform vec4 u_color;\n"
             "uniform float u_alpha;\n"
+            "// 0: legacy. Explicit bits: 1 = material, 2 = straight input,\n"
+            "// 4 = soft response, 8 = opaque. Additive compositing uses the\n"
+            "// ordinary associated source and a different fixed blend state.\n"
+            "uniform int u_prism_material;\n"
             "uniform sampler2D u_texture; // texunit:0\n"
             "\n"
             "#ifdef USE_VARYING_COLOR\n"
@@ -155,13 +161,29 @@ protected:
             "#else\n"
             "    c *= u_color;\n"
             "#endif\n"
-            "    c.rgb *= u_alpha;\n"
-            "    c.a *= u_alpha;\n"
-            "    fragColor = c;\n"
+            "    if (u_prism_material == 0) {\n"
+            "        // Legacy GUI retains its established color/opacity convention.\n"
+            "        c.rgb *= u_alpha;\n"
+            "        c.a *= u_alpha;\n"
+            "        fragColor = c;\n"
+            "    } else if ((u_prism_material & 8) != 0) {\n"
+            "        // Opaque mode is reserved for opaque content, not a fade.\n"
+            "        fragColor = vec4(c.rgb, 1.0);\n"
+            "    } else {\n"
+            "        // Explicit draws output associated RGB exactly once. Soft\n"
+            "        // applies a second, deliberately artistic coverage response.\n"
+            "        float coverage = c.a * u_alpha;\n"
+            "        vec3 p = c.rgb * u_alpha;\n"
+            "        if ((u_prism_material & 2) != 0)\n"
+            "            p *= c.a;\n"
+            "        if ((u_prism_material & 4) != 0)\n"
+            "            p *= coverage;\n"
+            "        fragColor = vec4(p, coverage);\n"
+            "    }\n"
             "}\n";
 
         _setup(_vertex_code, _fragment_code, "GuiShaderGL3",
-               3, _uniform_strings,
+               4, _uniform_strings,
                0, nullptr,
                1, _texunit_pairs,
                2, _spec_pairs,
