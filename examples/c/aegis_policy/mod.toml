@@ -1,0 +1,11 @@
+[mod]
+id = "example.aegis-protected"
+name = "AEGIS Policy Example"
+version = "1.0"
+[entry]
+native = "module.so"
+[security]
+minimum_api = 1
+required_profile = "protected"
+deny_capabilities = ["Cheats.*", "Console.*", "Terminal.*"]
+on_mismatch = "refuse_load"

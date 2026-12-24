@@ -247,6 +247,7 @@ public:
     void SelectNode(const boost::shared_ptr<MapNode>& node);
     void SelectNodeAtIndex(unsigned long index);
     void ClearSelection();
+    bool RefreshCheatPolicy(); // native presentation invalidation, nonvirtual
     MapViewNode* NearestNodeInDirection(MapViewNode* node,
                                         const Vector2& direction);
 

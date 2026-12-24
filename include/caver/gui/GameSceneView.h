@@ -117,6 +117,7 @@ public:
     void SetCinematicModeEnabled(bool enabled, bool animated,
                                  bool field336Value);
     void ToggleDebugInfo();
+    void EnforceDiagnosticPolicy();
 #if !defined(CAVER_ORIGINAL)
     void ToggleConsole(bool startWithSlash = false);
     bool IsConsoleOpen() const;

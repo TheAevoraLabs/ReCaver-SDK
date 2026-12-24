@@ -19,17 +19,17 @@ class DevRuntimeState {
 public:
     static DevRuntimeState& Get();
 
-    GameMode GetGameMode() const { return m_gameMode; }
-    void SetGameMode(GameMode mode) { m_gameMode = mode; }
+    GameMode GetGameMode() const;
+    void SetGameMode(GameMode mode);
 
-    bool IsCreative() const { return m_gameMode == GameMode::Creative; }
-    bool IsSurvival() const { return m_gameMode == GameMode::Survival; }
-    bool IsSpectator() const { return m_gameMode == GameMode::Spectator; }
+    bool IsCreative() const { return GetGameMode() == GameMode::Creative; }
+    bool IsSurvival() const { return GetGameMode() == GameMode::Survival; }
+    bool IsSpectator() const { return GetGameMode() == GameMode::Spectator; }
 
-    bool IsPerfLogEnabled() const { return m_perfLogEnabled; }
-    void SetPerfLogEnabled(bool enabled) { m_perfLogEnabled = enabled; }
+    bool IsPerfLogEnabled() const;
+    void SetPerfLogEnabled(bool enabled);
 
-    float GetFlightSpeed() const { return m_flightSpeed; }
+    float GetFlightSpeed() const;
     void SetFlightSpeed(float speed);
 
     void Reset();

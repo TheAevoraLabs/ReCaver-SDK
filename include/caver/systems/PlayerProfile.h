@@ -127,6 +127,9 @@ public:
     bool LoadFromPath(const std::string& path, bool loadGameState);
     bool LoadGameState();
     bool SetCheatPassEnabled(bool enabled);
+    // Persisted bit is not authorization. No layout/vtable changes.
+    bool HasEffectiveCheatPass() const noexcept;
+    bool CanUsePortalToLevel(const std::string& levelName);
     void SaveToProtobufMessage(Proto::PlayerProfile* message);
     std::string Filename();
     void LoadFromProtobufMessage(const Proto::PlayerProfile& message, bool loadGameState);

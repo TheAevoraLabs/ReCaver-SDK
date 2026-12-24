@@ -13,6 +13,7 @@
 #include <mutex>
 #include <thread>
 #include <atomic>
+#include <cstdint>
 
 struct lua_State;
 
@@ -55,10 +56,18 @@ private:
     Caver::OS::SocketHandle m_activeClientFd;
     std::thread m_networkThread;
 
+    // Start/Stop serialize; recursive permits replacing a finished thread.
+    std::recursive_mutex m_lifecycleMutex;
     std::mutex m_fdMutex;
     std::mutex m_stateMutex;
     std::mutex m_queueMutex;
-    std::queue<std::string> m_commandQueue;
+    // Queue is bounded and tagged to the accepting session.
+    struct QueuedCommand { uint64_t session; std::string code; };
+    std::queue<QueuedCommand> m_commandQueue;
+    uint64_t m_session = 0; // protected by m_fdMutex
+    size_t m_expectedPayload = 0; // network thread only
+    void DisconnectClient();
+    bool Enqueue(Caver::OS::SocketHandle clientFd, const std::string& code);
     std::string m_inputAccumulator;
     std::string m_currentSceneName;
     float m_fps;

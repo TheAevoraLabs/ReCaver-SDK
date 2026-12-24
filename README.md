@@ -117,3 +117,7 @@ include/caver/
 
 - Licensed under **CESL-SDK (Community Grant)** — see [LICENSE](LICENSE).
 - Standard credit: **Quantum Creeper / Aevora Labs**.
+
+### AEGIS development security interface
+
+See [Security policy and native extension compatibility](docs/SECURITY_POLICY.md) for capability queries, restrictive mod requirements and controlled shutdown. This 1.4 development interface is not a client attestation mechanism. Use capability checks and preserve compatibility with older engines.
