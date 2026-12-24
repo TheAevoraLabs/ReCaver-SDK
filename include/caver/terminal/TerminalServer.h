@@ -14,6 +14,7 @@
 #include <thread>
 #include <atomic>
 #include <cstdint>
+#include <chrono>
 
 struct lua_State;
 
@@ -65,6 +66,14 @@ private:
     struct QueuedCommand { uint64_t session; std::string code; };
     std::queue<QueuedCommand> m_commandQueue;
     uint64_t m_session = 0; // protected by m_fdMutex
+    bool m_authenticated = false; // protected by m_fdMutex; only network thread writes
+    std::chrono::steady_clock::time_point m_authDeadline{}, m_nextAccept{};
+    std::string m_token, m_tokenPath;
+#ifndef _WIN32
+    int m_tokenDir = -1;
+#endif
+    bool CreateSessionToken();
+    void RemoveSessionToken();
     size_t m_expectedPayload = 0; // network thread only
     void DisconnectClient();
     bool Enqueue(Caver::OS::SocketHandle clientFd, const std::string& code);
