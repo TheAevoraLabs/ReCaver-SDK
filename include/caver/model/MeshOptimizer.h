@@ -68,6 +68,18 @@ public:
     void BuildVertexGroups();
     void GetVertexGroupIndicesForFace(int face, int* indices);
     void BuildEdgeAdjacencyInfo();
+#ifndef CAVER_ORIGINAL
+    // Lossless render-only output; no mutation or original object layout change.
+    // Production uses reorder=false. The reorder experiment is not activated.
+    struct RenderMesh {
+        std::vector<unsigned char> vertices;
+        std::vector<unsigned int> indices;
+        size_t stride = 0;
+        size_t scratchPeakBytes = 0; // measured vector capacity + remap hash allocation estimate
+    };
+    static bool OptimizeTerrain(const Mesh& mesh, bool reorder, RenderMesh& out);
+#endif
+
 
 private:
     struct Vertex {

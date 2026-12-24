@@ -47,6 +47,18 @@ public:
     static boost::shared_ptr<MeshInstance> InstanceWithMesh(
         const boost::shared_ptr<Mesh>& mesh, bool flag);
     void InitWithMesh(const boost::shared_ptr<Mesh>& mesh, bool flag);
+#if !defined(CAVER_ORIGINAL) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+private:
+    friend class GroundMeshComponent;
+    // Used only for immutable, scene-authored GroundMeshComponent geometry.
+    static boost::shared_ptr<MeshInstance> InstanceWithAuthoredTerrain(const boost::shared_ptr<Mesh>& mesh);
+    // Existing public callers are never handed a compacted layout.
+    boost::shared_ptr<MeshInstance> SourceTerrainInstance();
+private:
+    bool HasCompactTerrainLayout() const;
+    bool InitWithAuthoredTerrain(const boost::shared_ptr<Mesh>& mesh, size_t& scratch);
+public:
+#endif
 
     void Draw(RenderingContext* context);
 #ifndef CAVER_ORIGINAL
