@@ -1,0 +1,78 @@
+name: Refresh Nexus website
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  release:
+    types: [published, edited]
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - .github/workflows/nexus.yml
+      - docs/**
+      - examples/**
+      - include/**
+      - update/**
+      - README.md
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: nexus-site
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'TheAevoraLabs/ReCaver-SDK' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: gh-pages
+          path: distribution
+          persist-credentials: false
+      - name: Test and inspect
+        working-directory: website
+        run: |
+          python3 -m unittest -v
+          python3 -c 'from guard import *; print(len(baseline(Path("../distribution"))), "protected files")'
+      - name: Generate and validate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 website/build.py distribution staged
+          python3 website/guard.py distribution staged > protected.sha256
+          cat protected.sha256
+      - name: Update the existing branch publisher
+        working-directory: distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check ../protected.sha256
+          git add -A -- site/
+          git diff --cached --quiet -- . ':(exclude)site/**'
+          meta=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '[.build_type,.source.branch,.source.path]|join(" ")')
+          test "$meta" = 'legacy gh-pages /'
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Nexus website from public distribution data'
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:gh-pages
+          elif curl -fsSL --max-time 30 https://theaevoralabs.github.io/ReCaver-SDK/site/nexus.json | cmp - site/nexus.json; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in {1..20}; do
+            sleep 25
+            if curl -fsSL --max-time 15 https://theaevoralabs.github.io/ReCaver-SDK/site/nexus.json | cmp - site/nexus.json; then
+              python3 ../website/check_live.py .
+              exit 0
+            fi
+          done
+          exit 1
