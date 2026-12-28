@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /ReCaver-SDK/site/
+Sitemap: https://theaevoralabs.github.io/ReCaver-SDK/site/sitemap.xml

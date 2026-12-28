@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installation · Aevora Labs</title><meta name="description" content="Install ReCaver, import game resources and troubleshoot launch problems.">
+<meta property="og:title" content="Installation · Aevora Labs"><meta property="og:description" content="Install ReCaver, import game resources and troubleshoot launch problems."><meta property="og:image" content="https://theaevoralabs.github.io/ReCaver-SDK/site/dusk.webp"><meta property="og:type" content="website">
+<link rel="canonical" href="https://theaevoralabs.github.io/ReCaver-SDK/site/guide.html"><link rel="icon" href="crest.svg">
+<link rel="preload" href="BreeSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="theme.css"><script defer src="site.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="index.html"><img width="37" height="42" src="crest.svg" alt="">Aevora Labs</a>
+<button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+<nav id="nav"><a href="index.html">Home</a><a href="downloads.html">Downloads</a><a href="store.html">Aevora Store</a><a href="sdk.html">Modding</a><a href="releases.html">Releases</a><details id="more"><summary>Explore</summary><div><a href="engine.html">ReCaver engine</a><a href="ecosystem.html">Ecosystem</a><a href="guide.html" aria-current="page">Install guide</a><a href="about.html">About & community</a></div></details></nav>
+<a class="git" href="https://github.com/TheAevoraLabs/ReCaver-SDK"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 22v-3.5c-4 1-4-2-6-2.5m12 6v-4c0-1-.4-1.5-1-2 3-.4 6-1.6 6-6 0-1.3-.5-2.6-1.5-3.5.3-.9.3-2.3-.1-3.5-1.5 0-3 .8-4 1.5-1.6-.4-3.3-.4-4.9 0C8.5 3.8 7 3 5.6 3c-.5 1.2-.5 2.6-.2 3.5C4.5 7.4 4 8.7 4 10c0 4.4 3 5.6 6 6-.6.6-1 1.4-1 2.5"/></svg>GitHub ↗</a></div></header>
+<main id="main"><div class=wrap><div class="intro"><div class="label">Player guide</div><h1>Installation</h1><p>Use a legally obtained copy of Swordigo. Keep the original APK or extracted resources available and back up your saves before switching engines.</p></div>
+    <nav class="toc"><a href="#desktop">Waygate</a><a href="#standalone">Standalone</a><a href="#android">Android</a><a href="#mods">Mods</a><a href="#issues">Troubleshooting</a></nav>
+    <div class="copy"><h2 id="desktop">Waygate on desktop</h2><ol>
+    <li>Download the launcher for your system. Extract the entire ZIP into a writable folder. Keep the included runner and companion libraries together.</li>
+    <li>Start Waygate. In <strong>Settings → Engine &amp; display</strong> choose Nightly or Light. Use a managed install or register a trusted, extracted engine in external mode.</li>
+    <li>Select <strong>Import Swordigo APK</strong> for a supported app bundle or select the existing assets directory. The launcher shares these resources across profiles.</li>
+    <li>Choose your profile and press Play. The Linux Legacy option additionally requires the original ARM64 engine.</li></ol>
+    <h2 id="standalone">Standalone ReCaver</h2><p>Download an engine ZIP rather than a launcher. Extract all files, including adjacent libraries and identity metadata. Locate the resources directory from your own installation. Replace the example path below with that directory.</p>
+    <h3>Windows x86-64</h3><p>Open PowerShell in the extracted folder. Confirm the executable name before running the Nightly example.</p><pre><code>.\ReCaver-nightly.exe --assets &quot;C:\Games\Swordigo\resources&quot;</code></pre>
+    <h3>Linux x86-64</h3><p>Open a terminal in the extracted directory. If the execute bit was lost, restore it for your own user.</p><pre><code>chmod u+x ./ReCaver-nightly
+./ReCaver-nightly --assets &quot;$HOME/Games/Swordigo/resources&quot;</code></pre>
+    <p>For Light, substitute the executable from that archive. Check <code>--help</code> for the options your build supports.</p>
+    <h2 id="android">ReLaunch on Android</h2><p>Check the APK channel, minimum API and release notes. Download from the official release and open the APK with the system installer. If prompted, grant installation permission only to the trusted installer for this step. Follow the launcher’s asset import prompts. Preserve app data and check package identity before updating.</p>
+    <h2 id="mods">Installing mods</h2><p>In Waygate open Store, choose Details and Install ZIP. You can also import a trusted local mod ZIP into its own profile. In Mods choose Add to copy to test a combination separately. Confirm architecture, engine edition and required features. AEGIS cannot isolate arbitrary native code.</p>
+    <h2 id="issues">Troubleshooting</h2>
+    <details class="faq"><summary>Missing scenes, textures or music</summary>Check that you selected the extracted resources folder, not the engine folder. Import the complete, legally obtained game bundle again if resources are missing.</details>
+    <details class="faq"><summary>Black screen or Vulkan startup error</summary>Check the renderer supported by the GPU and driver. Try a supported OpenGL backend or the Light edition. Record the renderer and engine build in your report.</details>
+    <details class="faq"><summary>Native module fails to load</summary>Check CPU architecture, transitive libraries and exact symbol provider. Leave all companion files in place. Test a clean profile before enabling one mod at a time.</details>
+    <details class="faq"><summary>Expired feed or checksum mismatch</summary>Stop installation. Refresh the official feed and compare the downloaded file with the published SHA-256. Wait for a current catalog if the feed expired. Do not disable signature checks.</details>
+    <p><a class="" href="https://github.com/TheAevoraLabs/ReCaver-SDK/issues">Report a reproducible SDK issue ↗</a></p></div></div></main>
+<footer><div class="wrap"><div class="bar"><a class="brand" href="index.html"><img width="37" height="42" src="crest.svg" alt="">Aevora Labs</a><div><a href="engine.html">ReCaver engine</a><a href="ecosystem.html">Ecosystem</a><a href="guide.html" aria-current="page">Install guide</a><a href="about.html">About & community</a></div></div>
+<p>Independent community software for Swordigo. Swordigo belongs to Touch Foo. Game content is not included. · <a class="" href="credits.html">Credits & licenses</a> · <a class="" href="https://github.com/TheAevoraLabs/ReCaver-SDK">SDK source ↗</a></p></div></footer></body></html>
