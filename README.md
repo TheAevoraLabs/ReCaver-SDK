@@ -5,7 +5,7 @@
 ![Toolchain](https://img.shields.io/badge/toolchain-C11%20%7C%20C%2B%2B14%20%7C%20Rust-informational?style=flat-square)
 ![License](https://img.shields.io/badge/license-CESL--SDK%20(Community%20Grant)-purple?style=flat-square)
 ![Headers](https://img.shields.io/badge/headers-520%2B%20Engine%20Headers-orange?style=flat-square)
-
+![Game files](https://img.shields.io/badge/game%20files-NOT%20included-red)
 Official public modding SDK for **ReCaver / CaverEngine** and **Swordigo 1.4.13** (`com.touchfoo.swordigo`).
 Build native **C11**, **C++14**, **Rust**, and **LuaJIT / Lua 5.1** mods across **Android (`arm64-v8a` / `armeabi-v7a`)**, **Linux (`x86_64`)**, and **Windows (`x64`)** using strongly typed engine headers, a no-hook event bus, a cross-platform hooking ABI (`ProHook` / `NativeHook`), and declarative vector UI.
 
