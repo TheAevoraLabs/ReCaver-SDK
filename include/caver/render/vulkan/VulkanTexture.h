@@ -96,6 +96,9 @@ VkDescriptorSet VulkanTextureMaterialSet(VulkanTextureTable* table, Texture* con
 
 // Drops the entry for `texture` (image + view + descriptor set).
 // Safe on a texture with no entry.
+// Renderer-thread completion contract; recording frames count before submit.
+void VulkanTextureBeginRecording(VulkanTextureTable* table, unsigned slot);
+void VulkanTextureCompleteFrames(VulkanTextureTable* table, uint32_t slots);
 void VulkanTextureForget(VulkanTextureTable* table, Texture* texture);
 
 // Destroys every entry in the table.
