@@ -127,17 +127,17 @@ static_assert(offsetof(VulkanLightingUBO, environment) == 1440,
 static_assert(offsetof(VulkanLightingUBO, editorUnlit) == 1456,
               "editorUnlit offset");
 
-// LightingUBO ring: the UBO is updated once per world draw, but a
-// uniform buffer written by the CPU is read by the GPU only at
-// execution time (after submit), so a single per-frame buffer makes
-// EVERY draw in the frame see the LAST draw's material/lights — the
-// world rendered white (unlit) because the last draw was unlit.
-// The fix is a DYNAMIC uniform buffer: one slot per draw per frame,
-// each draw binds its own slot offset. 4096 slots/frame is far above
-// the menu's few hundred draws; wrapping logs a warning (the wrapped
-// draws would read a stale slot, i.e. the same hazard, for that
-// frame only).
+// LightingUBO storage: the GPU reads submitted uniform buffers later,
+// not at vkCmdBindDescriptorSets. Every recorded draw owns its slot until
+// that frame slot's fence completes. The historical 4096-slot allocation
+// is the first page; overflow uses bounded, immutable descriptor/buffer
+// pairs rather than overwriting recorded slots or changing their descriptor.
 const int kVulkanUboSlotsPerFrame = 4096;
+
+struct VulkanLightingBinding {
+    VkDescriptorSet set = VK_NULL_HANDLE;
+    uint32_t dynamicOffset = 0;
+};
 
 // World pipeline colour-attribute formats (vertex input location 1).
 enum VulkanWorldColorFormat {
@@ -203,12 +203,10 @@ struct VulkanPipelines {
     // (VulkanShadowAtlasInit allocates + updates it); the dummy set
     // above stays bound while the atlas is being rendered to.
     VkDescriptorSet atlasShadowSet;
-    // LightingUBO: one host-visible DYNAMIC uniform buffer +
-    // descriptor set per frame. Each buffer holds
-    // kVulkanUboSlotsPerFrame slots of uboSlotSize bytes; each world
-    // draw writes one slot and binds its offset (see the note above
-    // kVulkanUboSlotsPerFrame). uboSlotNext[frame] is the next slot
-    // to write, reset by VulkanPipelinesBeginFrame.
+    // Historical first page per frame (layout retained for the SDK).
+    // Overflow pages live in the private renderer side table. Slots and
+    // descriptors are never recycled until that frame's fence completes.
+    // The cursor is reset by VulkanPipelinesBeginFrame.
     VkBuffer uboBuffers[2];
     VmaAllocation uboAllocs[2];
     unsigned char* uboMapped[2];
@@ -327,16 +325,22 @@ VkPipeline VulkanPipelinesWorldThumbnail(VulkanPipelines* pipelines,
                                          bool blendEnabled, int topology,
                                          int blendMode, bool depthTestEnabled);
 
-// Resets the per-frame UBO slot cursor. Called once per frame
-// from VulkanBackendBeginFrame, before any world draw.
+// Reset this frame slot only after its previous fence has completed and
+// its command buffer has been reset (VulkanBackendBeginFrame).
 void VulkanPipelinesBeginFrame(VulkanPipelines* pipelines,
                                int frameIndex);
 
-// Copies `ubo` into the next slot of the per-frame LightingUBO ring
-// for `frameIndex` (host-coherent, no flush needed) and returns the
-// dynamic byte offset the caller must bind for this draw. Returns 0
-// on failure (the draw then reads slot 0 — wrong material, but the
-// frame still renders).
+// Copies one immutable draw value into host-coherent frame storage. The
+// returned descriptor and already-compensated dynamic offset must be
+// bound together. False means no slot was reserved: skip the draw.
+bool VulkanPipelinesAllocateLightingUBO(
+    VulkanPipelines* pipelines, VulkanDevice* device, int frameIndex,
+    const VulkanLightingUBO* ubo, VulkanLightingBinding* binding);
+
+// Historical base-page symbol retained for existing callers which bind
+// uboSets[frameIndex] themselves. Returns the original, unshifted base
+// offset; VK_WHOLE_SIZE means no capacity. Use the binding API above for
+// overflow pages. Never bind the failure sentinel.
 VkDeviceSize VulkanPipelinesUpdateLightingUBO(
     VulkanPipelines* pipelines, int frameIndex,
     const VulkanLightingUBO* ubo);
