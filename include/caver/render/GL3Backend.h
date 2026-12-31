@@ -247,6 +247,8 @@ void GL3BackendDrawTexturedRect(RenderingContext* context, const Rectangle& rect
 // Direct 3D preview mode (disables external scene shadow contamination & sets preview state)
 void GL3BackendSetPreviewMode(RenderingContext* context, bool active);
 bool GL3BackendPreviewMode(RenderingContext* context);
+// Returns previous native terrain draw scope; only Pro Vanilla consumes it.
+bool GL3BackendSetGroundSurfaceShading(RenderingContext* context, bool enabled);
 bool GL3BackendIsProVanilla(RenderingContext* context);
 
 Render::PostProcessPipeline* GL3GetPostProcess(RenderingContext* context = 0);

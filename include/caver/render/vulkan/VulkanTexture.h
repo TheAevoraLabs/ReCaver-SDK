@@ -78,6 +78,12 @@ bool VulkanTextureUpload(VulkanTextureTable* table, Texture* texture,
                          const BasisTexture::Blocks* blocks = nullptr);
 bool VulkanTextureUpdateRGBA8(VulkanTextureTable* table, Texture* texture,
                               const void* data, int width, int height);
+// Video-only path: own latest RGBA frame until the next graphics command
+// buffer. Existing synchronous UpdateRGBA8 stays available for cutscenes.
+bool VulkanTextureQueueRGBA8(VulkanTextureTable* table, Texture* texture,
+                             const void* data, int width, int height);
+void VulkanTextureRecordQueuedUpdates(VulkanTextureTable* table,
+                                       VkCommandBuffer cmd, unsigned slot);
 BasisTexture::BlockFormat VulkanTextureBlockFormat(VulkanTextureTable* table);
 
 // Descriptor set (set 0) for `texture`, or VK_NULL_HANDLE when the

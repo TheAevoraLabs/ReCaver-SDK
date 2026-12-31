@@ -139,6 +139,8 @@ struct VulkanTerrainBlend {
 };
 // Scoped native terrain draw state. nullptr resets it.
 void VulkanBackendSetTerrainBlend(RenderingContext*, const VulkanTerrainBlend*);
+// Returns previous native terrain draw scope; only Pro Vanilla consumes it.
+bool VulkanBackendSetGroundSurfaceShading(RenderingContext* context, bool enabled);
 void VulkanBackendSetGltfMaterial(RenderingContext* context, const GltfMaterial* material,
                                   const float* tint);
 bool VulkanBackendBeginFrame(RenderingContext* context);
@@ -231,6 +233,8 @@ bool VulkanBackendUploadTexture(RenderingContext* context, Texture* texture,
                                 int pixelFormat, const int* gltfSampler = nullptr);
 bool VulkanBackendUpdateRGBA8(RenderingContext* context, Texture* texture,
                               const void* data, int width, int height);
+bool VulkanBackendQueueRGBA8(RenderingContext* context, Texture* texture,
+                             const void* data, int width, int height);
 bool VulkanBackendHasTexture(RenderingContext* context, Texture* texture);
 void VulkanBackendForgetTexture(RenderingContext* context,
                                 Texture* texture);
