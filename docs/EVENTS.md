@@ -1,5 +1,9 @@
 # Engine Events & Runtime Support (`ModEvents` & `ModSupport`)
 
+When compiling a C++ event consumer, define `CAVER_MOD_SUPPORT=1` and leave
+`CAVER_ORIGINAL` undefined, or the header intentionally substitutes no-op
+event functions. Use the matching engine SDK/C++ runtime.
+
 When targeting **ReCaver Native**, prefer `Caver::Mod::Events` (`<caver/mod/ModEvents.h>`) over raw function detours whenever a high-level event exists.
 
 ---
@@ -34,7 +38,7 @@ When targeting **ReCaver Native**, prefer `Caver::Mod::Events` (`<caver/mod/ModE
 
 | Event | Signature | Notes |
 |---|---|---|
-| `OnResolveAsset` | `std::string(const std::string& virtualPath)` | Return non-empty path to redirect asset loading |
+| `OnResolveAsset` | `bool(const std::string& virtualPath, void** outBytes, size_t* outSize)` | Return true with the replacement byte buffer and size; follow the matching host allocation/ownership contract |
 | `OnResolveArmorModel` | `std::string(const std::string& armorItemName)` | Return model name override for equipped armor |
 | `OnLuaStateInit` | `void(lua_State* L)` | Register custom C/C++ Lua globals/modules |
 

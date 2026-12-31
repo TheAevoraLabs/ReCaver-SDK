@@ -63,7 +63,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(HookshotTrailComponent) == 0xC0, "sizeof HookshotTrailComponent must be 0xC0");
+static_assert(sizeof(HookshotTrailComponent) == CAVER_LAYOUT_VALUE(0xC0, 124), "sizeof HookshotTrailComponent must be 0xC0");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

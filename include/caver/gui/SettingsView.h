@@ -167,8 +167,12 @@ private:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if defined(__ANDROID__) && defined(__arm__)
+static_assert(sizeof(SettingsView) == 340, "Measured native Original ARMv7 SettingsView layout");
+#else
 static_assert(sizeof(SettingsView) == 512,
               "SettingsView layout: ctor/dtor store maps, golden");
+#endif
 #endif
 
 

@@ -16,6 +16,15 @@ Example layout:
     libraries/arm64-v8a/libexample.so
     libraries/armeabi-v7a/libexample.so
 
+The native Windows x64 directory is `windows-x64` (`win32-x86_64`
+is also accepted by the desktop loader). `windows-x86_64` is used for
+some platform/version metadata and update catalog paths, but is **not**
+the Windows native-mod directory recognized by this loader. The Android
+native directories are `arm64-v8a` and `armeabi-v7a` (the engine also
+recognizes `android-arm64` and `android-arm`); these are package layout
+identifiers, not Android NDK target triples. The same rules apply beneath
+`bin/`, `libraries/`, and `native/`. Prefer the canonical layout above.
+
 Example manifest:
 
     [mod]

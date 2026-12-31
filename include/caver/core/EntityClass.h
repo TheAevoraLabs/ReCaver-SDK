@@ -26,7 +26,8 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(EntityClass) == 0x40, "EntityClass sizeof must be 0x40");
+static_assert(sizeof(EntityClass) == CAVER_LAYOUT_VALUE(0x40, 40),
+              "EntityClass declaration size must match the target ABI");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

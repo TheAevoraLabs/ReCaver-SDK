@@ -77,7 +77,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(PropertiesComponent) == 192,
+static_assert(sizeof(PropertiesComponent) == CAVER_LAYOUT_VALUE(192, 104),
               "PropertiesComponent size must be 0xC0 as allocated in Create/Clone");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

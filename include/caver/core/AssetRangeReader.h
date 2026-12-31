@@ -27,6 +27,12 @@ public:
 
     size_t Size() const;
     const std::string& ResolvedPath() const;
+#if defined(__ANDROID__)
+    // Duplicate a seekable loose/uncompressed APK range. The caller owns the
+    // descriptor; the range begins at offset and is exactly Size() bytes.
+    // Returns -1 for compressed or in-memory assets.
+    int DuplicateAndroidDescriptor(int64_t* offset) const;
+#endif
 
     // Fingerprint the open file descriptor, not the pathname. Memory overrides
     // and packaged streams have no disk identity and return false.

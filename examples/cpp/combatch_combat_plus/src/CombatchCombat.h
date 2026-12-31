@@ -2,7 +2,7 @@
 // Credit: Quantum Creeper / Aevora Labs
 
 #ifndef RECAVER_EXAMPLE_COMBATCH_COMBAT_H
-#define RECAVER_EXAMPLE_COMBAT_COMBAT_H
+#define RECAVER_EXAMPLE_COMBATCH_COMBAT_H
 
 #include <caver/core/Color.h>
 #include <caver/core/Vector3.h>

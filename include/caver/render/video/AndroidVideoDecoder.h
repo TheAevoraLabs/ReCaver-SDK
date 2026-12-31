@@ -35,8 +35,16 @@ public:
     float GetFPS() const override { return m_fps; }
     unsigned int GetTextureId() const override { return m_textureId; }
 
+    // Additive native helpers; no object layout/vtable changes.
+    static void MarkTextureBound(Texture*);
+    static void Schedule(float dt);
+    static void SuspendAll();
+
 private:
     bool OpenDataSource();
+    bool StartSession();
+    void StopSession();
+    bool UploadFrame(bool initial);
     bool DecodeFrame();
     void ConvertYUVtoRGBA(const uint8_t* yuvData, size_t yuvSize);
 

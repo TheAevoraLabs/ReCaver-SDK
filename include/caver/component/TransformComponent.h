@@ -41,7 +41,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(TransformComponent) == 168, "TransformComponent size must be 168 bytes");
+static_assert(sizeof(TransformComponent) == CAVER_LAYOUT_VALUE(168, 120), "TransformComponent size must be 168 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

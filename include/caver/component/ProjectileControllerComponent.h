@@ -48,7 +48,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(ProjectileControllerComponent) == 0x78,
+static_assert(sizeof(ProjectileControllerComponent) == CAVER_LAYOUT_VALUE(0x78, 68),
               "ProjectileControllerComponent size must be 120 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

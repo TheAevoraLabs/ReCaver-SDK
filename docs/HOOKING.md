@@ -9,34 +9,35 @@ ReCaver provides a two-tier hooking stack powered internally by **Dobby** (with 
 
 ## 1. Pure-C / Rust API (`ProHook.h`)
 
+The [C11 example](../examples/c/prohook_c_mod) and [Rust example](../examples/rust/hello_recaver)
+discover the hook API and exact target at runtime. They passively decline when
+the hook API or target is unavailable, and explicitly release their hook
+during shutdown. They demonstrate a detour, not the preferred mechanism for
+ordinary frame updates (see [engine events](EVENTS.md)).
+
+A member-function detour must forward every actual argument, including
+the implicit object pointer. For example, the public declaration
+`ModLoader::Tick(float, GameViewController*)` requires the following
+native call shape:
+
 ```c
-#include <caver/mod/ProHook.h>
+typedef void (*TickFn)(void* self, float dt, void* view_controller);
+static TickFn original_tick;
 
-static PHHook g_hook = NULL;
-static void (*g_orig)(void*, float) = NULL;
-
-static void MyDetour(void* self, float dt) {
-    if (g_orig) g_orig(self, dt);
-}
-
-PROHOOK_API void recaver_mod_init(void) {
-    ProHookInit(false);
-    g_hook = ProHookByName(
-        NULL,
-        "_ZN5Caver3Mod9ModLoader4TickEfPNS_18GameViewControllerE",
-        (void*)&MyDetour,
-        (void**)&g_orig,
-        NULL
-    );
-}
-
-PROHOOK_API void recaver_mod_shutdown(void) {
-    if (g_hook) {
-        ProHookDelete(g_hook);
-        g_hook = NULL;
-    }
+static void DetourTick(void* self, float dt, void* view_controller) {
+    original_tick(self, dt, view_controller);
 }
 ```
+
+The third parameter is essential. Dropping it from the trampoline call
+can corrupt the host even if symbol lookup and hook installation succeed.
+The example binds the ELF identity directly via the loaded engine's
+symbol table. On Windows it uses the exact RCS resolver (code kind) and
+the MSVC linker identity, never the legacy substring fallback. If the
+exact resolver is absent, the Windows example stays passive. Ordinary
+stock Swordigo does not expose the ReCaver-only ModLoader tick; these demos
+are not stock Caver hooks. Resolve and qualify every prototype for the host
+you support.
 
 ### Core `ProHook` Functions
 - `ProHookInit(bool is_init_linker)` / `ProHookEnableLog(bool enable)` / `ProHookGetInfo()`

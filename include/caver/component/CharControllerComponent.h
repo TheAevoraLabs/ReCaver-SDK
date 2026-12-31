@@ -232,7 +232,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(CharControllerComponent) == 0x300, "CharControllerComponent sizeof must be 0x300");
+static_assert(sizeof(CharControllerComponent) == CAVER_LAYOUT_VALUE(0x300, 492), "CharControllerComponent sizeof must be 0x300");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

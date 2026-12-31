@@ -238,7 +238,7 @@ private:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MonsterDeathControllerComponent) == 0xC0,
+static_assert(sizeof(MonsterDeathControllerComponent) == CAVER_LAYOUT_VALUE(0xC0, 128),
               "MonsterDeathControllerComponent sizeof must be 192 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

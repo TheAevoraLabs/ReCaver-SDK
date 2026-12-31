@@ -19,12 +19,13 @@ public:
     ~OverlayButton() override;
 
     void FlashOnce();
+    void SetFlashing(bool flashing);
     void Update(float deltaTime) override;
     void DrawRect(RenderingContext* context, const Rectangle& rect,
                   const Matrix4& transform) override;
 
-    void* m_field472;                      // +472
-    bool m_field480;                       // +480
+    void* m_field472;                      // historical SDK slot; no longer written as float/pointer bits
+    bool m_field480;                       // persistent flashing flag (legacy SDK field)
     boost::shared_ptr<ManaBar> m_manaBar;  // +488
 };
 
@@ -59,7 +60,7 @@ private:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(OverlayMenuButton) == 568, "OverlayMenuButton size mismatch");
+static_assert(sizeof(OverlayMenuButton) == CAVER_LAYOUT_I386(568, 440, 432), "OverlayMenuButton size mismatch");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

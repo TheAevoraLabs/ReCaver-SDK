@@ -76,7 +76,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(ShadowComponent) == 216, "ShadowComponent size must be 216 bytes");
+static_assert(sizeof(ShadowComponent) == CAVER_LAYOUT_VALUE(216, 160), "ShadowComponent size must be 216 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

@@ -99,7 +99,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MonsterEntityComponent) == 0x1B8,
+static_assert(sizeof(MonsterEntityComponent) == CAVER_LAYOUT_VALUE(0x1B8, 312),
               "MonsterEntityComponent sizeof must be 440 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

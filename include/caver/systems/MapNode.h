@@ -118,8 +118,8 @@ typedef MapNode::Portal MapPathElement;
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MapNode::Portal) == 40, "MapNode::Portal sizeof must be 40 bytes");
-static_assert(sizeof(MapNode) == 0xA8, "MapNode sizeof must be 168 bytes");
+static_assert(sizeof(MapNode::Portal) == CAVER_LAYOUT_VALUE(40, 28), "MapNode::Portal sizeof must be 40 bytes");
+static_assert(sizeof(MapNode) == CAVER_LAYOUT_I386(0xA8, 120, 112), "MapNode sizeof must be 168 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

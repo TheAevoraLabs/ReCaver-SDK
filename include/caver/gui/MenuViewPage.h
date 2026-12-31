@@ -104,7 +104,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MenuViewPage) == 280,
+static_assert(sizeof(MenuViewPage) == CAVER_LAYOUT_VALUE(280, 224),
               "MenuViewPage layout: GUIView (256) + page title string");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

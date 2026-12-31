@@ -24,6 +24,7 @@
 
 #include <boost/shared_ptr.hpp>
 
+#include "StockAndroidLayout.h"
 #include "Vector2.h"
 #include "Rectangle.h"
 
@@ -88,7 +89,10 @@ public:
     std::string ConvertToString() const;            // @0x5133BC — only tags 1..6 convert; 0 and 7..10 yield an empty string
 
     BindingValueType m_type;                        // +0 — evidence: tag store in every factory above
-    char _pad4[4];                                  // +4 — never written or read in any factory/accessor/dtor body
+    // Original ARMv7 stores the first shared_ptr immediately after the tag.
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_CORE_LAYOUT)
+    char _pad4[4];                                  // +4 — native declaration and original ARM64
+#endif
     boost::shared_ptr<void> m_value;                // +8 (px +8, pn +16) — evidence: factories @0x326608..@0x513274 store px/pn here; ~BindingValue @0x326790 releases pn at +16 last. Declared element type is the type-erasure reading of the per-T control blocks; the exact original declared type is UNRECOVERED: it may have been shared_ptr<void> exactly as written here.
     boost::shared_ptr<std::string> m_stringValue;   // +24 (px +24, pn +32) — evidence: null in every factory; Component::ValueForBindedOutlet @0x349710 and Texture::ValueForBindedProperty @0x54EA64 lazily create it via boost::shared_ptr<std::string>::reset<std::string> at this+24 and assign it a string (the source component's label, resp. the enum string for an Int value, e.g. imageTypeStrings[] / pixelFormatStrings[]). Original member NAME is UNRECOVERED: m_stringValue is descriptive only.
 };

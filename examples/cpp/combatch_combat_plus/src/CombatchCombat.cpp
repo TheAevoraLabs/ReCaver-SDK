@@ -9,6 +9,10 @@
 #include <caver/mod/ModEvents.h>
 #include <caver/mod/ModLoader.h>
 #include <caver/mod/ModSupport.h>
+
+#if !CAVER_MOD_ENABLED
+#error "Build this native example with CAVER_MOD_SUPPORT=1, never CAVER_ORIGINAL"
+#endif
 #include <caver/mod/NativeHook.h>
 #include <caver/render/RenderingContext.h>
 #include <caver/scene/Scene.h>

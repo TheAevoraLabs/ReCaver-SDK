@@ -2,6 +2,7 @@
 #define CAVER_OBJECTTEMPLATE_H
 
 #include "SceneObject.h"
+#include "caver/core/NativeLayout.h"
 
 namespace Caver {
 
@@ -45,7 +46,7 @@ public:
 };
 
 #if defined(CAVER_EXPT) || defined(CAVER_ORIGINAL)
-static_assert(sizeof(ObjectTemplate) == 328, "sizeof(ObjectTemplate) must be 328");
+static_assert(sizeof(ObjectTemplate) == CAVER_LAYOUT_VALUE(328, 244), "sizeof(ObjectTemplate) must be 328");
 #endif
 
 // boost::intrusive_ptr support (ADL, exact match for ObjectTemplate).

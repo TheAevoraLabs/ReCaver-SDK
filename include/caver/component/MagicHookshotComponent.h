@@ -78,7 +78,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MagicHookshotComponent) == 0x178,
+static_assert(sizeof(MagicHookshotComponent) == CAVER_LAYOUT_VALUE(0x178, 236),
               "MagicHookshotComponent sizeof must be 376 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

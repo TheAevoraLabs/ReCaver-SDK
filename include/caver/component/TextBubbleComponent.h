@@ -61,7 +61,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(TextBubbleComponent) == 128, "TextBubbleComponent size must be 128 bytes");
+static_assert(sizeof(TextBubbleComponent) == CAVER_LAYOUT_VALUE(128, 72), "TextBubbleComponent size must be 128 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)

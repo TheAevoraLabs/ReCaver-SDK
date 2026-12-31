@@ -12,6 +12,8 @@ Build native **C11**, **C++14**, **Rust**, and **LuaJIT / Lua 5.1** mods across 
 See the [ReCaver 1.4 SDK candidate baseline](docs/RELEASE-1.4.md) and [published 1.3 SDK baseline](docs/RELEASE-1.3.md),
 [Windows ABI and RCS](docs/WINDOWS-ABI.md), and the [shipping Lua surface](docs/LUA.md).
 Historical [ReCaver 1.1 / Waygate 0.2 downloads and qualification](docs/RELEASE-1.1.md) remain documented.
+For 1.5 candidate builds, see the [native Lua module reference](docs/LUA_NATIVE_MODULES.md).
+See the [stock ARMv7 ABI audit](docs/STOCK-ARMV7-ABI.md) before sharing C++ layouts between native ReCaver and stock Swordigo.
 A matching header is not a cross-version ABI guarantee. ExternalSessionV2 is an
 opt-in, evolving integration surface, not a promise of binary compatibility
 between engine builds.
@@ -49,7 +51,7 @@ between engine builds.
 |   Target A: ReCaver Native      |               |  Target B: TouchFoo 1.4.13      |
 |   (Android / Linux / Windows)   |               |  (Vanilla libswordigo.so)       |
 +---------------------------------+               +---------------------------------+
-| - Direct symbol exports         |               | - 1:1 struct & vtable layout    |
+| - Direct symbol exports         |               | - Audited target-specific ABI   |
 | - ModEvents (zero-patch hooks)  |               | - ProHook / GlossCompat detours |
 | - ProHook + NativeHook (Dobby)  |               | - Zero raw hex offset hacks     |
 | - LuaJIT + mangled Lua 5.1 ABI  |               | - Shared C/C++ mod codebase     |
