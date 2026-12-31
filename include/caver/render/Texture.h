@@ -2,7 +2,7 @@
 // A texture resource: either a root texture owning a GL texture, or a
 // subtexture referencing a region of a parent (atlas) texture.
 //
-// Layout (byte offsets verified against the golden ARM64 binary):
+// Layout (byte offsets verified against the golden binary):
 //   +0   primary vtable (refcounted primary base, name unconfirmed)
 //   +8   int refcount (intrusive_ptr)
 //   +16  secondary vtable (shared component binding interface, name
@@ -26,16 +26,6 @@
 //   +192 byte field
 #ifndef CAVER_TEXTURE_H
 #define CAVER_TEXTURE_H
-
-// SDK-only, stock Swordigo 1.4.13 armeabi-v7a layout opt-in. The modern
-// engine has a real padding/member word at this location on ARMv7 too.
-// Never enable this while compiling ReCaver, or mix the two definitions
-// of Texture in one native library. See docs/STOCK-ARMV7-ABI.md.
-#if defined(CAVER_SDK_STOCK_1413_ARMV7_TEXTURE_LAYOUT)
-#if !defined(__ANDROID__) || !defined(__arm__) || !defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || defined(CAVER_MOD_SUPPORT)
-#error "Stock ARMv7 Texture layout requires an independent Android ARMv7 CAVER_ORIGINAL build"
-#endif
-#endif
 
 #include "../core/Rectangle.h"
 #include "../core/Vector2.h"
@@ -215,10 +205,7 @@ private:
     std::string m_resourcePath;                             // +32
 #endif
     int m_state;                                            // +56
-    // Stock 1.4.13 ARMv7 omits this word; ReCaver 1.4 ARMv7 retains it.
-#if !defined(CAVER_SDK_STOCK_1413_ARMV7_TEXTURE_LAYOUT)
     int m_field60;                                          // +60
-#endif
 #if defined(CAVER_EXPT)
     std::string* m_string64Ptr;                             // +64
     char _pad_str[16];                                      // +72

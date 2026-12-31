@@ -55,6 +55,7 @@ inline bool DispatchEntityTakeDamageWithSource(SceneObject*, SceneObject*, float
 inline void DispatchHeroSwing(SceneObject*, int, int) {}
 inline void DispatchHeroCastSkill(SceneObject*, const std::string&, int) {}
 inline bool DispatchResolveAsset(const std::string&, void**, size_t*) { return false; }
+inline bool HasResolveAssetListeners() { return false; }
 inline std::string DispatchResolveArmorModel(const std::string&) { return ""; }
 inline void DispatchLuaStateInit(lua_State*) {}
 inline void DispatchWorld3DModeChanged(Scene*, bool) {}
@@ -101,6 +102,8 @@ bool DispatchEntityTakeDamageWithSource(SceneObject* attacker, SceneObject* targ
 void DispatchHeroSwing(SceneObject* hero, int comboIndex, int facing);
 void DispatchHeroCastSkill(SceneObject* hero, const std::string& spellName, int facing);
 bool DispatchResolveAsset(const std::string& path, void** outBytes, size_t* outSize);
+// Internal prefetch eligibility query; does not invoke any callbacks.
+bool HasResolveAssetListeners();
 std::string DispatchResolveArmorModel(const std::string& armorItemName);
 void DispatchLuaStateInit(lua_State* L);
 void DispatchWorld3DModeChanged(Scene* scene, bool enabled);

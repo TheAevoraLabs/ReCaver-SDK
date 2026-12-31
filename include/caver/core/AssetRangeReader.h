@@ -28,6 +28,14 @@ public:
     size_t Size() const;
     const std::string& ResolvedPath() const;
 #if defined(__ANDROID__)
+#if !defined(CAVER_ORIGINAL)
+    // Same source precedence as the Android PVR loader, with no additional
+    // loose-file fallback. Used only on the resource owner thread.
+    static std::shared_ptr<AssetRangeReader> OpenForAndroidTexture(
+        const std::string& path, size_t maxBytes);
+    bool IsPackageAsset() const;
+#endif
+
     // Duplicate a seekable loose/uncompressed APK range. The caller owns the
     // descriptor; the range begins at offset and is exactly Size() bytes.
     // Returns -1 for compressed or in-memory assets.
