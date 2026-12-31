@@ -131,7 +131,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(AchievementsManager) == 0x128,
+static_assert(sizeof(AchievementsManager) == CAVER_LAYOUT_I386(0x128, 160, 152),
               "AchievementsManager size must be 0x128");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

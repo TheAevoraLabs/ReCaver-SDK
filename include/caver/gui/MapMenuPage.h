@@ -128,7 +128,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(MapMenuPage) == 544,
+static_assert(sizeof(MapMenuPage) == CAVER_LAYOUT_VALUE(544, 416),
               "MapMenuPage layout: MenuViewPage (280) + delegate (8) + "
               "members to +537, padded to 544");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)

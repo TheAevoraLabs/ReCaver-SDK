@@ -65,7 +65,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(SimpleGlowComponent) == 0xD8,
+static_assert(sizeof(SimpleGlowComponent) == CAVER_LAYOUT_VALUE(0xD8, 156),
               "SimpleGlowComponent size must be 216 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

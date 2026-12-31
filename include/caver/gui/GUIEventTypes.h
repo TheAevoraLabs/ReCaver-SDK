@@ -7,10 +7,8 @@
 // binary are laid out; the rest is marked UNRECOVERED.
 #ifndef CAVER_GUIEVENTTYPES_H
 #define CAVER_GUIEVENTTYPES_H
-#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
-
 #include "../core/Vector2.h"
-#endif // Caver browser port
+#include <cstddef>
 
 namespace Caver {
 
@@ -34,41 +32,38 @@ enum GUIButtonType {
     GUIButtonTypeMax = 4
 };
 
-// Event struct: GUIResponder::HandleMouseEvent (0x523650) reads a dword
-// at +12 and treats values 2 and 3 specially ((v & ~1) == 2 suppresses
-// forwarding to the next responder).
-// UNRECOVERED: the fields at +0..+11 and any fields past +16.
+// The full event payloads are proven by GUIWindow producer stack images on
+// both ARM ABIs: KeyDown ARM64 0x52C7FC / ARMv7 0x3916A8, MouseMoved
+// 0x52C590 / 0x391548, MouseWheelRotated 0x52C6CC / 0x3915F4.
+// Old headers exposed incomplete padding-only mirrors on some targets;
+// actual runtime events already use these field offsets.
 struct GUIMouseEvent {
-#if defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
-    double buttonsAsDouble;  // +0
-    unsigned int timestamp; // +8
-    union { unsigned int type; int field12; }; // +12
-    Vector2 position; // +16
-    Vector2 delta;    // +24
-    float wheelDelta; // +32
-#else // Caver browser port
-    char _pad0[12];  // +0  UNRECOVERED contents
-    int field12;     // +12 (values 2/3 proven)
-    char _pad1[4];   // +16
-#endif // Caver browser port
+    double buttonsAsDouble;  // +0 (producer converts unsigned buttons)
+    unsigned int timestamp; // +8 (producer converts double to uint)
+    union { unsigned int type; int field12; }; // +12, preserve historical SDK spelling
+    Vector2 position;       // +16
+    Vector2 delta;          // +24
+    float wheelDelta;       // +32
 };
 
-#if !defined(__EMSCRIPTEN__) && !defined(CAVER_PORTABLE_ILP32) && !defined(_MSC_VER)
-// Modern callers construct the actual recovered 24-byte event (timestamp,
-// modifiers, type, keyCode, reserved); Original retains its opaque ABI stub
-// on historical LP64 builds. GUIWindow's legacy POD has the same fields.
-#endif // Caver browser port
 struct GUIKeyboardEvent {
-#if !defined(CAVER_ORIGINAL) || defined(__EMSCRIPTEN__) || defined(CAVER_PORTABLE_ILP32) || defined(_MSC_VER)
     double timestamp;       // +0
     unsigned int modifiers; // +8
-    unsigned int type;      // +12
+    unsigned int type;      // +12: down=1, up=2, char=3
     unsigned int keyCode;   // +16
-    unsigned int _pad;      // +20
-#else // Caver browser port
-    char _pad0[16];  // UNRECOVERED contents
-#endif // Caver browser port
+    unsigned int _pad;      // +20, reserved
 };
+static_assert(offsetof(GUIKeyboardEvent, modifiers) == 8 &&
+              offsetof(GUIKeyboardEvent, type) == 12 &&
+              offsetof(GUIKeyboardEvent, keyCode) == 16 &&
+              sizeof(GUIKeyboardEvent) == 24, "Keyboard event wire layout");
+static_assert(offsetof(GUIMouseEvent, timestamp) == 8 &&
+              offsetof(GUIMouseEvent, type) == 12 &&
+              offsetof(GUIMouseEvent, position) == 16 &&
+              offsetof(GUIMouseEvent, delta) == 24 &&
+              offsetof(GUIMouseEvent, wheelDelta) == 32 &&
+              sizeof(GUIMouseEvent) == (alignof(double) == 8 ? 40 : 36),
+              "Mouse event wire layout");
 
 } // namespace Caver
 

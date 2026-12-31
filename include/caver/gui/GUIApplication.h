@@ -58,14 +58,13 @@ public:
     void DispatchEvents();
 };
 
-// Load-bearing: GUIWindow::StoreTouchTimestamp writes the touch
-// timestamp at hardcoded +48 into the shared application, so this
-// offset must hold for the NDK r27 libc++ deque layout.
+// Verify native timestamp layout; GUIWindow now writes the typed member
+// instead of assuming the recovered ARM64 byte offset.
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(offsetof(GUIApplication, m_lastTouchTimestamp) == 48,
+static_assert(offsetof(GUIApplication, m_lastTouchTimestamp) == CAVER_LAYOUT_VALUE(48, 24),
               "GUIApplication timestamp must sit at +48");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

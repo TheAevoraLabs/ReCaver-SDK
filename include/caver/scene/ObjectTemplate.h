@@ -45,7 +45,10 @@ public:
     bool m_staticModelCollision = false; // +324, former tail padding
 };
 
-#if defined(CAVER_EXPT) || defined(CAVER_ORIGINAL)
+// Measured with clang 19, Microsoft STL 143, x64 release iterator ABI.
+#if defined(_MSC_VER) && defined(_WIN64) && defined(_MSVC_STL_VERSION) && _MSVC_STL_VERSION == 143 && _ITERATOR_DEBUG_LEVEL == 0
+static_assert(sizeof(ObjectTemplate) == 336, "Microsoft STL x64 release ObjectTemplate layout");
+#elif defined(CAVER_EXPT) || defined(CAVER_ORIGINAL)
 static_assert(sizeof(ObjectTemplate) == CAVER_LAYOUT_VALUE(328, 244), "sizeof(ObjectTemplate) must be 328");
 #endif
 
