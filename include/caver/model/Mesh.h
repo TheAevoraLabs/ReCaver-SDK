@@ -228,7 +228,7 @@ private:
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
     static void _AssertLayout() {
 #ifdef CAVER_ORIGINAL
-        static_assert(sizeof(Mesh) == 368, "sizeof(Mesh) must be 368");
+        static_assert(sizeof(Mesh) == CAVER_LAYOUT_VALUE(368, 276), "Original Mesh layout");
 #else
         static_assert(offsetof(Mesh, m_gltfMaterial) == CAVER_LAYOUT_VALUE(368, 276), "glTF metadata must follow the legacy layout");
         static_assert(sizeof(Mesh) == CAVER_LAYOUT_VALUE(384, 284), "sizeof(Mesh) must be 384");
