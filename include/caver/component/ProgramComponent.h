@@ -106,14 +106,11 @@ public:
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
-#if defined(CAVER_ORIGINAL)
-static_assert(sizeof(ProgramComponent) == 200,
-              "ProgramComponent size must be 0xC8 as allocated in Create/Clone");
-#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
-// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
-#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if defined(CAVER_ORIGINAL) || \
+    (!defined(CAVER_EXPT) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && \
+     !(defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI))
 static_assert(sizeof(ProgramComponent) == CAVER_LAYOUT_VALUE(200, 116),
-              "ProgramComponent size must be 0xC8 as allocated in Create/Clone");
+              "Unexpected ProgramComponent layout for this target");
 #endif
 
 // The trigger names the editor bindings show (golden

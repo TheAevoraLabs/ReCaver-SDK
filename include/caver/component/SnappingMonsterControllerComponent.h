@@ -69,12 +69,11 @@ public:
     float m_attackTimer;                                                  // +324 — Cooldown / detection timer (FLT_MAX init)
 };
 
-#if defined(CAVER_ORIGINAL)
-static_assert(sizeof(SnappingMonsterControllerComponent) == 0x148, "SnappingMonsterControllerComponent must be exactly 328 bytes");
-#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
-// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
-#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(SnappingMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x148, 184), "SnappingMonsterControllerComponent must be exactly 328 bytes");
+#if defined(CAVER_ORIGINAL) || \
+    (!defined(CAVER_EXPT) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && \
+     !(defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI))
+static_assert(sizeof(SnappingMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x148, 184),
+              "Unexpected SnappingMonsterControllerComponent layout for this target");
 #endif
 
 } // namespace Caver
