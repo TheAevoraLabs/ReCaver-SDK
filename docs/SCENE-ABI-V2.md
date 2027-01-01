@@ -60,3 +60,9 @@ CollisionShapeComponent derives from ShapeComponent. Use gridEntry() for
 the embedded grid entry. Its borrowed owner is opaque because a grid can
 index scene objects or collision shapes. The contact highlight and active
 collision set flags are independent. Keep the engine and headers paired.
+
+The ARMv7 MonsterDeathControllerComponent now occupies 124 bytes
+(previously 128). ARM64 remains 192. Rebuild subclasses and allocators.
+Before using the ARMv7 type resolve `recaver_armv7_monster_death_size`
+and require its unsigned result to equal sizeof(MonsterDeathControllerComponent).
+KillMonster and SliceMonster take the victim. The controller retains it.

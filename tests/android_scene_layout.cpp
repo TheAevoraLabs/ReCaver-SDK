@@ -30,3 +30,6 @@ static_assert(sizeof(BoneControlledCollisionShapeComponent) == (wide ? 568 : 356
 #if defined(__arm__)
 static_assert(kCollisionLayoutV2 == 0x01440038u, "collision contract");
 #endif
+
+#include <caver/component/MonsterDeathControllerComponent.h>
+static_assert(sizeof(MonsterDeathControllerComponent) == (wide ? 192 : 124), "death controller");
