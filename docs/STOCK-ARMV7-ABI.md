@@ -174,3 +174,5 @@ legacy armor count slots as float values. The legacy field names remain
 available for existing source. The new OverlayButton::SetFlashing method
 requires an engine exporting that method; the existing FlashOnce symbol
 continues to work.
+
+For development after Dev7 see [Android ARMv7 scene layout revision 2](SCENE-ABI-V2.md).

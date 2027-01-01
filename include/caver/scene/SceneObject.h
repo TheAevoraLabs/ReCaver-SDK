@@ -199,7 +199,11 @@ public:
 
     bool m_flag24;                                      // +24 — true in ctor (the ctor's word store at +24 sets +24=1, +25=0; semantics UNRECOVERED)
     bool m_field25;                                     // +25 — "in scene" flag: false in ctor, SetScene sets it on attach and clears it on detach (name UNRECOVERED)
-    char _pad26[6];                                     // +26
+#if !defined(__ANDROID__) && (defined(CAVER_ARMHF_NATIVE) || defined(CAVER_I386_NATIVE))
+    // Existing desktop ILP32 contract includes an extra word here.
+    char _pad26[6];
+#endif
+    // Natural alignment puts the scene at +16 on ARMv7 and +32 on ARM64.
     Scene* m_scene;                                     // +32
     boost::scoped_ptr<FastVector<SceneObjectGroup*>> m_groups; // +40 — lazily allocated group list; scoped: ~SceneObject's teardown ends with the pointee's delete[] + delete (member-teardown position, after m_childGroup)
     SceneObject* m_parent;                              // +48
@@ -240,12 +244,26 @@ public:
     char _pad258 = 0;                                   // +258 — set by PhysicsObjectComponent/EntityComponent, cleared by Scene
     bool m_flag259;                                     // +259 — true in ctor (semantics UNRECOVERED)
     bool m_hidden;                                      // +260
-    char _pad261[3];                                    // +261
+#if defined(__ANDROID__) && defined(__arm__)
+protected:
+    // ReCaver extension for ObjectTemplate. ARMv7 has no derived tail
+    // padding, so use one of the spare bytes before the aligned grid.
+    bool m_staticModelCollision = false;
+public:
+#endif
     SceneGridEntry m_gridEntry;                         // +264 (48 bytes) — the embedded grid entry; its ctor stores the owner pointer at +272
 
     SceneGridEntry* gridEntry() { return &m_gridEntry; }
     const SceneGridEntry* gridEntry() const { return &m_gridEntry; }
 };
+
+#if defined(__ANDROID__) && defined(__arm__)
+// Require this host symbol before using typed ARMv7 scene objects.
+// The value encodes the object size and the component vector offset.
+constexpr unsigned kSceneObjectLayoutV2 = (sizeof(SceneObject) << 16) | 152u;
+extern "C" __attribute__((visibility("default"))) unsigned recaver_armv7_scene_layout_v2();
+static_assert(sizeof(SceneObject) == 228, "Android ARMv7 SceneObject layout");
+#endif
 
 #if defined(CAVER_EXPT)
 static_assert(sizeof(SceneObject) == 312, "sizeof(SceneObject) must be 312");
