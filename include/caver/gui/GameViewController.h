@@ -106,6 +106,7 @@
 #define CAVER_GAMEVIEWCONTROLLER_H
 
 #include "caver/core/NativeLayout.h"
+#include "../core/GameEventManager.h"
 #include <string>
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
@@ -133,15 +134,6 @@ class StoreViewController;
 enum GameControlButton : int;
 
 // Delegate interfaces (bare vptrs, no destructor — see header note).
-class IGameEventResponder {
-public:
-    // Return type corrected to bool from the golden bodies
-    // (GameViewController::HandleGameEvent @0x431F08 returns 1 on
-    // handled paths and tail-returns GameSceneController's result;
-    // the mangled name does not encode it).
-    virtual bool HandleGameEvent(const GameEvent& event) = 0;
-};
-
 class IGameControlDelegate {
 public:
     virtual void GameControlButtonDown(GameControlButton button) = 0;
