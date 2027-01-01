@@ -52,7 +52,7 @@ public:
     // Allows native mods to hook any C++ virtual function without external assembly libraries.
     static bool HookVTable(void* instance, size_t slotIndex, void* hookFunc, void** outOrigFunc);
 
-    // Dobby-backed Native Function Hooking & Code Patching
+    // Platform-selected Native Function Hooking & Code Patching
     typedef void* HookHandle;
     static HookHandle HookFunction(void* target, void* detour, void** original);
     static HookHandle HookSymbol(const char* imageName, const char* symbolName, void* detour, void** original);
