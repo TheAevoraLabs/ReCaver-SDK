@@ -242,6 +242,8 @@ void GL3BackendBeginThumbnail(RenderingContext* context, int width = 256, int he
 void GL3BackendEndThumbnail(RenderingContext* context);
 bool GL3BackendThumbnailActive(RenderingContext* context);
 unsigned int GL3BackendGetThumbnailTexture(RenderingContext* context);
+bool GL3BackendBeginPortrait(RenderingContext* context);
+unsigned GL3BackendGetPortraitTexture(RenderingContext* context);
 void GL3BackendDrawTexturedRect(RenderingContext* context, const Rectangle& rect, unsigned int textureId);
 
 // Direct 3D preview mode (disables external scene shadow contamination & sets preview state)

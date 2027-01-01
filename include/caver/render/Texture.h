@@ -163,6 +163,10 @@ public:
 
     unsigned int GLTexture() const { return m_glTexture; }
     bool HasGpuImage() const;
+#ifndef CAVER_ORIGINAL
+    // For standalone render targets only, after their GL context is lost.
+    void AbandonStandaloneGLImage() { if(!m_parent && m_subtextures.empty()) m_glTexture=0; }
+#endif
 #if defined(CAVER_EXPT)
     const std::string& Name() const { return *m_string64Ptr; }
     std::string& ResourcePath() { return *m_resourcePathPtr; }

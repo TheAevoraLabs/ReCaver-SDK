@@ -45,6 +45,8 @@ struct GltfMaterial;
 
 
 class RenderingContext;
+class Camera;
+struct Matrix4;
 class Texture;
 class VertexArrayObject;
 
@@ -400,6 +402,24 @@ void VulkanBackendBeginScene(RenderingContext* context, int width = 0,
                              int height = 0);
 void VulkanBackendEndScene(RenderingContext* context);
 bool VulkanBackendSceneActive(RenderingContext* context);
+// Optional render-thread-only paired view group, with at most two synchronous
+// Scene::Draw calls into separate, non-overlapping viewports. This is an
+// additive native C ABI; the engine owns the Vulkan render passes. Begin
+// may decline if a GUI/post/thumbnail pass already owns the frame. End
+// composites both worlds once, then replays each pane's native overlays
+// at display resolution. No engine class layout is changed.
+#if defined(_WIN32)
+#define CAVER_MULTIVIEW_API __declspec(dllexport)
+#else
+#define CAVER_MULTIVIEW_API __attribute__((visibility("default")))
+#endif
+extern "C" CAVER_MULTIVIEW_API int recaver_vulkan_begin_multiview_v1(void* context);
+extern "C" CAVER_MULTIVIEW_API void recaver_vulkan_end_multiview_v1(void* context);
+#undef CAVER_MULTIVIEW_API
+using VulkanDeferredSceneOverlay = void(*)(void*,RenderingContext*,const Matrix4&,Camera*,bool);
+bool VulkanBackendDeferSceneOverlay(RenderingContext*,void* owner,const Matrix4&,const Camera&,
+                                    bool worldBlackout,VulkanDeferredSceneOverlay);
+
 void VulkanBackendBeginShadowPass(RenderingContext* context, float dirX,
                                   float dirY, float dirZ, float minX,
                                   float minY, float maxX, float maxY);
@@ -435,6 +455,9 @@ void VulkanBackendBeginThumbnail(RenderingContext* context, int width = 256,
                                  int height = 256);
 void VulkanBackendEndThumbnail(RenderingContext* context);
 bool VulkanBackendThumbnailActive(RenderingContext* context);
+bool VulkanBackendBeginPortrait(RenderingContext* context);
+bool VulkanBackendPortraitReady(RenderingContext* context);
+bool VulkanBackendBindPortraitTexture(RenderingContext* context,float* u,float* v);
 void VulkanBackendSetEditorLighting(RenderingContext* context, int mode, float focusDistance);
 int VulkanBackendEditorLighting(RenderingContext* context);
 void VulkanBackendSetPreviewMode(RenderingContext* context, bool enabled);
