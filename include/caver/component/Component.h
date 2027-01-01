@@ -4,8 +4,8 @@
 // (address point 0x61BFD8, secondary address points 0x61C0F0 for
 // IBindable and 0x61C130 for IUpdateable), _ZTI is a __vmi_class_type_info
 // naming ReferenceCountedObject (offset 0), IBindable (offset 16) and
-// IUpdateable (offset 24) as bases. Object size is 112 bytes (the first
-// derived member in HealthComponent sits at +112).
+// IUpdateable (offset 24) as bases. The libc++ base occupies 104 bytes
+// on ARM64 and 56 on ARMv7.
 // There is NO out-of-line Component constructor anywhere in the binary:
 // it was inlined at every construction site (derived ctors show the
 // field initialisation sequence verbatim).
@@ -52,13 +52,13 @@ public:
     // Inline: the golden binary has no out-of-line Component ctor —
     // derived ctors (e.g. HealthComponent's, 120 bytes) show the base
     // initialisation sequence inlined verbatim: vptrs, refcount 0,
-    // identifier 0, object 0, flag48 0, empty label, empty outlets map
+    // identifier 0, object 0, fromTemplate false, empty label, empty outlets map
     // (begin = &sentinel, root 0, size 0), field104 0.
     Component()
         : m_identifier(0),
-          m_field36(0),
+          m_parentComponentIdentifier(0),
           m_object(0),
-          m_flag48(false)
+          m_fromTemplate(false)
     {
 #if defined(CAVER_EXPT)
         m_outletsPtr = new std::map<int, ComponentOutletBinding>();
@@ -114,9 +114,9 @@ public:
     boost::shared_ptr<ProgramState> NewProgramStateForProgram(const Program& program); // return type UNRECOVERED (16-byte sret)
 
     int m_identifier;                                   // +32
-    int m_field36;                                      // +36 — proto field 2 (Load copies it, Save writes it when != 0); name UNRECOVERED
+    int m_parentComponentIdentifier;                    // +36 / +20, proto field 2, zero for a root
     SceneObject* m_object;                              // +40
-    bool m_flag48;                                      // +48 — name UNRECOVERED
+    bool m_fromTemplate;                                // +48 / +28, excluded from instance saves
 #if defined(CAVER_EXPT)
     SizedString m_label;                                // +56 (24 bytes in libc++)
     std::map<int, ComponentOutletBinding>* m_outletsPtr;// +80 (8 bytes)

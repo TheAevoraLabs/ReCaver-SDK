@@ -16,9 +16,9 @@
 //   +16   vptr (IBindable secondary) — *((_QWORD*)this+2) = &off_622F68
 //   +24   vptr (IUpdateable secondary) — *((_QWORD*)this+3) = &off_622FA8
 //   +32   int m_identifier (Component)
-//   +36   int m_field36   (Component)
+//   +36   int m_parentComponentIdentifier   (Component)
 //   +40   SceneObject* m_object (Component)
-//   +48   bool m_flag48   (Component)
+//   +48   bool m_fromTemplate   (Component)
 //   +56   std::string m_label (Component)
 //   +80   std::map m_outlets (Component)
 //

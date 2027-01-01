@@ -15,9 +15,9 @@
 //   +16   vptr (IBindable secondary) — *((_QWORD*)this+2) = &off_6218A8
 //   +24   vptr (IUpdateable secondary) — *((_QWORD*)this+3) = &off_6218E8
 //   +32   int m_identifier (Component)
-//   +36   int m_field36   (Component)
+//   +36   int m_parentComponentIdentifier   (Component)
 //   +40   SceneObject* m_object (Component)
-//   +48   bool m_flag48   (Component)
+//   +48   bool m_fromTemplate   (Component)
 //   +56   std::string m_label (Component)   — ctor reads *((_BYTE*)this+56)
 //   +80   std::map m_outlets (Component)    — confirmed by ComponentOutletBinding sentinel at +88
 //   +104  ComponentOutlet<ParticleEmitterComponent> m_particleEmitter
@@ -58,7 +58,7 @@
 //
 // Struct layout summary (192 bytes total):
 //   0x00  Component base (104 bytes: vptr + RCO + IBindable vptr + IUpdateable vptr +
-//         m_identifier + m_field36 + m_object + m_flag48 + m_label + m_outlets)
+//         m_identifier + m_parentComponentIdentifier + m_object + m_fromTemplate + m_label + m_outlets)
 //   0x68  ComponentOutlet<ParticleEmitterComponent> m_particleEmitter  (24 bytes)
 //   0x80  ParticleEmitterComponent* m_resolvedEmitter                  ( 8 bytes)
 //   0x80  float m_localOriginX                                         ( 4 bytes, offset 128)
@@ -75,7 +75,7 @@
 //   *((_QWORD*)this+11) = 0   => offset 88 = map root
 //   *((_QWORD*)this+4)  = 0   => offset 32 = m_identifier
 //   *((_QWORD*)this+5)  = 0   => offset 40 = m_object
-//   *((_BYTE*)this+48)  = 0   => m_flag48
+//   *((_BYTE*)this+48)  = 0   => m_fromTemplate
 //   *((_QWORD*)this+9)  = 0   => offset 72 = map size
 //   *((_QWORD*)this+10) = (char*)this+88 => sentinel self-pointer in map
 //   *((_DWORD*)this+28) = 0   => offset 112 = m_particleEmitter.m_identifier
