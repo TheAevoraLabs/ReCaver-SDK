@@ -39,14 +39,11 @@ public:
     virtual std::string className() const;
 };
 
-#if defined(CAVER_ORIGINAL)
-static_assert(sizeof(DimensionObjectComponent) == 0x68,
-              "DimensionObjectComponent sizeof must be 104 bytes");
-#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
-// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
-#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if defined(CAVER_ORIGINAL) || \
+    (!defined(CAVER_EXPT) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && \
+     !(defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI))
 static_assert(sizeof(DimensionObjectComponent) == CAVER_LAYOUT_VALUE(0x68, 56),
-              "DimensionObjectComponent sizeof must be 104 bytes");
+              "Unexpected DimensionObjectComponent layout for this target");
 #endif
 
 } // namespace Caver

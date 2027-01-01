@@ -99,12 +99,11 @@ public:
     int m_lightIndex;                  // +164 (0xA4) GL_LIGHT0 + index, -1 while disabled
 };
 
-#if defined(CAVER_ORIGINAL)
-static_assert(sizeof(LightComponent) == 168, "LightComponent size must be 168 bytes");
-#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
-// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
-#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(LightComponent) == CAVER_LAYOUT_VALUE(168, 120), "LightComponent size must be 168 bytes");
+#if defined(CAVER_ORIGINAL) || \
+    (!defined(CAVER_EXPT) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && \
+     !(defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI))
+static_assert(sizeof(LightComponent) == CAVER_LAYOUT_VALUE(168, 120),
+              "Unexpected LightComponent layout for this target");
 #endif
 
 } // namespace Caver

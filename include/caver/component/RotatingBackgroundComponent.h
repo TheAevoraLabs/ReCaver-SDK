@@ -45,14 +45,11 @@ public:
     float m_rotation; // +136, radians
 };
 
-#if defined(CAVER_ORIGINAL)
-static_assert(sizeof(RotatingBackgroundComponent) == 0x90,
-              "RotatingBackgroundComponent size must be 144 bytes");
-#elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
-// GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
-#elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
+#if defined(CAVER_ORIGINAL) || \
+    (!defined(CAVER_EXPT) && !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER) && \
+     !(defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI))
 static_assert(sizeof(RotatingBackgroundComponent) == CAVER_LAYOUT_VALUE(0x90, 84),
-              "RotatingBackgroundComponent size must be 144 bytes");
+              "Unexpected RotatingBackgroundComponent layout for this target");
 #endif
 
 } // namespace Caver
