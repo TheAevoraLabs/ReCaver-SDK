@@ -77,7 +77,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(BushControllerComponent) == 0xB8,
+static_assert(sizeof(BushControllerComponent) == CAVER_LAYOUT_VALUE(0xB8, 100),
               "BushControllerComponent sizeof must be 184 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

@@ -27,6 +27,7 @@ namespace Caver {
 
 class SoundEffectComponent;
 class SceneObject;
+class CollisionShapeComponent;
 
 class CharControllerComponent : public Component {
 public:
@@ -199,7 +200,7 @@ public:
     float m_maxJumpTime;                                                    // +628 — ctor 0.23f; proto normal_max_jump_time; binding 19
     float m_fastRunSpeed;                                                   // +632 — ctor 320.0f; proto fast_run_speed; binding 20
     float m_fastMaxJumpTime;                                                // +636 — ctor 0.11f; proto fast_max_jump_time; binding 21
-    ReferenceCountedObject* m_field640;                                     // +640 — RAW intrusive (dtor releases it; pointee UNRECOVERED)
+    boost::intrusive_ptr<CollisionShapeComponent> m_lastContactShape;        // +640
     int m_field648;                                                         // +648
     int m_field652;                                                         // +652
     ReferenceCountedObject* m_field656;                                     // +656 — RAW intrusive (dtor releases it)

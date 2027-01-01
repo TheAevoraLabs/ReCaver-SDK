@@ -70,7 +70,7 @@ public:
 };
 
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(ShootingMonsterControllerComponent) == 0x120,
+static_assert(sizeof(ShootingMonsterControllerComponent) == CAVER_LAYOUT_VALUE(0x120, 172),
               "ShootingMonsterControllerComponent sizeof must be exactly 288 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout

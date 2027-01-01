@@ -28,3 +28,15 @@ and Component::m_flag48 with m_fromTemplate. These member renames preserve
 binary layout. Use ObjectTemplate::m_staticModelCollision only on ReCaver.
 Android ARM64, desktop layouts and opaque handle APIs retain their contracts.
 No global stock compatibility is implied.
+
+## Contact callbacks
+
+Include `caver/scene/CollisionMessage.h`. For messages 7 and 9 read
+`CollisionMessageData::first`, `second` and `info`. The old flattened
+velocity members are now `info.m_velocity` and `info.m_otherVelocity`.
+For message 21 read `GroundContact::source` and `info.m_normal`.
+A 3D body can supply a wall contact without a second shape. All payload
+pointers are borrowed for the callback. Copy report values before returning.
+Rebuild typed clients for the source changes, including the character's
+retained `m_lastContactShape` in place of `m_field640`. Payload sizes
+and pointer widths are unchanged.
