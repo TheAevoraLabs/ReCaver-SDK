@@ -40,3 +40,23 @@ pointers are borrowed for the callback. Copy report values before returning.
 Rebuild typed clients for the source changes, including the character's
 retained `m_lastContactShape` in place of `m_field640`. Payload sizes
 and pointer widths are unchanged.
+
+## Collision layout revision 2
+
+Clean-rebuild native code that uses shapes, shape components or their
+subclasses. On Android ARMv7 check the separate exported zero-argument
+function `recaver_armv7_collision_layout_v2` before typed access. It must
+return the unsigned value `kCollisionLayoutV2` (0x01440038). A missing
+symbol or different value means this layout cannot be used. Scene and
+collision layout checks cover different types.
+
+| Type | ARMv7 previous | ARMv7 now | ARM64 |
+|---|---:|---:|---:|
+| CollisionShape | 60 | 56 | 72 |
+| CollisionShapeComponent | 348 | 324 | 504 |
+| BoneControlledCollisionShapeComponent | 384 | 356 | 568 |
+
+CollisionShapeComponent derives from ShapeComponent. Use gridEntry() for
+the embedded grid entry. Its borrowed owner is opaque because a grid can
+index scene objects or collision shapes. The contact highlight and active
+collision set flags are independent. Keep the engine and headers paired.

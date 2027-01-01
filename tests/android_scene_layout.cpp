@@ -20,3 +20,13 @@ static_assert(std::is_convertible<GameViewController*, IGameEventResponder*>::va
 static_assert(kSceneObjectLayoutV2 == ((sizeof(SceneObject) << 16) | offsetof(SceneObject, m_components)),
               "layout revision must match the actual scene declaration");
 #endif
+
+#include <caver/component/BoneControlledCollisionShapeComponent.h>
+static_assert(std::is_base_of<ShapeComponent, CollisionShapeComponent>::value, "shape interface");
+static_assert(offsetof(CollisionShapeComponent, m_shape) == (wide ? 104 : 56), "base shape");
+static_assert(offsetof(CollisionShapeComponent, m_gridEntry) == (wide ? 440 : 272), "grid entry");
+static_assert(offsetof(BoneControlledCollisionShapeComponent, m_modelOutlet) == (wide ? 504 : 324), "model outlet");
+static_assert(sizeof(BoneControlledCollisionShapeComponent) == (wide ? 568 : 356), "bone shape");
+#if defined(__arm__)
+static_assert(kCollisionLayoutV2 == 0x01440038u, "collision contract");
+#endif

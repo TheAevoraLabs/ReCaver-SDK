@@ -1,20 +1,7 @@
-// Recovered from libswordigo.so (1.4.13) evidence — march 2 (world-
-// components lane). Supersedes the core slice's stub header.
-//
-// Caver::CollisionShapeComponent : Caver::ShapeComponent :
-// Caver::Component. The ShapeComponent base is not yet in the tree;
-// this header derives from Component directly and declares the
-// ShapeComponent-added virtuals in their golden vtable order, so the
-// primary vtable matches the golden _ZTV at 0x619028 (416 bytes):
-// slots 0..32 = Component's, 33 EditColor, 34 Draw, 35 SetShape,
-// 36 SetDefaultShapeOfType, 37 UpdateCollisionShape (new here).
-// Golden slot 3 (InitWithComponent) holds the BASE Component function:
-// this class's InitWithComponent(const CollisionShapeComponent*) is a
-// non-virtual overload, exactly as with HealthComponent. Golden slot
-// 18 (PerformBindedAction) and slot 19 (componentCategories, returns
-// 4) hold ShapeComponent functions — they land here only when the
-// real ShapeComponent header does (hand-off, see results file).
-//
+// ShapeComponent provides the editor actions, shape storage and category.
+// CollisionShapeComponent adds UpdateCollisionShape at primary slot 37.
+// InitWithComponent is a nonvirtual overload.
+
 // Layout (sizeof 504 = 0x1F8, proven by Create()/Clone()'s
 // operator new(0x1F8) and the ctor/dtor store maps):
 //   +104  Shape m_shape            (the ShapeComponent member)
@@ -37,8 +24,7 @@
 //   +428  float m_friction (1.0 in ctor; proto friction, field 13)
 //   +432  bool m_unsafeGround (proto unsafe_ground, field 14)
 //   +440  SceneGridEntry storage (48 bytes; owner pointer at +448)
-//   +488  bool m_field488 (UNRECOVERED; zeroed by the ctor, no other
-//         in-class reader found)
+//   +488  bool m_inCollisionSet
 //   +492  Vector2 m_field492 (UNRECOVERED semantics; copied into
 //         CollisionShape +60/+64 by UpdateCollisionShape)
 //   +500  bool m_field500 (UNRECOVERED name; Prepare sets it to
@@ -47,7 +33,8 @@
 #define CAVER_COLLISIONSHAPECOMPONENT_H
 
 #include "caver/core/NativeLayout.h"
-#include "Component.h"
+#include "ShapeComponent.h"
+#include "../scene/SceneObject.h"
 #include "../core/Color.h"
 #include "../core/Vector2.h"
 #include "../physics/CollisionShape.h"
@@ -57,9 +44,9 @@ namespace Caver {
 
 class RenderingContext;
 struct Matrix4;
-struct SceneGridEntry;
 
-class CollisionShapeComponent : public Component {
+
+class CollisionShapeComponent : public ShapeComponent {
 public:
     static std::string ClassName();
     CollisionShapeComponent();
@@ -110,8 +97,7 @@ public:
     float WorldMaxDepth() const;
     Matrix4 WorldMatrix(float depth) const;
 
-    Shape m_shape;                  // +104
-    char _shapeComponentTail[8];     // +128 — trailing ShapeComponent storage
+    bool m_highlightContact;        // +128, consumed by the collision debug pass
     Program m_onCollide;            // +136
     Program m_onCollisionEnd;       // +192
     Program m_onReceiveDamage;      // +248
@@ -130,11 +116,10 @@ public:
     int m_specialType;              // +424
     float m_friction;               // +428
     bool m_unsafeGround;            // +432
-    char _pad433[7];                // +433
-    char m_gridEntry[48];           // +440 — SceneGridEntry storage (see top note)
-    SceneGridEntry* gridEntry() { return reinterpret_cast<SceneGridEntry*>(m_gridEntry); }
-    const SceneGridEntry* gridEntry() const { return reinterpret_cast<const SceneGridEntry*>(m_gridEntry); }
-    bool m_field488;                // +488
+    SceneGridEntry m_gridEntry;     // +440
+    SceneGridEntry* gridEntry() { return &m_gridEntry; }
+    const SceneGridEntry* gridEntry() const { return &m_gridEntry; }
+    bool m_inCollisionSet;                // +488
     char _pad489[3];                // +489
     Vector2 m_field492;             // +492
     bool m_field500;                // +500
@@ -145,16 +130,26 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL) || defined(CAVER_EXPT) || !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(CollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x1F8, 348),
+static_assert(sizeof(CollisionShape) == CAVER_LAYOUT_VALUE(72, 56), "embedded shape size");
+static_assert(offsetof(CollisionShapeComponent, m_highlightContact) == CAVER_LAYOUT_VALUE(128, 68), "highlight");
+static_assert(offsetof(CollisionShapeComponent, m_minDepth) == CAVER_LAYOUT_VALUE(376, 212), "depth");
+static_assert(offsetof(CollisionShapeComponent, m_specialType) == CAVER_LAYOUT_VALUE(424, 260), "special type");
+static_assert(offsetof(CollisionShapeComponent, m_field492) == CAVER_LAYOUT_VALUE(492, 312), "shape vector");
+static_assert(sizeof(CollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x1F8, 324),
               "CollisionShapeComponent size must be 504 bytes");
-static_assert(offsetof(CollisionShapeComponent, m_onCollide) == CAVER_LAYOUT_VALUE(136, 76), "m_onCollide offset must be 136");
-static_assert(offsetof(CollisionShapeComponent, m_collisionShape) == CAVER_LAYOUT_VALUE(304, 160), "m_collisionShape offset must be 304");
-static_assert(offsetof(CollisionShapeComponent, m_worldAABB) == CAVER_LAYOUT_VALUE(400, 244), "m_worldAABB offset must be 400");
-static_assert(offsetof(CollisionShapeComponent, m_enabled) == CAVER_LAYOUT_VALUE(416, 260), "m_enabled offset must be 416");
-static_assert(offsetof(CollisionShapeComponent, m_isGround) == CAVER_LAYOUT_VALUE(418, 262), "m_isGround offset must be 418");
-static_assert(offsetof(CollisionShapeComponent, m_collides) == CAVER_LAYOUT_VALUE(419, 263), "m_collides offset must be 419");
-static_assert(offsetof(CollisionShapeComponent, m_gridEntry) == CAVER_LAYOUT_VALUE(440, 284), "m_gridEntry offset must be 440");
-static_assert(offsetof(CollisionShapeComponent, m_field488) == CAVER_LAYOUT_VALUE(488, 332), "m_field488 offset must be 488");
+static_assert(offsetof(CollisionShapeComponent, m_onCollide) == CAVER_LAYOUT_VALUE(136, 72), "m_onCollide offset must be 136");
+static_assert(offsetof(CollisionShapeComponent, m_collisionShape) == CAVER_LAYOUT_VALUE(304, 156), "m_collisionShape offset must be 304");
+static_assert(offsetof(CollisionShapeComponent, m_worldAABB) == CAVER_LAYOUT_VALUE(400, 236), "m_worldAABB offset must be 400");
+static_assert(offsetof(CollisionShapeComponent, m_enabled) == CAVER_LAYOUT_VALUE(416, 252), "m_enabled offset must be 416");
+static_assert(offsetof(CollisionShapeComponent, m_isGround) == CAVER_LAYOUT_VALUE(418, 254), "m_isGround offset must be 418");
+static_assert(offsetof(CollisionShapeComponent, m_collides) == CAVER_LAYOUT_VALUE(419, 255), "m_collides offset must be 419");
+static_assert(offsetof(CollisionShapeComponent, m_gridEntry) == CAVER_LAYOUT_VALUE(440, 272), "m_gridEntry offset must be 440");
+static_assert(offsetof(CollisionShapeComponent, m_inCollisionSet) == CAVER_LAYOUT_VALUE(488, 308), "m_inCollisionSet offset must be 488");
+#endif
+
+#if defined(__ANDROID__) && defined(__arm__)
+constexpr unsigned kCollisionLayoutV2 = (sizeof(CollisionShapeComponent) << 16) | sizeof(CollisionShape);
+extern "C" __attribute__((visibility("default"))) unsigned recaver_armv7_collision_layout_v2();
 #endif
 
 } // namespace Caver

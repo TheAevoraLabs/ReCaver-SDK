@@ -44,19 +44,18 @@ public:
     std::string m_boneName;                        // +528
     BoneInstanceData* m_bone;                      // +552
     float m_boneDepth;                             // +560
-    char _pad564[4];
 };
 
 // Golden aarch64 NDK-libc++ layout anchor; MSVC STL member sizes differ,
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(BoneControlledCollisionShapeComponent) == 0x238,
+static_assert(sizeof(BoneControlledCollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x238, 356),
               "BoneControlledCollisionShapeComponent size must be 568 bytes");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
 // GNU libstdc++ C++11 ABI: size/layout differs from libc++ due to std::string/STL layout
 #elif !defined(_MSC_VER) && !(defined(RUBY_CAVER) && RUBY_CAVER)
-static_assert(sizeof(BoneControlledCollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x238, 384),
+static_assert(sizeof(BoneControlledCollisionShapeComponent) == CAVER_LAYOUT_VALUE(0x238, 356),
               "BoneControlledCollisionShapeComponent size must be 568 bytes");
 #endif
 

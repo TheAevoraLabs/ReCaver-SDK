@@ -226,7 +226,6 @@ public:
     float m_minX;               // +52
     float m_maxX;               // +56
     Vector2 m_field60;          // +60 — UNRECOVERED semantics (see above)
-    char _pad68[4];             // +68
 
     const Rectangle* rectangleData() const { return static_cast<const Rectangle*>(m_shape.m_geometry.get()); }
     const Circle* circleData() const { return static_cast<const Circle*>(m_shape.m_geometry.get()); }

@@ -70,7 +70,7 @@ namespace Proto { class SceneObject; }
 //       naturally-aligned struct; sizeof stays 48.
 struct SceneGridEntry {
     SceneGridLayer* m_layer;        // +0
-    SceneObject* m_object;          // +8 — the owner (ctor stores it)
+    void* m_object;                 // Borrowed SceneObject or CollisionShapeComponent, selected by grid
     char m_collected;               // +16 — grid query duplicate flag
     char _pad17[3];                 // +17
     Rectangle m_bounds;             // +20 — registered world AABB
@@ -79,7 +79,7 @@ struct SceneGridEntry {
     SceneGridEntry()
         : m_layer(0), m_object(0), m_collected(0), _pad17{0, 0, 0},
           m_bounds(), m_cellRect(0) {}
-    explicit SceneGridEntry(SceneObject* object)
+    explicit SceneGridEntry(void* object)
         : m_layer(0), m_object(object), m_collected(0), _pad17{0, 0, 0},
           m_bounds(), m_cellRect(0) {}
     ~SceneGridEntry();
