@@ -182,10 +182,10 @@ public:
     const std::string& String64() const { return m_string64; }
 #endif
     const Rectangle& SubRect() const { return m_subRect; }
-    // Normalized UV rect [u, v, du, dv] at Texture+124 — the four floats
-    // AddRectangle expects.  Subtextures have these filled by
-    // LoadFromParentTexture / CreateSubtexture; root textures have
-    // [0, 0, w/pw, h/ph].  Cast to Rectangle for direct use as a srcRect.
+    // Normalized atlas origin and extent. SubRect() is measured in pixels.
+    Rectangle UVRect() const {
+        return Rectangle(m_uvTransform[0], m_uvTransform[1], m_uvTransform[2], m_uvTransform[3]);
+    }
     const float* UVTransform() const { return m_uvTransform; }
     float Width() const { return m_subRect.width; }
     float Height() const { return m_subRect.height; }

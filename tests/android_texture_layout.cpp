@@ -34,3 +34,15 @@ static_assert(offsetof(Texture, m_parent)==104, "ReCaver ARMv7 parent");
 #else
 #error "Only Android ARM64/ARMv7 are covered by this test"
 #endif
+
+#if defined(__aarch64__)
+constexpr size_t atlasOffset = 124;
+#elif defined(CAVER_SDK_STOCK_1413_ARMV7_TEXTURE_LAYOUT)
+constexpr size_t atlasOffset = 80;
+#else
+constexpr size_t atlasOffset = 84;
+#endif
+static_assert(offsetof(Texture, m_uvTransform) == atlasOffset, "atlas transform");
+static_assert(offsetof(Texture, m_subRect) + sizeof(Caver::Rectangle) == atlasOffset, "pixel rectangle");
+static_assert(std::is_same<decltype(std::declval<const Texture&>().UVRect()), Caver::Rectangle>::value,
+              "UV rectangle returned by value");

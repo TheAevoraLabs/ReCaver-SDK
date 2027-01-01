@@ -19,3 +19,4 @@ static_assert(offsetof(Caver::GroundContact, info) + offsetof(Caver::CollisionIn
               == (sizeof(void*) == 4 ? 32 : 40), "message 21 normal");
 static_assert(offsetof(Caver::CollisionMessageData, info) + offsetof(Caver::CollisionInfo, m_valid)
               == (sizeof(void*) == 4 ? 44 : 52), "message 7 validity");
+#include <caver/gui/AttributePointsView.h>

@@ -148,7 +148,7 @@ public:
 // so this assert is Android/Linux-only (the Windows build is self-consistent
 // under MSVC STL and does not claim golden byte-layout parity).
 #if defined(CAVER_ORIGINAL)
-static_assert(sizeof(AttributePointsView) == 1480,
+static_assert(sizeof(AttributePointsView) == CAVER_LAYOUT_VALUE(1480, 1100),
               "AttributePointsView layout: operator new(0x5C8) in "
               "CharacterView::InitWithGameState, golden");
 #elif (defined(_GLIBCXX_USE_CXX11_ABI) && _GLIBCXX_USE_CXX11_ABI) || defined(CAVER_EXPT)
