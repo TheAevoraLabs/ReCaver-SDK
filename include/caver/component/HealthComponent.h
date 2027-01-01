@@ -5,6 +5,7 @@
 #ifndef CAVER_HEALTHCOMPONENT_H
 #define CAVER_HEALTHCOMPONENT_H
 
+#include "../core/StockAndroidLayout.h"
 #include <cstring>
 #include "Component.h"
 #include "../core/Vector2.h"
@@ -105,7 +106,9 @@ public:
     Color m_field172;           // +172 — damage-flash color
     Sprite* m_field176;         // +176 — damage-flash sprite, lazily created by Draw (sizeof Sprite 0x58, proven)
     bool m_damagedFlag;         // +184 — set by TakeDamage
-    char _pad185[7];            // historical native tail, retained on all ABIs
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_COMBAT_LAYOUT)
+    char _pad185[7];            // native ReCaver tail
+#endif
 private:
     static int ReadArmorCount(const float& slot) {
         static_assert(sizeof(int) == sizeof(float), "Armor count ABI width changed");

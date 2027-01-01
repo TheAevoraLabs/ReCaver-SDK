@@ -170,7 +170,9 @@ public:
     Vector3 m_heroSpawnPosition;                     // +332
     boost::shared_ptr<void> m_castingSkill;          // +344
     float m_castTimer;                               // +360
-    char _pad364[4];                                 // +364
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_CORE_LAYOUT)
+    char _pad364[4];                                 // native layout only
+#endif
     boost::intrusive_ptr<SceneObject> m_target;      // +368
     bool m_fallDamageApplied;                        // +376
     char _pad377[3];                                 // +377
@@ -180,7 +182,11 @@ public:
     int m_field388;                                  // +388
 };
 
+#if defined(CAVER_SDK_STOCK_1413_ARMV7_CORE_LAYOUT)
+static_assert(sizeof(GameSceneController) == 268, "Stock ARMv7 GameSceneController allocation");
+#else
 static_assert(sizeof(GameSceneController) == CAVER_LAYOUT_VALUE(392, 276), "GameSceneController layout");
+#endif
 
 } // namespace Caver
 

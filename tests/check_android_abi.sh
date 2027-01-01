@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 : "${BOOST_INCLUDE_DIR:?Set matching engine Boost include directory}"
 host_tag="${NDK_HOST_TAG:-linux-x86_64}"
 clang="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$host_tag/bin/clang++"
-common=(-std=c++14 -Wno-invalid-offsetof -Iinclude "-I$BOOST_INCLUDE_DIR" -fsyntax-only)
+common=(-std=c++14 -Wno-deprecated-declarations -Wno-invalid-offsetof -Iinclude -isystem "$BOOST_INCLUDE_DIR" -fsyntax-only)
 for target in armv7a-linux-androideabi24 aarch64-linux-android24; do
     "$clang" --target="$target" "${common[@]}" -DCAVER_ORIGINAL tests/android_original_headers.cpp
     "$clang" --target="$target" "${common[@]}" -DCAVER_MOD_SUPPORT tests/android_texture_layout.cpp
@@ -66,7 +66,13 @@ for target in armv7a-linux-androideabi24 aarch64-linux-android24; do
 done
 for target in armv7a-linux-androideabi24 aarch64-linux-android24; do
     for mode in -DCAVER_ORIGINAL -DCAVER_MOD_SUPPORT; do
+        "$clang" --target="$target" "${common[@]}" "$mode" tests/android_scene_layout.cpp
+        echo "PASS: $target scene and responder declarations ($mode)"
         "$clang" --target="$target" "${common[@]}" "$mode" tests/android_overlay_layout.cpp
         echo "PASS: $target native overlay layout ($mode)"
     done
 done
+
+"$clang" --target=armv7a-linux-androideabi24 "${common[@]}" -DCAVER_ORIGINAL \
+    "$stock" "$core" "$combat" tests/android_stock_scene.cpp
+echo "PASS: combined stock ARMv7 scene, camera, texture and combat headers"

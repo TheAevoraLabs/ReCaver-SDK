@@ -7,6 +7,7 @@
 #ifndef CAVER_DAMAGECOMPONENT_H
 #define CAVER_DAMAGECOMPONENT_H
 
+#include "../core/StockAndroidLayout.h"
 #include "Component.h"
 #include "../core/Vector2.h"
 #include "../core/Vector3.h"    // Vector4
@@ -43,10 +44,16 @@ struct DamageImpact {
     bool m_consumed = false;                    // +37
     int m_field40;                              // +40 (UNRECOVERED)
     Vector4 m_impact;                           // +44
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_COMBAT_LAYOUT)
     char _pad60[4];                             // +60 — sizeof 64
+#endif
 };
+#if defined(CAVER_SDK_STOCK_1413_ARMV7_COMBAT_LAYOUT)
+static_assert(sizeof(DamageImpact) == 52, "Stock ARMv7 impact stride");
+#else
 static_assert(sizeof(DamageImpact) == (sizeof(void*) == 8 ? 64 : 56),
               "DamageImpact layout changed");
+#endif
 
 // Damage type enums (values proven from the proto conversion clamps at
 // 0x3B5098..0x3B50D8: DamageType passes 0/1, SpecialDamageType 0/1/2).
@@ -143,7 +150,9 @@ public:
     float m_magicDamageFactor;                  // +196 — proto magic_damage_factor, ctor 0.0f
     bool m_standAlone;                          // +200 — proto stand_alone; RequiresUpdate/Update gate
     bool m_canBeBlocked;                        // +201 — proto can_be_blocked, ctor true
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_COMBAT_LAYOUT)
     char _pad202[6];                            // +202 — sizeof 0xD0
+#endif
 };
 
 } // namespace Caver

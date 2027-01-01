@@ -42,6 +42,7 @@
 #ifndef CAVER_CAMERACONTROLLER_H
 #define CAVER_CAMERACONTROLLER_H
 
+#include "../core/StockAndroidLayout.h"
 #include <boost/intrusive_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 
@@ -98,7 +99,9 @@ public:
     Vector3 m_currentPos;                               // +48
     Vector3 m_currentFocusPos;                          // +60
     Vector3 m_upVector;                                 // +72
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_CORE_LAYOUT)
     int m_field84;                                      // +84 UNRECOVERED
+#endif
     boost::shared_ptr<Camera> m_camera;                 // +88
     boost::intrusive_ptr<SceneObject> m_followObject;   // +104
     boost::intrusive_ptr<ShapeComponent> m_followShape; // +112

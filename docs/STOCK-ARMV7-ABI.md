@@ -176,3 +176,9 @@ requires an engine exporting that method; the existing FlashOnce symbol
 continues to work.
 
 For development after Dev7 see [Android ARMv7 scene layout revision 2](SCENE-ABI-V2.md).
+
+The core option also selects the Android ARMv7 stock GameSceneController
+allocation (268 bytes). The hero pointer is at 164 and the target pointer
+at 248. The native declaration remains 276 bytes. Use the same options
+for every translation unit. The scene object row above describes the Dev7
+native baseline before [revision 2](SCENE-ABI-V2.md).

@@ -27,6 +27,7 @@
 #ifndef CAVER_TEXTURE_H
 #define CAVER_TEXTURE_H
 
+#include "../core/StockAndroidLayout.h"
 #include "../core/Rectangle.h"
 #include "../core/Vector2.h"
 #include "../component/ReferenceCountedObject.h"
@@ -209,7 +210,9 @@ private:
     std::string m_resourcePath;                             // +32
 #endif
     int m_state;                                            // +56
+#if !defined(CAVER_SDK_STOCK_1413_ARMV7_TEXTURE_LAYOUT)
     int m_field60;                                          // +60
+#endif
 #if defined(CAVER_EXPT)
     std::string* m_string64Ptr;                             // +64
     char _pad_str[16];                                      // +72
